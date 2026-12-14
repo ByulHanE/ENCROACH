@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab",
+ "textures": {
+  "bottom": "encroach:block/build/patina_sheet",
+  "top": "encroach:block/build/patina_sheet",
+  "side": "encroach:block/build/patina_sheet"
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/stairs",
+ "textures": {
+  "bottom": "encroach:block/build/white_stone_smooth",
+  "top": "encroach:block/build/white_stone_smooth",
+  "side": "encroach:block/build/white_stone_smooth"
+ }
+}

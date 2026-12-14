@@ -1,8 +1,8 @@
 # 빌드 결과 · 캐시
-build/
-.gradle/
-run/
-out/
+/build/
+/.gradle/
+/run/
+/out/
 *.class
 __pycache__/
 *.pyc
