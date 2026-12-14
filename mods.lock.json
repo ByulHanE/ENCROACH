@@ -42,22 +42,36 @@
     {
       "name": "Living Wind",
       "file": "LivingWind-NeoForge-1.21.1-v1.4.2.jar",
-      "version": "1.4.2"
+      "version": "1.4.2",
+      "cf_slugs": [
+        "living-wind",
+        "livingwind"
+      ]
     },
     {
       "name": "LR Tactical",
       "file": "lrtactical-neoforge-1.21.1-0.4.4.jar",
-      "version": "0.4.4"
+      "version": "0.4.4",
+      "cf_slugs": [
+        "lrtactical",
+        "lr-tactical"
+      ]
     },
     {
       "name": "Quantified API",
       "file": "quantified api-omni-2.2.4.jar",
-      "version": "2.2.4"
+      "version": "2.2.4",
+      "cf_slugs": [
+        "quantified-api"
+      ]
     },
     {
       "name": "Rustling Leaves",
       "file": "rustling_leaves-neoforge-1.21.1-2.9.0.jar",
-      "version": "2.9.0"
+      "version": "2.9.0",
+      "cf_slugs": [
+        "rustling-leaves"
+      ]
     },
     {
       "name": "Sodium",
@@ -67,12 +81,19 @@
     {
       "name": "TaCZ Dynamic Bulletholes",
       "file": "tacz_dynamic_bulletholes-1.21.1-neoforge-1.2.0.jar",
-      "version": "1.2.0"
+      "version": "1.2.0",
+      "cf_slugs": [
+        "tacz-dynamic-bulletholes"
+      ]
     },
     {
       "name": "TaCZ Accel",
       "file": "taczaccel-omni-1.3.6.jar",
-      "version": "1.3.6"
+      "version": "1.3.6",
+      "cf_slugs": [
+        "taczaccel",
+        "tacz-accel"
+      ]
     },
     {
       "name": "TaCZ (Timeless and Classics Zero)",
@@ -93,7 +114,11 @@
     {
       "name": "ZeroContact",
       "file": "ZeroContact-1.21.1-neoforge-main-build-81-402b8c9.jar",
-      "version": "main-build-81-402b8c9"
+      "version": "main-build-81-402b8c9",
+      "cf_slugs": [
+        "zerocontact",
+        "zero-contact"
+      ]
     }
   ],
   "_다음": "compile=true 인 모드는 자동 빌드가 이 주소에서 받아 sha1 을 확인함. 나머지 모드의 배포처 · sha1 은 런처 만들 때 채움. 버전 변경은 사용자가 정할 때만."

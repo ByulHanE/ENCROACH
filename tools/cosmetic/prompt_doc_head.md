@@ -51,7 +51,7 @@
 8. javac 로 `Cosmetics.java` 컴파일을 확인한다.
 9. `tools/deliver/history.txt` 맨 위에 업데이트 기록을 적는다(번호 +1, 짧은 문장 · 쉬운 말).
 10. `tools/gundocs/잠식_무기제작_누적학습.md` 에 새로 배운 점을 덧붙인다.
-11. `python3 tools/pack.py` → `잠식_업데이트.bat`. SendUserFile(미리보기 그림 · GIF · 아이콘 · bat) → `device_commit_files` 로 `C:\Users\dhqjq\Documents\encroach-build\잠식_업데이트.bat` 에 덮어쓰기(fileUuid 사용).
+11. `python3 tools/pack.py` → `잠식_업데이트.bat`. SendUserFile(미리보기 그림 · GIF · 아이콘 · bat) → `device_commit_files` 로 `C:\Users\<사용자>\Documents\encroach-build\잠식_업데이트.bat` 에 덮어쓰기(fileUuid 사용).
 12. `python3 tools/cosmetic/prompt_doc.py` 로 이 문서를 다시 만든다.
 
 ## 4. 좌표 · 뼈 체계

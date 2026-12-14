@@ -1,0 +1,8 @@
+name: 외부 모드 주소 찾기
+on: workflow_dispatch
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/resolve_mods.py
