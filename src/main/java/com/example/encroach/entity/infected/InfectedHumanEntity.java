@@ -18,27 +18,63 @@ import net.minecraft.world.level.Level;
  * 때리면 균사 침투가 쌓이고(EncroachEvents), 총소리를 들으면 몰려옴(hears_gunfire 태그).
  * 감염된 채 죽은 플레이어와 주민은 이 몹으로 되살아남(Reanimation).
  */
-public class InfectedHumanEntity extends Zombie {
+public class InfectedHumanEntity extends Zombie implements InfectedHumanAnimated {
     public InfectedHumanEntity(EntityType<? extends Zombie> type, Level level) {
         super(type, level);
         this.setCanPickUpLoot(false);
     }
 
-    /** 클라이언트 애니메이션용: 공격 자세(0~1)를 몇 틱에 걸쳐 부드럽게 바꿈 (갑자기 확 꺾이지 않게) */
+    // 새 모델(2026-12-14 교체) 애니메이션 상태 — 클라이언트에서 재생
+    private final net.minecraft.world.entity.AnimationState idleState = new net.minecraft.world.entity.AnimationState();
+    private final net.minecraft.world.entity.AnimationState aggroState = new net.minecraft.world.entity.AnimationState();
+    private final net.minecraft.world.entity.AnimationState attackState = new net.minecraft.world.entity.AnimationState();
+    private final net.minecraft.world.entity.AnimationState hurtState = new net.minecraft.world.entity.AnimationState();
+    private final net.minecraft.world.entity.AnimationState deathState = new net.minecraft.world.entity.AnimationState();
+    private boolean prevSwinging;   // 공격 휘두름 시작 감지용
+    private int prevHurtTime;       // 피격 시작 감지용
+
+    /** 클라이언트 애니메이션용: 공격 자세(0~1)를 몇 틱에 걸쳐 부드럽게 (변종 모델들이 씀) */
     private float aggroAnim, aggroAnimO;
+    public float getAggroAnim(float partialTick) {
+        return net.minecraft.util.Mth.lerp(net.minecraft.util.Mth.clamp(partialTick, 0.0F, 1.0F), aggroAnimO, aggroAnim);
+    }
+
+    @Override public net.minecraft.world.entity.AnimationState idleAnimationState() { return idleState; }
+    @Override public net.minecraft.world.entity.AnimationState aggroAnimationState() { return aggroState; }
+    @Override public net.minecraft.world.entity.AnimationState attackAnimationState() { return attackState; }
+    @Override public net.minecraft.world.entity.AnimationState hurtAnimationState() { return hurtState; }
+    @Override public net.minecraft.world.entity.AnimationState deathAnimationState() { return deathState; }
 
     @Override
     public void tick() {
         super.tick();
         if (this.level().isClientSide) {
+            // 변종 모델용 공격 자세 부드러움
             aggroAnimO = aggroAnim;
-            float goal = this.isAggressive() ? 1.0F : 0.0F;
-            aggroAnim += (goal - aggroAnim) * 0.12F;
+            aggroAnim += ((this.isAggressive() ? 1.0F : 0.0F) - aggroAnim) * 0.12F;
+            // 살아 있는 동안 기본(idle) · 쫓을 때 공격 태세(aggro)
+            this.idleState.startIfStopped(this.tickCount);
+            if (this.isAggressive()) this.aggroState.startIfStopped(this.tickCount);
+            else this.aggroState.stop();
+            // 휘두르기 시작 틱에 공격 애니메이션 (서버가 보낸 휘두름이 클라에서 swinging 으로 켜짐)
+            if (this.swinging && !this.prevSwinging) this.attackState.start(this.tickCount);
+            this.prevSwinging = this.swinging;
+            // 피격 시작 틱에 피격 애니메이션
+            if (this.hurtTime > 0 && this.prevHurtTime == 0) this.hurtState.start(this.tickCount);
+            this.prevHurtTime = this.hurtTime;
+            // 죽는 순간 사망 애니메이션 (몸이 3초 남음 → tickDeath)
+            if (this.deathTime == 1) this.deathState.start(this.tickCount);
         }
     }
 
-    public float getAggroAnim(float partialTick) {
-        return net.minecraft.util.Mth.lerp(net.minecraft.util.Mth.clamp(partialTick, 0.0F, 1.0F), aggroAnimO, aggroAnim);
+    // 사망 동작(46틱)이 끝까지 보이도록 몸을 3초(60틱) 남김
+    @Override
+    protected void tickDeath() {
+        ++this.deathTime;
+        if (this.deathTime >= 60 && !this.level().isClientSide() && !this.isRemoved()) {
+            this.level().broadcastEntityEvent(this, (byte) 60);
+            this.remove(net.minecraft.world.entity.Entity.RemovalReason.KILLED);
+        }
     }
 
     public static AttributeSupplier.Builder createAttributes() {

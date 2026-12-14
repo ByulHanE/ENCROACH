@@ -39,7 +39,7 @@ public final class ModEntities {
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, EncroachMod.MOD_ID);
 
     public static final DeferredHolder<EntityType<?>, EntityType<InfectedHumanEntity>> INFECTED_HUMAN = ENTITIES.register("infected_human",
-            () -> EntityType.Builder.of(InfectedHumanEntity::new, MobCategory.MONSTER).sized(0.6f, 1.95f).eyeHeight(1.6f)
+            () -> EntityType.Builder.of(InfectedHumanEntity::new, MobCategory.MONSTER).sized(0.6f, 2.1f).eyeHeight(1.785f)
                     .clientTrackingRange(8).build("infected_human"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<InfectedCrawlerEntity>> INFECTED_CRAWLER = ENTITIES.register("infected_crawler",
