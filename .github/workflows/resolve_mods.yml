@@ -1,5 +1,8 @@
 name: 외부 모드 주소 찾기
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/scripts/resolve_mods.py', '.github/workflows/resolve_mods.yml']
 jobs:
   resolve:
     runs-on: ubuntu-latest
