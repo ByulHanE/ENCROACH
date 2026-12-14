@@ -31,7 +31,9 @@ try {
     $titles = @{}; foreach ($k in $removed.Keys) { $titles[$k] = $true }
     $merged = New-Object System.Collections.ArrayList
     foreach ($s in $mine) { if (-not $removed.ContainsKey($s.T)) { $titles[$s.T] = $true; [void]$merged.Add(($s.L -join "`r`n").TrimEnd()) } }
-    if (Test-Path $histFile) {
+    # '!내역교체' 줄 = PC 에 저장된 예전 내역을 이어 붙이지 않고 이번 내역으로 통째로 바꿈
+    $replaceAll = ($notes -split "`r?`n") -contains '!내역교체'
+    if ((-not $replaceAll) -and (Test-Path $histFile)) {
         foreach ($s in (Split-Notes ([IO.File]::ReadAllText($histFile, [Text.Encoding]::UTF8)))) {
             if (-not $titles.ContainsKey($s.T)) { $titles[$s.T] = $true; [void]$merged.Add(($s.L -join "`r`n").TrimEnd()) }
         }
@@ -494,7 +496,7 @@ function Show-Launcher {
     $sections = New-Object System.Collections.ArrayList
     $cur = $null
     foreach ($ln in ($notes -split "`r?`n")) {
-        if ($ln.StartsWith('!삭제 ')) { continue }
+        if ($ln.StartsWith('!삭제 ') -or $ln.Trim() -eq '!내역교체') { continue }
         if ($ln.StartsWith('## ')) { $cur = [pscustomobject]@{ T = $ln.Substring(3).Trim(); B = New-Object System.Collections.ArrayList }; [void]$sections.Add($cur) }
         else {
             if ($null -eq $cur) { $cur = [pscustomobject]@{ T = '이번 업데이트'; B = New-Object System.Collections.ArrayList }; [void]$sections.Add($cur) }
@@ -530,7 +532,7 @@ function Show-Launcher {
             $tb = New-Object System.Windows.Controls.TextBlock
             $tb.TextWrapping = 'Wrap'; $tb.FontSize = $(if ($first) { 14 } else { 13 })
             $t2 = $ln.Trim()
-            if ($t2.StartsWith('■')) {
+            if ($t2.StartsWith('■') -or $t2.StartsWith('[')) {
                 $tb.Text = $t2; $tb.FontWeight = [System.Windows.FontWeights]::SemiBold
                 $tb.Foreground = Brush $(if ($first) { '#CFEDEA' } else { '#88A6A4' })
                 $tb.Margin = New-Object System.Windows.Thickness 0, 8, 0, 0

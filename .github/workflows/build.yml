@@ -1,42 +1,99 @@
-# 잠식 자동 빌드: main 에 올리면 jar 를 만들어 Actions 결과(Artifacts)에 올림.
-# 외부 모드는 mods.lock.json 의 고정 버전만 받음 (sha1 확인). 배포(릴리스 공개)는 아직 안 함.
+# 잠식 자동 빌드 · 배포
+#  - main 에 올리면: 모드 jar 빌드 + 런처(EncroachLauncher.exe) 빌드 → 릴리스 'v<버전>' 에 올림
+#  - 버전 = tools/deliver/history.txt 맨 위 '## 버전 0.0XX 업데이트'
+#  - 외부 모드는 mods.lock.json 의 고정 버전만 (sha1 확인)
 name: 빌드
 
 on:
   push:
     branches: [main]
+    paths-ignore: ['launcher/notices.json', '**.md', '.github/workflows/resolve_mods.yml', '.github/scripts/resolve_mods.py']
   workflow_dispatch:
 
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
-  build:
+  mod:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
-
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10'
-
+      - name: 버전
+        run: echo "VER=$(python3 .github/scripts/version.py)" >> $GITHUB_ENV
       - name: 외부 모드 받기 (컴파일용 · 고정 버전 · sha1 확인)
         run: python3 .github/scripts/fetch_libs.py
-
       - name: TacGear 넣기
         run: python3 .github/scripts/merge_tacgear.py
-
       - name: 빌드
-        run: gradle build --no-daemon --console=plain
-
-      - name: jar 올리기
-        uses: actions/upload-artifact@v4
+        run: gradle build --no-daemon --console=plain -Pmod_version=$VER
+      - uses: actions/upload-artifact@v4
         with:
-          name: encroach-${{ github.run_number }}
+          name: mod
           path: |
             build/libs/encroach-*.jar
             !build/libs/*-sources.jar
           retention-days: 30
+
+  launcher:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: 제목 글꼴 받기 (Black Han Sans · OFL)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force launcher/assets/fonts | Out-Null
+          Invoke-WebRequest https://raw.githubusercontent.com/google/fonts/main/ofl/blackhansans/BlackHanSans-Regular.ttf -OutFile launcher/assets/fonts/BlackHanSans-Regular.ttf
+          Invoke-WebRequest https://raw.githubusercontent.com/google/fonts/main/ofl/blackhansans/OFL.txt -OutFile launcher/assets/fonts/OFL.txt
+      - name: 런처 빌드
+        shell: pwsh
+        run: |
+          $v = (Get-Content launcher/version.txt).Trim()
+          dotnet build launcher/EncroachLauncher.csproj -c Release -p:Version=$v -o launcher/out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: launcher
+          path: launcher/out/EncroachLauncher.exe
+          retention-days: 30
+
+  release:
+    needs: [mod, launcher]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: mod
+          path: dist/mod
+      - uses: actions/download-artifact@v4
+        with:
+          name: launcher
+          path: dist/launcher
+      - name: 배포 파일 만들기
+        run: |
+          VER=$(python3 .github/scripts/version.py)
+          echo "VER=$VER" >> $GITHUB_ENV
+          python3 .github/scripts/make_release.py "$VER"
+      - name: 릴리스 올리기
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v$VER"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "버전 $VER 업데이트" --notes-file dist/notes.md --latest
+          else
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "버전 $VER 업데이트" --notes-file dist/notes.md --latest
+          fi
+          gh release upload "$TAG" dist/release/* --clobber

@@ -18,3 +18,8 @@ tools/mobdocs/interchange/도면_v9/
 tools/mobdocs/interchange/도면_v10/
 tools/reference/
 tools/caravan/out/
+
+# 런처 빌드 결과
+/launcher/bin/
+/launcher/obj/
+/launcher/out/
