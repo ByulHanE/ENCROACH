@@ -70,6 +70,11 @@ jobs:
           $p = Start-Process launcher/out/EncroachLauncher.exe -ArgumentList '--shots', "`"$PWD\shots`"", "`"$PWD\tools\deliver\history.txt`"" -Wait -PassThru
           Get-ChildItem shots
           if (Test-Path shots/error.txt) { Get-Content shots/error.txt; exit 1 }
+          # 그림을 기록에도 남김 (작업 결과를 바로 못 받는 환경에서 확인용)
+          foreach ($f in Get-ChildItem shots/*.png) {
+            $b = [Convert]::ToBase64String([IO.File]::ReadAllBytes($f.FullName))
+            for ($i = 0; $i -lt $b.Length; $i += 6000) { Write-Output ("SHOT|" + $f.BaseName + "|" + $i + "|" + $b.Substring($i, [Math]::Min(6000, $b.Length - $i))) }
+          }
       - uses: actions/upload-artifact@v4
         with:
           name: launcher-shots
