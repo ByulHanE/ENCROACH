@@ -25,6 +25,9 @@
       "version": "9.6.0",
       "mr_slugs": [
         "curios"
+      ],
+      "cf_slugs": [
+        "curios"
       ]
     },
     {
@@ -90,13 +93,13 @@
       "file": "tacz_dynamic_bulletholes-1.21.1-neoforge-1.2.0.jar",
       "version": "1.2.0",
       "cf_slugs": [
-        "tacz-dynamic-bulletholes",
-        "dynamic-bulletholes"
+        "bullet-holes-tacz",
+        "tacz-bullet-holes",
+        "tacz-dynamic-bulletholes"
       ],
       "mr_slugs": [
-        "tacz-dynamic-bulletholes",
-        "dynamic-bulletholes",
-        "tacz-bulletholes"
+        "bullet-holes-tacz",
+        "tacz-bullet-holes"
       ]
     },
     {

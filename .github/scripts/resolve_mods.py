@@ -43,3 +43,4 @@ for m in lock['mods']:
     print(('OK  ' if found else 'MISS'), m['name'], m['file'])
     if found: out[m['file']] = found
 print('RESULT_JSON=' + json.dumps(out, ensure_ascii=False))
+# rerun
