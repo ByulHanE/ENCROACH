@@ -79,6 +79,9 @@ namespace Encroach.Launcher
                 sb.AppendLine("NeoForge 버전 파일: " + File.Exists(vj));
                 if (!c2.UpToDate || e == null || !File.Exists(vj)) code = 1;
                 sb.AppendLine("가림 시험: " + Reporter.Mask(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile) + "\\x " + Environment.UserName + " " + Environment.MachineName));
+                bool sc = Sign.SelfCheck();
+                sb.AppendLine("서명 확인 기능: " + (Sign.Enabled ? (sc ? "열쇠 있음 · 본보기 서명 확인 통과" : "열쇠 있음 · 본보기 확인 실패!") : "열쇠 없음"));
+                if (!sc) code = 1;
             }
             catch (Exception e)
             {

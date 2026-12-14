@@ -36,7 +36,16 @@ namespace Encroach.Launcher
 
         public static async Task<Manifest> FetchManifest()
         {
-            var json = await Net.GetString(Paths.ManifestUrl).ConfigureAwait(false);
+            var bytes = await Net.GetBytes(Paths.ManifestUrl).ConfigureAwait(false);
+            // 보험장치: 서명이 열쇠로 확인돼야만 그 업데이트 정보를 믿음
+            if (Sign.Enabled)
+            {
+                string sig = null;
+                try { sig = await Net.GetString(Paths.ManifestSigUrl).ConfigureAwait(false); } catch (Exception e) { Log.Error("서명 파일을 받지 못함", e); }
+                if (!Sign.Verify(bytes, sig))
+                    throw new LauncherException("업데이트 정보의 서명이 확인되지 않았어요 — 안전을 위해 설치하지 않아요");
+            }
+            var json = new UTF8Encoding(false).GetString(bytes).TrimStart('\uFEFF');
             var m = Manifest.Parse(json);
             File.WriteAllText(Paths.LastManifest, json, new UTF8Encoding(false));
             return m;

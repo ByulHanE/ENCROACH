@@ -17,6 +17,7 @@ namespace Encroach.Launcher
         {
             if (args.Length >= 1 && args[0] == "--shots") { Paths.Ensure(); return Tools.Shots(args[1], args[2]); }
             if (args.Length >= 1 && args[0] == "--selftest") { Paths.Ensure(); return Tools.SelfTest(args[1]); }
+            if (args.Length >= 1 && args[0] == "--signcheck") { new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown }; var ok = Sign.Enabled && Sign.SelfCheck(); Console.WriteLine("signcheck " + (ok ? "ok" : "FAIL") + " · dist=" + Paths.Repo); return ok ? 0 : 1; }
             mutex = new Mutex(true, "Encroach.Launcher.Single", out bool first);
             var showEvt = new EventWaitHandle(false, EventResetMode.AutoReset, "Encroach.Launcher.Show");
             if (!first) { showEvt.Set(); return 0; }   // 이미 켜져 있으면 그 창을 띄움

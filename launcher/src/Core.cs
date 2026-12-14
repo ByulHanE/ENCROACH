@@ -16,10 +16,28 @@ namespace Encroach.Launcher
     /// <summary>런처가 쓰는 주소 · 폴더.</summary>
     static class Paths
     {
-        public const string Repo = "ByulHanE/ENCROACH";
-        public static readonly string ManifestUrl = "https://github.com/" + Repo + "/releases/latest/download/manifest.json";
-        public static readonly string HistoryUrl = "https://github.com/" + Repo + "/releases/latest/download/history.txt";
-        public static readonly string NoticesUrl = "https://raw.githubusercontent.com/" + Repo + "/main/launcher/notices.json";
+        // 업데이트를 받는 공개 저장소 (소스 저장소와 다름). 런처 안 assets/dist.json 에서 읽음.
+        public static readonly string Repo = LoadRepo();
+        static string LoadRepo()
+        {
+            try
+            {
+                var res = System.Windows.Application.GetResourceStream(new Uri("pack://application:,,,/assets/dist.json"));
+                using (var r = new StreamReader(res.Stream, Encoding.UTF8))
+                {
+                    var d = Json.Obj(r.ReadToEnd());
+                    var repo = d.Str("repo");
+                    if (!string.IsNullOrWhiteSpace(repo)) return repo;
+                }
+            }
+            catch { }
+            return "ByulHanE/ENCROACH-dist";
+        }
+        static string Dl(string name) => "https://github.com/" + Repo + "/releases/latest/download/" + name;
+        public static readonly string ManifestUrl = Dl("manifest.json");
+        public static readonly string ManifestSigUrl = Dl("manifest.json.sig");
+        public static readonly string HistoryUrl = Dl("history.txt");
+        public static readonly string NoticesUrl = Dl("notices.json");
 
         static readonly string AppData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
         public static readonly string LocalAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
@@ -122,6 +140,19 @@ namespace Encroach.Launcher
                     r.EnsureSuccessStatusCode();
                     var bytes = await r.Content.ReadAsByteArrayAsync().ConfigureAwait(false);
                     return new UTF8Encoding(false).GetString(bytes).TrimStart('﻿');
+                }
+            }
+        }
+
+        public static async Task<byte[]> GetBytes(string url, CancellationToken ct = default)
+        {
+            using (var cts = CancellationTokenSource.CreateLinkedTokenSource(ct))
+            {
+                cts.CancelAfter(TimeSpan.FromSeconds(25));
+                using (var r = await Http.GetAsync(url, cts.Token).ConfigureAwait(false))
+                {
+                    r.EnsureSuccessStatusCode();
+                    return await r.Content.ReadAsByteArrayAsync().ConfigureAwait(false);
                 }
             }
         }

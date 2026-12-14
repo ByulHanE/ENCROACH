@@ -12,9 +12,15 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 30
     steps:
-      - name: 공개 릴리스에서 런처 받기
+      - name: 공개 릴리스에서 런처 받기 (DIST_REPO 우선)
         shell: pwsh
-        run: Invoke-WebRequest https://github.com/${{ github.repository }}/releases/latest/download/EncroachLauncher.exe -OutFile EncroachLauncher.exe
+        env:
+          DIST_REPO: ${{ vars.DIST_REPO }}
+        run: |
+          $repo = if ($env:DIST_REPO) { $env:DIST_REPO } else { "${{ github.repository }}" }
+          "설치 시험 대상: $repo"
+          try { Invoke-WebRequest "https://github.com/$repo/releases/latest/download/EncroachLauncher.exe" -OutFile EncroachLauncher.exe }
+          catch { "아직 릴리스가 없어요 — 건너뜀"; exit 0 }
       - name: 설치 시험
         shell: pwsh
         run: |

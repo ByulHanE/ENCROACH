@@ -32,5 +32,9 @@
     <Resource Include="assets\fonts\*.ttf" />
     <Resource Include="assets\icon.ico" />
     <Resource Include="assets\profile_icon.png" />
+    <Resource Include="assets\dist.json" />
+    <Resource Include="assets\sign\update_key.json" />
+    <Resource Include="assets\sign\sample.txt" />
+    <Resource Include="assets\sign\sample.sig" />
   </ItemGroup>
 </Project>
