@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "M": {
+      "item": "create:mechanical_mixer"
+    },
+    "B": {
+      "item": "create:brass_ingot"
+    },
+    "W": {
+      "item": "create:basin"
+    },
+    "A": {
+      "item": "create:andesite_casing"
+    }
+  },
+  "pattern": [
+    " M ",
+    "BWB",
+    " A "
+  ],
+  "result": {
+    "count": 1,
+    "id": "encroach:dough_mixer"
+  }
+}

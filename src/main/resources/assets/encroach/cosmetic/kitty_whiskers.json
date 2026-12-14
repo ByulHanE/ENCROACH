@@ -1,0 +1,110 @@
+{
+ "texture": "encroach:textures/cosmetic/kitty_whiskers.png",
+ "w": 64,
+ "h": 64,
+ "cubes": [
+  {
+   "bone": "head",
+   "from": [
+    -4,
+    -2.2,
+    -4.05
+   ],
+   "size": [
+    8,
+    2,
+    0
+   ],
+   "uv": [
+    0,
+    0
+   ]
+  },
+  {
+   "bone": "head",
+   "from": [
+    -6.5,
+    -2.2,
+    -4.12
+   ],
+   "size": [
+    3,
+    2,
+    0
+   ],
+   "uv": [
+    16,
+    0
+   ],
+   "group": "wh-1"
+  },
+  {
+   "bone": "head",
+   "from": [
+    3.5,
+    -2.2,
+    -4.12
+   ],
+   "size": [
+    3,
+    2,
+    0
+   ],
+   "uv": [
+    22,
+    0
+   ],
+   "group": "wh1"
+  }
+ ],
+ "groups": [
+  {
+   "name": "wh-1",
+   "bone": "head",
+   "pivot": [
+    -3.5,
+    -1.4,
+    -4.1
+   ],
+   "anim": {
+    "wiggle": [
+     0,
+     0,
+     -6,
+     0.12,
+     -1
+    ],
+    "spring": {
+     "walk": -8,
+     "max": 10,
+     "k": 0.3,
+     "d": 0.12
+    }
+   }
+  },
+  {
+   "name": "wh1",
+   "bone": "head",
+   "pivot": [
+    3.5,
+    -1.4,
+    -4.1
+   ],
+   "anim": {
+    "wiggle": [
+     0,
+     0,
+     6,
+     0.12,
+     1
+    ],
+    "spring": {
+     "walk": 8,
+     "max": 10,
+     "k": 0.3,
+     "d": 0.12
+    }
+   }
+  }
+ ]
+}

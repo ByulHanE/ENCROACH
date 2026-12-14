@@ -1,0 +1,45 @@
+{
+ "type": "block",
+ "target": {
+  "type": "category",
+  "values": [
+   "mg"
+  ]
+ },
+ "blocks": [
+  "#encroach:impact/metals/metal",
+  "#encroach:impact/metal"
+ ],
+ "hit": [
+  {
+   "sound": "encroach:ib.blocks.metal.hit",
+   "volume": 0.8
+  },
+  {
+   "sound": "encroach:ib.bullets.ricochet.mg",
+   "volume": 0.45,
+   "range": 5
+  },
+  {
+   "sound": "encroach:ib.bullets.crack.rifle",
+   "volume": 0.7,
+   "range": 124
+  }
+ ],
+ "pierce": [
+  {
+   "sound": "encroach:ib.blocks.metal.hit",
+   "volume": 0.8
+  },
+  {
+   "sound": "encroach:ib.bullets.ricochet.mg",
+   "volume": 0.45,
+   "range": 5
+  },
+  {
+   "sound": "encroach:ib.bullets.crack.rifle",
+   "volume": 0.7,
+   "range": 124
+  }
+ ]
+}

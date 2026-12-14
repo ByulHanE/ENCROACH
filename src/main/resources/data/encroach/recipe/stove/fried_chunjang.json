@@ -1,0 +1,19 @@
+{
+  "type": "encroach:stove",
+  "tool": "pan",
+  "ingredients": [
+    {
+      "item": "encroach:cooking_oil"
+    },
+    {
+      "item": "encroach:chunjang"
+    }
+  ],
+  "result": {
+    "id": "encroach:fried_chunjang",
+    "count": 1
+  },
+  "time": 140,
+  "bowl": false,
+  "ordered": true
+}

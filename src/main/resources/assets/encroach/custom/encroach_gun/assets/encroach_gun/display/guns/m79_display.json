@@ -1,0 +1,91 @@
+{
+  "state_machine": "tacz:default_state_machine_v2",
+  "model": "encroach_gun:gun/m79_geo",
+  "texture": "encroach_gun:gun/uv/m79",
+  "hud": "encroach_gun:gun/hud/m79",
+  "lod": {
+    "model": "encroach_gun:gun/lod/m79",
+    "texture": "encroach_gun:gun/lod/m79"
+  },
+  "slot": "encroach_gun:gun/slot/m79",
+  "animation": "encroach_gun:m79",
+  "use_default_animation": "rifle",
+  "third_person_animation": "default",
+  "transform": {
+    "scale": {
+      "thirdperson": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "ground": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "fixed": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "muzzle_flash": {
+    "type": "renew",
+    "texture": "tacz:flash/common_muzzle_flash",
+    "scale": 0.7,
+    "smoke_scale": 2.5,
+    "initial_speed_scale": 1
+  },
+  "iron_zoom": 1.25,
+  "model_fov": 60,
+  "zoom_model_fov": 50,
+  "sounds": {
+    "shoot": "encroach_gun:m79/m_79_fire_1p",
+    "shoot_3p": "encroach_gun:m79/m_79_fire_3p",
+    "reload_empty": "encroach_gun:m79/m_79_reload",
+    "reload_tactical": "encroach_gun:m79/m_79_reload",
+    "inspect": "tacz:m320/m320_inspect",
+    "inspect_empty": "tacz:m320/m320_inspect",
+    "draw": "tacz:m320/m320_draw",
+    "put_away": "tacz:m320/m320_put_away",
+    "melee_push": "tacz:melee_stock/melee_stock_02",
+    "melee_stock": "tacz:melee_stock/melee_stock_03"
+  },
+  "offhand_show": {
+    "pos": [
+      -1,
+      20,
+      4
+    ],
+    "rotate": [
+      0,
+      0,
+      45
+    ],
+    "scale": [
+      0.5,
+      0.5,
+      0.5
+    ]
+  },
+  "hotbar_show": {
+    "0": {
+      "pos": [
+        -1,
+        16,
+        -2
+      ],
+      "rotate": [
+        0,
+        0,
+        20
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  }
+}

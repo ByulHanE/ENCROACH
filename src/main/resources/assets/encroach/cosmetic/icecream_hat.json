@@ -1,0 +1,200 @@
+{
+ "texture": "encroach:textures/cosmetic/icecream_hat.png",
+ "w": 64,
+ "h": 64,
+ "cubes": [
+  {
+   "bone": "head",
+   "from": [
+    -4,
+    -8,
+    -4
+   ],
+   "size": [
+    8,
+    2,
+    8
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "inflate": 0.55
+  },
+  {
+   "bone": "head",
+   "from": [
+    -4.0,
+    -11,
+    -4.0
+   ],
+   "size": [
+    8,
+    3,
+    8
+   ],
+   "uv": [
+    32,
+    0
+   ],
+   "group": "ice"
+  },
+  {
+   "bone": "head",
+   "from": [
+    -3.0,
+    -14,
+    -3.0
+   ],
+   "size": [
+    6,
+    3,
+    6
+   ],
+   "uv": [
+    0,
+    11
+   ],
+   "group": "ice"
+  },
+  {
+   "bone": "head",
+   "from": [
+    1,
+    -16.5,
+    -1
+   ],
+   "size": [
+    1,
+    3,
+    2
+   ],
+   "uv": [
+    24,
+    11
+   ],
+   "pivot": [
+    1.5,
+    -14,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    18
+   ],
+   "group": "ice"
+  },
+  {
+   "bone": "head",
+   "from": [
+    -1.5,
+    -16,
+    -1
+   ],
+   "size": [
+    2,
+    2,
+    2
+   ],
+   "uv": [
+    30,
+    11
+   ],
+   "group": "cherry"
+  },
+  {
+   "bone": "head",
+   "from": [
+    -1.0,
+    -18,
+    0
+   ],
+   "size": [
+    1,
+    2,
+    0
+   ],
+   "uv": [
+    38,
+    11
+   ],
+   "group": "cherry"
+  },
+  {
+   "bone": "head",
+   "from": [
+    2.4,
+    -10.4,
+    -4.2
+   ],
+   "size": [
+    2,
+    2,
+    0
+   ],
+   "uv": [
+    40,
+    11
+   ],
+   "group": "ice",
+   "glow": {
+    "base": 0.0,
+    "flash": [
+     3.0,
+     0.5,
+     0.0,
+     1.0
+    ]
+   }
+  }
+ ],
+ "groups": [
+  {
+   "name": "ice",
+   "bone": "head",
+   "pivot": [
+    0,
+    -8,
+    0
+   ],
+   "anim": {
+    "spring": {
+     "walk": 7,
+     "fwd": -30,
+     "up": 70,
+     "sway": 7,
+     "max": 12,
+     "k": 0.3,
+     "d": 0.12
+    },
+    "wiggle": [
+     1,
+     0,
+     2,
+     0.18
+    ]
+   }
+  },
+  {
+   "name": "cherry",
+   "bone": "head",
+   "pivot": [
+    -0.5,
+    -14,
+    0
+   ],
+   "parent": "ice",
+   "anim": {
+    "spring": {
+     "walk": 20,
+     "fwd": 90,
+     "up": -130,
+     "max": 40,
+     "k": 0.3,
+     "d": 0.11
+    }
+   }
+  }
+ ]
+}

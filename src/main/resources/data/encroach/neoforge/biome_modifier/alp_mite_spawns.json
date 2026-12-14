@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#encroach:alp_mite_spawns",
+  "spawners": {
+    "type": "encroach:alp_mite",
+    "weight": 10,
+    "minCount": 3,
+    "maxCount": 5
+  }
+}

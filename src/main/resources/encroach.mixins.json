@@ -1,0 +1,24 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.example.encroach.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "VillagerHostilesSensorMixin",
+    "MaxHealthCapMixin",
+    "FlowingFluidMixin",
+    "LiquidBlockMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+    "MinecraftGlowMixin",
+    "PlayerModelSmokeMixin",
+    "ItemInHandSmokeMixin",
+    "PlayerModelMeshMixin",
+    "ModelSkinMixin",
+    "ArmorHideMixin",
+    "CameraDialogueMixin"
+  ]
+}

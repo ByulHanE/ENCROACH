@@ -1,0 +1,284 @@
+{
+ "loader": "neoforge:composite",
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/escalator",
+  "particle": "encroach:block/prop/escalator"
+ },
+ "children": {
+  "solid": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/escalator",
+    "particle": "encroach:block/prop/escalator"
+   },
+   "render_type": "minecraft:cutout",
+   "elements": [
+    {
+     "from": [
+      0.4,
+      1.2857,
+      0
+     ],
+     "to": [
+      2.6,
+      2.8857,
+      8
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        7.3125,
+        12.4062,
+        7.4531,
+        12.5
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        7.4531,
+        12.4062,
+        7.5938,
+        12.5
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        7.5938,
+        12.4062,
+        8.0938,
+        12.5
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        8.0938,
+        12.4062,
+        8.5938,
+        12.5
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        7.25,
+        9.125,
+        7.3906,
+        9.625
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        7.3906,
+        9.125,
+        7.5312,
+        9.625
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  },
+  "glass": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/escalator",
+    "particle": "encroach:block/prop/escalator"
+   },
+   "render_type": "minecraft:translucent",
+   "elements": [
+    {
+     "from": [
+      0.4,
+      8.1429,
+      8
+     ],
+     "to": [
+      2.6,
+      9.7429,
+      16
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        14.125,
+        12.4062,
+        14.2656,
+        12.5
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        14.2656,
+        12.4062,
+        14.4062,
+        12.5
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        14.4062,
+        12.4062,
+        14.9062,
+        12.5
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        14.9062,
+        12.4062,
+        15.4062,
+        12.5
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        15.0625,
+        9.125,
+        15.2031,
+        9.625
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        15.2031,
+        9.125,
+        15.3438,
+        9.625
+       ],
+       "texture": "#t"
+      }
+     }
+    },
+    {
+     "from": [
+      1,
+      0,
+      0
+     ],
+     "to": [
+      2,
+      1.2857,
+      8
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        5.5,
+        3.375,
+        5.5625,
+        3.4554
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        5.5625,
+        3.375,
+        5.625,
+        3.4554
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        5.625,
+        3.375,
+        6.125,
+        3.4554
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        6.125,
+        3.375,
+        6.625,
+        3.4554
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        0.625,
+        11.625,
+        0.6875,
+        12.125
+       ],
+       "texture": "#t"
+      }
+     }
+    },
+    {
+     "from": [
+      1,
+      0,
+      8
+     ],
+     "to": [
+      2,
+      8.1429,
+      16
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        7.75,
+        3.375,
+        7.8125,
+        3.8839
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        7.8125,
+        3.375,
+        7.875,
+        3.8839
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        7.875,
+        3.375,
+        8.375,
+        3.8839
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        8.375,
+        3.375,
+        8.875,
+        3.8839
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        0.875,
+        11.625,
+        0.9375,
+        12.125
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

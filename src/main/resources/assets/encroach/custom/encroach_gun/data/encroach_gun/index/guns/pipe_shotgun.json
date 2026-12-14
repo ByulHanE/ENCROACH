@@ -1,0 +1,8 @@
+{
+  "name": "encroach_gun.gun.pipe_shotgun.name",
+  "display": "encroach_gun:pipe_shotgun_display",
+  "data": "encroach_gun:pipe_shotgun_data",
+  "tooltip": "encroach_gun.gun.pipe_shotgun.desc",
+  "type": "shotgun",
+  "sort": 40
+}

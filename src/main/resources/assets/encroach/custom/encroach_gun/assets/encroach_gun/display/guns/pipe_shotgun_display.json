@@ -1,0 +1,90 @@
+{
+  "state_machine": "encroach_gun:pipe_shotgun_state_machine",
+  "model": "encroach_gun:gun/pipe_shotgun_geo",
+  "texture": "encroach_gun:gun/uv/pipe_shotgun",
+  "hud": "encroach_gun:gun/hud/pipe_shotgun",
+  "lod": {
+    "model": "encroach_gun:gun/lod/pipe_shotgun",
+    "texture": "encroach_gun:gun/lod/pipe_shotgun"
+  },
+  "slot": "encroach_gun:gun/slot/pipe_shotgun",
+  "animation": "encroach_gun:pipe_shotgun",
+  "use_default_animation": "pistol",
+  "third_person_animation": "default",
+  "transform": {
+    "scale": {
+      "thirdperson": [
+        0.7,
+        0.7,
+        0.7
+      ],
+      "ground": [
+        0.7,
+        0.7,
+        0.7
+      ],
+      "fixed": [
+        1.4,
+        1.4,
+        1.4
+      ]
+    }
+  },
+  "muzzle_flash": {
+    "type": "renew",
+    "texture": "tacz:flash/common_muzzle_flash",
+    "scale": 0.8,
+    "smoke_scale": 2.5,
+    "initial_speed_scale": 1.5,
+    "smoke_particle_count": 24
+  },
+  "iron_zoom": 1.15,
+  "model_fov": 60,
+  "zoom_model_fov": 50,
+  "sounds": {
+    "shoot": "encroach_gun:pipe_shotgun/homemade_shotgun_fire_1p",
+    "shoot_3p": "encroach_gun:pipe_shotgun/homemade_shotgun_fire_3p",
+    "reload_empty": "encroach_gun:pipe_shotgun/homemade_shotgun_reload_empty",
+    "reload_tactical": "encroach_gun:pipe_shotgun/homemade_shotgun_reload_normal",
+    "inspect": "tacz:db_short/db_short_inspect",
+    "inspect_empty": "tacz:db_short/db_short_inspect_empty",
+    "draw": "tacz:db_short/db_short_draw",
+    "put_away": "tacz:db_short/db_short_put_away"
+  },
+  "offhand_show": {
+    "pos": [
+      2,
+      20,
+      4
+    ],
+    "rotate": [
+      0,
+      0,
+      60
+    ],
+    "scale": [
+      0.5,
+      0.5,
+      0.5
+    ]
+  },
+  "hotbar_show": {
+    "0": {
+      "pos": [
+        -2,
+        20,
+        3
+      ],
+      "rotate": [
+        -180,
+        0,
+        120
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  }
+}

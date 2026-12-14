@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "encroach:block/build/patina_sheet_slab"
+  },
+  "type=top": {
+   "model": "encroach:block/build/patina_sheet_slab_top"
+  },
+  "type=double": {
+   "model": "encroach:block/build/patina_sheet"
+  }
+ }
+}

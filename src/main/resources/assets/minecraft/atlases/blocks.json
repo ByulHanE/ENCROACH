@@ -1,0 +1,16 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "encroach",
+        "path": "^block/(?!prop/wordmark_[a-z]+_s$).*_[ns]$"
+      }
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "ammo/slot",
+      "prefix": "ammo/slot/"
+    }
+  ]
+}

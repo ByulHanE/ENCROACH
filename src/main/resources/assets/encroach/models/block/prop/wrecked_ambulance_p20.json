@@ -1,0 +1,41 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/wrecked_ambulance",
+  "particle": "encroach:block/prop/wrecked_ambulance"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    4.2,
+    0
+   ],
+   "to": [
+    11.6,
+    16,
+    16
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      13.5473,
+      1.6229,
+      14.5486,
+      2.3594
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      4.1803,
+      3.7347,
+      4.9062,
+      4.736
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

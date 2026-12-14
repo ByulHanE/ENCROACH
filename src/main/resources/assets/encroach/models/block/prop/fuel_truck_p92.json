@@ -1,0 +1,271 @@
+{
+ "loader": "neoforge:composite",
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/fuel_truck",
+  "particle": "encroach:block/prop/fuel_truck"
+ },
+ "children": {
+  "solid": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/fuel_truck",
+    "particle": "encroach:block/prop/fuel_truck"
+   },
+   "render_type": "minecraft:cutout",
+   "elements": [
+    {
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      10,
+      12,
+      10
+     ],
+     "faces": {
+      "south": {
+       "uv": [
+        10.9375,
+        0.0,
+        11.25,
+        0.375
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        11.25,
+        0.0,
+        11.5625,
+        0.375
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        3.3125,
+        2.5,
+        3.625,
+        2.8125
+       ],
+       "texture": "#t"
+      }
+     }
+    },
+    {
+     "from": [
+      0,
+      0,
+      10
+     ],
+     "to": [
+      9,
+      11,
+      13
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        2.8125,
+        3.0,
+        3.0938,
+        3.3438
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        4.6562,
+        3.0,
+        4.9375,
+        3.3438
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        4.9375,
+        3.0,
+        5.0312,
+        3.3438
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        3.4688,
+        5.2812,
+        3.75,
+        5.375
+       ],
+       "texture": "#t"
+      }
+     }
+    },
+    {
+     "from": [
+      10.6,
+      15,
+      0
+     ],
+     "to": [
+      12,
+      16,
+      4
+     ],
+     "faces": {
+      "south": {
+       "uv": [
+        2.4219,
+        5.25,
+        2.4688,
+        5.2812
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        2.4688,
+        5.25,
+        2.5938,
+        5.2812
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        7.0938,
+        5.25,
+        7.2188,
+        5.2812
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        8.9531,
+        0.0,
+        9.0,
+        0.125
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  },
+  "glass": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/fuel_truck",
+    "particle": "encroach:block/prop/fuel_truck"
+   },
+   "render_type": "minecraft:translucent",
+   "elements": [
+    {
+     "from": [
+      0,
+      12,
+      0
+     ],
+     "to": [
+      7,
+      15,
+      8
+     ],
+     "faces": {
+      "south": {
+       "uv": [
+        13.0938,
+        5.125,
+        13.3125,
+        5.2188
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        13.3125,
+        5.125,
+        13.5625,
+        5.2188
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        5.4688,
+        2.4375,
+        5.6875,
+        2.6875
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        6.4062,
+        0.0,
+        6.625,
+        0.25
+       ],
+       "texture": "#t"
+      }
+     }
+    },
+    {
+     "from": [
+      10,
+      0,
+      0
+     ],
+     "to": [
+      12.5,
+      9,
+      8
+     ],
+     "faces": {
+      "south": {
+       "uv": [
+        2.7656,
+        4.0,
+        2.8438,
+        4.2812
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        2.8438,
+        4.0,
+        3.0938,
+        4.2812
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        7.9688,
+        4.0,
+        8.2188,
+        4.2812
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        8.6562,
+        2.4375,
+        8.7344,
+        2.6875
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

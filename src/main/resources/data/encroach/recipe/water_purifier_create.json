@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IGI",
+    "PCP",
+    "IWI"
+  ],
+  "key": {
+    "I": {
+      "item": "create:iron_sheet"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "C": {
+      "item": "minecraft:charcoal"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "W": {
+      "item": "create:cogwheel"
+    }
+  },
+  "result": {
+    "id": "encroach:water_purifier",
+    "count": 1
+  }
+}

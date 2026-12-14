@@ -1,0 +1,152 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/wordmark_quillon_s",
+  "particle": "encroach:block/prop/wordmark_quillon_s"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    12.6
+   ],
+   "to": [
+    16,
+    16,
+    13.3
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.0,
+      0.0,
+      8.0,
+      1.0
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    3.84,
+    15.4
+   ],
+   "to": [
+    16,
+    5.04,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.641,
+      8.1562,
+      7.6411,
+      8.2344
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      0.6401,
+      8.2344,
+      1.6402,
+      8.3125
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      0.6401,
+      8.375,
+      1.6402,
+      8.4062
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      0.6401,
+      8.4062,
+      1.6402,
+      8.4375
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    13.3
+   ],
+   "to": [
+    16,
+    16,
+    14.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.0,
+      2.0,
+      8.0,
+      3.0
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    14.0
+   ],
+   "to": [
+    16,
+    16,
+    14.7
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.0,
+      4.0,
+      8.0,
+      5.0
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    14.7
+   ],
+   "to": [
+    16,
+    16,
+    15.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.0,
+      6.0,
+      8.0,
+      7.0
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout"
+}

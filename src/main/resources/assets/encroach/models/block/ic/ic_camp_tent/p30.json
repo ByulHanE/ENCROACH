@@ -1,0 +1,1 @@
+{"parent":"block/block","ambientocclusion":false,"textures":{"t":"encroach:block/ic/ic_camp_tent","particle":"encroach:block/ic/ic_camp_tent"},"elements":[{"from":[15.0,0,0],"to":[16,2.6,16],"faces":{"west":{"uv":[11.875,4.8125,12.875,4.975],"texture":"#t"},"up":{"uv":[5.0,0.875,5.0625,1.875],"texture":"#t"}}}],"render_type":"minecraft:cutout"}

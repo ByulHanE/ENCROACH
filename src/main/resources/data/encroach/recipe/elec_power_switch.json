@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "minecraft:lever"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "encroach:electric_wire"
+    }
+  ],
+  "result": {
+    "id": "encroach:power_switch",
+    "count": 1
+  }
+}

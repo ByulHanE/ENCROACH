@@ -1,0 +1,4664 @@
+{
+  "bat_screech": {
+    "subtitle": "subtitles.encroach.bat_screech",
+    "sounds": [
+      {
+        "name": "encroach:bat_screech",
+        "attenuation_distance": 28
+      }
+    ]
+  },
+  "screamer_scream": {
+    "subtitle": "subtitles.encroach.screamer_scream",
+    "sounds": [
+      {
+        "name": "encroach:screamer_scream",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "screamer_idle": {
+    "subtitle": "subtitles.encroach.screamer_idle",
+    "sounds": [
+      {
+        "name": "encroach:screamer_idle0"
+      },
+      {
+        "name": "encroach:screamer_idle1"
+      },
+      {
+        "name": "encroach:screamer_idle2"
+      }
+    ]
+  },
+  "screamer_hurt": {
+    "subtitle": "subtitles.encroach.screamer_hurt",
+    "sounds": [
+      {
+        "name": "encroach:screamer_hurt0"
+      },
+      {
+        "name": "encroach:screamer_hurt1"
+      }
+    ]
+  },
+  "mother_idle": {
+    "sounds": [
+      {
+        "name": "encroach:mother_idle0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:mother_idle1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:mother_idle2",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.encroach.mother_idle"
+  },
+  "mother_hurt": {
+    "sounds": [
+      {
+        "name": "encroach:mother_hurt0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:mother_hurt1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "mother_death": {
+    "sounds": [
+      {
+        "name": "encroach:mother_death",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "mother_call": {
+    "sounds": [
+      {
+        "name": "encroach:mother_call",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "mother_lay": {
+    "sounds": [
+      {
+        "name": "encroach:mother_lay",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "corpse_burst": {
+    "sounds": [
+      {
+        "name": "encroach:corpse_burst",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "acr.contact": {
+    "subtitle": "subtitles.encroach.acr.contact",
+    "sounds": [
+      {
+        "name": "encroach:acr/contact_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/contact_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/contact_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "acr.tighten": {
+    "subtitle": "subtitles.encroach.acr.tighten",
+    "sounds": [
+      {
+        "name": "encroach:acr/tighten_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/tighten_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/tighten_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "acr.reload": {
+    "subtitle": "subtitles.encroach.acr.reload",
+    "sounds": [
+      {
+        "name": "encroach:acr/reload_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/reload_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/reload_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "acr.frag_out": {
+    "subtitle": "subtitles.encroach.acr.frag_out",
+    "sounds": [
+      {
+        "name": "encroach:acr/frag_out_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/frag_out_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/frag_out_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "acr.flash_out": {
+    "subtitle": "subtitles.encroach.acr.flash_out",
+    "sounds": [
+      {
+        "name": "encroach:acr/flash_out_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/flash_out_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/flash_out_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "acr.smoke_out": {
+    "subtitle": "subtitles.encroach.acr.smoke_out",
+    "sounds": [
+      {
+        "name": "encroach:acr/smoke_out_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/smoke_out_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/smoke_out_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "acr.man_down": {
+    "subtitle": "subtitles.encroach.acr.man_down",
+    "sounds": [
+      {
+        "name": "encroach:acr/man_down_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/man_down_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/man_down_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "acr.help": {
+    "subtitle": "subtitles.encroach.acr.help",
+    "sounds": [
+      {
+        "name": "encroach:acr/help_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/help_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/help_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "acr.medic": {
+    "subtitle": "subtitles.encroach.acr.medic",
+    "sounds": [
+      {
+        "name": "encroach:acr/medic_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/medic_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/medic_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "acr.moving": {
+    "subtitle": "subtitles.encroach.acr.moving",
+    "sounds": [
+      {
+        "name": "encroach:acr/moving_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/moving_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/moving_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "acr.moving_casualty": {
+    "subtitle": "subtitles.encroach.acr.moving_casualty",
+    "sounds": [
+      {
+        "name": "encroach:acr/moving_casualty_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/moving_casualty_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/moving_casualty_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "acr.covering": {
+    "subtitle": "subtitles.encroach.acr.covering",
+    "sounds": [
+      {
+        "name": "encroach:acr/covering_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/covering_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/covering_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "acr.healing": {
+    "subtitle": "subtitles.encroach.acr.healing",
+    "sounds": [
+      {
+        "name": "encroach:acr/healing_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/healing_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/healing_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "acr.blind": {
+    "subtitle": "subtitles.encroach.acr.blind",
+    "sounds": [
+      {
+        "name": "encroach:acr/blind_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/blind_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/blind_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "acr.sniper": {
+    "subtitle": "subtitles.encroach.acr.sniper",
+    "sounds": [
+      {
+        "name": "encroach:acr/sniper_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/sniper_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/sniper_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "acr.target_down": {
+    "subtitle": "subtitles.encroach.acr.target_down",
+    "sounds": [
+      {
+        "name": "encroach:acr/target_down_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/target_down_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/target_down_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "acr.clear": {
+    "subtitle": "subtitles.encroach.acr.clear",
+    "sounds": [
+      {
+        "name": "encroach:acr/clear_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/clear_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:acr/clear_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "acr.cough": {
+    "subtitle": "subtitles.encroach.acr.cough",
+    "sounds": [
+      {
+        "name": "encroach:acr/cough_0",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "encroach:acr/cough_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "encroach:acr/cough_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "state.st_contact": {
+    "subtitle": "subtitles.encroach.state.st_contact",
+    "sounds": [
+      {
+        "name": "encroach:state/st_contact_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_contact_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_contact_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "state.st_suspect": {
+    "subtitle": "subtitles.encroach.state.st_suspect",
+    "sounds": [
+      {
+        "name": "encroach:state/st_suspect_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_suspect_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_suspect_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "state.st_infected": {
+    "subtitle": "subtitles.encroach.state.st_infected",
+    "sounds": [
+      {
+        "name": "encroach:state/st_infected_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_infected_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_infected_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "state.st_acr": {
+    "subtitle": "subtitles.encroach.state.st_acr",
+    "sounds": [
+      {
+        "name": "encroach:state/st_acr_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_acr_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_acr_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "state.st_reload": {
+    "subtitle": "subtitles.encroach.state.st_reload",
+    "sounds": [
+      {
+        "name": "encroach:state/st_reload_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_reload_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_reload_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "state.st_frag_out": {
+    "subtitle": "subtitles.encroach.state.st_frag_out",
+    "sounds": [
+      {
+        "name": "encroach:state/st_frag_out_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_frag_out_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_frag_out_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "state.st_flash_out": {
+    "subtitle": "subtitles.encroach.state.st_flash_out",
+    "sounds": [
+      {
+        "name": "encroach:state/st_flash_out_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_flash_out_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_flash_out_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "state.st_smoke_out": {
+    "subtitle": "subtitles.encroach.state.st_smoke_out",
+    "sounds": [
+      {
+        "name": "encroach:state/st_smoke_out_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_smoke_out_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_smoke_out_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "state.st_man_down": {
+    "subtitle": "subtitles.encroach.state.st_man_down",
+    "sounds": [
+      {
+        "name": "encroach:state/st_man_down_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_man_down_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_man_down_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "state.st_help": {
+    "subtitle": "subtitles.encroach.state.st_help",
+    "sounds": [
+      {
+        "name": "encroach:state/st_help_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_help_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_help_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "state.st_medic": {
+    "subtitle": "subtitles.encroach.state.st_medic",
+    "sounds": [
+      {
+        "name": "encroach:state/st_medic_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_medic_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_medic_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "state.st_moving": {
+    "subtitle": "subtitles.encroach.state.st_moving",
+    "sounds": [
+      {
+        "name": "encroach:state/st_moving_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_moving_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_moving_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "state.st_moving_casualty": {
+    "subtitle": "subtitles.encroach.state.st_moving_casualty",
+    "sounds": [
+      {
+        "name": "encroach:state/st_moving_casualty_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_moving_casualty_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_moving_casualty_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "state.st_covering": {
+    "subtitle": "subtitles.encroach.state.st_covering",
+    "sounds": [
+      {
+        "name": "encroach:state/st_covering_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_covering_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_covering_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "state.st_healing": {
+    "subtitle": "subtitles.encroach.state.st_healing",
+    "sounds": [
+      {
+        "name": "encroach:state/st_healing_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_healing_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_healing_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "state.st_blind": {
+    "subtitle": "subtitles.encroach.state.st_blind",
+    "sounds": [
+      {
+        "name": "encroach:state/st_blind_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_blind_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_blind_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "state.st_target_down": {
+    "subtitle": "subtitles.encroach.state.st_target_down",
+    "sounds": [
+      {
+        "name": "encroach:state/st_target_down_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_target_down_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_target_down_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "state.st_clear": {
+    "subtitle": "subtitles.encroach.state.st_clear",
+    "sounds": [
+      {
+        "name": "encroach:state/st_clear_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_clear_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_clear_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "state.st_tighten": {
+    "subtitle": "subtitles.encroach.state.st_tighten",
+    "sounds": [
+      {
+        "name": "encroach:state/st_tighten_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_tighten_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_tighten_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "state.st_warn": {
+    "subtitle": "subtitles.encroach.state.st_warn",
+    "sounds": [
+      {
+        "name": "encroach:state/st_warn_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_warn_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:state/st_warn_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "state.cv_scream": {
+    "subtitle": "subtitles.encroach.state.cv_scream",
+    "sounds": [
+      {
+        "name": "encroach:state/cv_scream_0",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:state/cv_scream_1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:state/cv_scream_2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:state/cv_scream_3",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "state.cv_help": {
+    "subtitle": "subtitles.encroach.state.cv_help",
+    "sounds": [
+      {
+        "name": "encroach:state/cv_help_0",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:state/cv_help_1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:state/cv_help_2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:state/cv_help_3",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "state.cv_plead": {
+    "subtitle": "subtitles.encroach.state.cv_plead",
+    "sounds": [
+      {
+        "name": "encroach:state/cv_plead_0",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:state/cv_plead_1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:state/cv_plead_2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:state/cv_plead_3",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "state.cv_angry": {
+    "subtitle": "subtitles.encroach.state.cv_angry",
+    "sounds": [
+      {
+        "name": "encroach:state/cv_angry_0",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:state/cv_angry_1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:state/cv_angry_2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:state/cv_angry_3",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "state.cv_greet": {
+    "subtitle": "subtitles.encroach.state.cv_greet",
+    "sounds": [
+      {
+        "name": "encroach:state/cv_greet_0",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:state/cv_greet_1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:state/cv_greet_2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:state/cv_greet_3",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "state.cv_flee": {
+    "subtitle": "subtitles.encroach.state.cv_flee",
+    "sounds": [
+      {
+        "name": "encroach:state/cv_flee_0",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:state/cv_flee_1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:state/cv_flee_2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:state/cv_flee_3",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "injector_draw": {
+    "subtitle": "subtitles.encroach.injector_draw",
+    "sounds": [
+      {
+        "name": "encroach:injector/draw0",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "encroach:injector/draw1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "encroach:injector/draw2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "injector_cap": {
+    "subtitle": "subtitles.encroach.injector_cap",
+    "sounds": [
+      {
+        "name": "encroach:injector/cap0",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "encroach:injector/cap1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "encroach:injector/cap2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "injector_jab": {
+    "subtitle": "subtitles.encroach.injector_jab",
+    "sounds": [
+      {
+        "name": "encroach:injector/jab0",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "encroach:injector/jab1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "encroach:injector/jab2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "injector_inject": {
+    "subtitle": "subtitles.encroach.injector_inject",
+    "sounds": [
+      {
+        "name": "encroach:injector/inject0",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "encroach:injector/inject1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "encroach:injector/inject2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "injector_pull": {
+    "subtitle": "subtitles.encroach.injector_pull",
+    "sounds": [
+      {
+        "name": "encroach:injector/pull0",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "encroach:injector/pull1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "encroach:injector/pull2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "injector_toss": {
+    "subtitle": "subtitles.encroach.injector_toss",
+    "sounds": [
+      {
+        "name": "encroach:injector/toss0",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "encroach:injector/toss1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "encroach:injector/toss2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "injector_land": {
+    "subtitle": "subtitles.encroach.injector_land",
+    "sounds": [
+      {
+        "name": "encroach:injector/land0",
+        "attenuation_distance": 14
+      },
+      {
+        "name": "encroach:injector/land1",
+        "attenuation_distance": 14
+      },
+      {
+        "name": "encroach:injector/land2",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "sea.tentacle_lash": {
+    "subtitle": "subtitles.encroach.sea.tentacle_lash",
+    "sounds": [
+      {
+        "name": "encroach:sea/tentacle_lash0",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:sea/tentacle_lash1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:sea/tentacle_lash2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "sea.grab": {
+    "subtitle": "subtitles.encroach.sea.grab",
+    "sounds": [
+      {
+        "name": "encroach:sea/grab0",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:sea/grab1",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "sea.ink": {
+    "subtitle": "subtitles.encroach.sea.ink",
+    "sounds": [
+      {
+        "name": "encroach:sea/ink0",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:sea/ink1",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "sea.gurgle": {
+    "subtitle": "subtitles.encroach.sea.gurgle",
+    "sounds": [
+      {
+        "name": "encroach:sea/gurgle0",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "encroach:sea/gurgle1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "encroach:sea/gurgle2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "sea.bite": {
+    "subtitle": "subtitles.encroach.sea.bite",
+    "sounds": [
+      {
+        "name": "encroach:sea/bite0",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:sea/bite1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:sea/bite2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "sea.roar": {
+    "subtitle": "subtitles.encroach.sea.roar",
+    "sounds": [
+      {
+        "name": "encroach:sea/roar0",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "encroach:sea/roar1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "sea.sever": {
+    "subtitle": "subtitles.encroach.sea.sever",
+    "sounds": [
+      {
+        "name": "encroach:sea/sever0",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:sea/sever1",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "sea.flesh_hurt": {
+    "subtitle": "subtitles.encroach.sea.flesh_hurt",
+    "sounds": [
+      {
+        "name": "encroach:sea/flesh_hurt0",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:sea/flesh_hurt1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:sea/flesh_hurt2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "sea.fuse": {
+    "subtitle": "subtitles.encroach.sea.fuse",
+    "sounds": [
+      {
+        "name": "encroach:sea/fuse0",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "sea.click": {
+    "subtitle": "subtitles.encroach.sea.click",
+    "sounds": [
+      {
+        "name": "encroach:sea/click0",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:sea/click1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:sea/click2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "sea.sonar_charge": {
+    "subtitle": "subtitles.encroach.sea.sonar_charge",
+    "sounds": [
+      {
+        "name": "encroach:sea/sonar_charge0",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "sea.sonar": {
+    "subtitle": "subtitles.encroach.sea.sonar",
+    "sounds": [
+      {
+        "name": "encroach:sea/sonar0",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "encroach:sea/sonar1",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "sea.sonar_break": {
+    "subtitle": "subtitles.encroach.sea.sonar_break",
+    "sounds": [
+      {
+        "name": "encroach:sea/sonar_break0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:sea/sonar_break1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "sea.swell": {
+    "subtitle": "subtitles.encroach.sea.swell",
+    "sounds": [
+      {
+        "name": "encroach:sea/swell0",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:sea/swell1",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "boss.appear": {
+    "subtitle": "subtitles.encroach.boss.appear",
+    "sounds": [
+      {
+        "name": "encroach:boss/appear0",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "boss.idle": {
+    "subtitle": "subtitles.encroach.boss.idle",
+    "sounds": [
+      {
+        "name": "encroach:boss/idle0",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:boss/idle1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:boss/idle2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "boss.slam": {
+    "subtitle": "subtitles.encroach.boss.slam",
+    "sounds": [
+      {
+        "name": "encroach:boss/slam0",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "encroach:boss/slam1",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "encroach:boss/slam2",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "boss.sweep": {
+    "subtitle": "subtitles.encroach.boss.sweep",
+    "sounds": [
+      {
+        "name": "encroach:boss/sweep0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:boss/sweep1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "boss.burrow": {
+    "subtitle": "subtitles.encroach.boss.burrow",
+    "sounds": [
+      {
+        "name": "encroach:boss/burrow0",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "encroach:boss/burrow1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "boss.spit": {
+    "subtitle": "subtitles.encroach.boss.spit",
+    "sounds": [
+      {
+        "name": "encroach:boss/spit0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:boss/spit1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "boss.hurt": {
+    "subtitle": "subtitles.encroach.boss.hurt",
+    "sounds": [
+      {
+        "name": "encroach:boss/hurt0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:boss/hurt1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:boss/hurt2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "boss.sever": {
+    "subtitle": "subtitles.encroach.boss.sever",
+    "sounds": [
+      {
+        "name": "encroach:boss/sever0",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "encroach:boss/sever1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "boss.death": {
+    "subtitle": "subtitles.encroach.boss.death",
+    "sounds": [
+      {
+        "name": "encroach:boss/death0",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "boss.roar": {
+    "subtitle": "subtitles.encroach.boss.roar",
+    "sounds": [
+      {
+        "name": "encroach:boss/roar0",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "encroach:boss/roar1",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "boss.tongue": {
+    "subtitle": "subtitles.encroach.boss.tongue",
+    "sounds": [
+      {
+        "name": "encroach:boss/tongue0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:boss/tongue1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "boss.bite": {
+    "subtitle": "subtitles.encroach.boss.bite",
+    "sounds": [
+      {
+        "name": "encroach:boss/bite0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:boss/bite1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:boss/bite2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "boss.hair": {
+    "subtitle": "subtitles.encroach.boss.hair",
+    "sounds": [
+      {
+        "name": "encroach:boss/hair0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:boss/hair1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "boss.emerge": {
+    "subtitle": "subtitles.encroach.boss.emerge",
+    "sounds": [
+      {
+        "name": "encroach:boss/emerge0",
+        "attenuation_distance": 80
+      },
+      {
+        "name": "encroach:boss/emerge1",
+        "attenuation_distance": 80
+      }
+    ]
+  },
+  "bile.idle": {
+    "subtitle": "subtitles.encroach.bile.idle",
+    "sounds": [
+      {
+        "name": "encroach:bile/idle0",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "encroach:bile/idle1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "encroach:bile/idle2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "bile.hurt": {
+    "subtitle": "subtitles.encroach.bile.hurt",
+    "sounds": [
+      {
+        "name": "encroach:bile/hurt0",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "encroach:bile/hurt1",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "bile.death": {
+    "subtitle": "subtitles.encroach.bile.death",
+    "sounds": [
+      {
+        "name": "encroach:bile/death0",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "bile.vomit": {
+    "subtitle": "subtitles.encroach.bile.vomit",
+    "sounds": [
+      {
+        "name": "encroach:bile/vomit0",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "encroach:bile/vomit1",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "bile.slam": {
+    "subtitle": "subtitles.encroach.bile.slam",
+    "sounds": [
+      {
+        "name": "encroach:bile/slam0",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "encroach:bile/slam1",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "bile.gurgle": {
+    "subtitle": "subtitles.encroach.bile.gurgle",
+    "sounds": [
+      {
+        "name": "encroach:bile/gurgle0",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "encroach:bile/gurgle1",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "glutton.idle": {
+    "subtitle": "subtitles.encroach.glutton.idle",
+    "sounds": [
+      {
+        "name": "encroach:glutton/idle0",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "encroach:glutton/idle1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "encroach:glutton/idle2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "glutton.sniff": {
+    "subtitle": "subtitles.encroach.glutton.sniff",
+    "sounds": [
+      {
+        "name": "encroach:glutton/sniff0",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "encroach:glutton/sniff1",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "glutton.bite": {
+    "subtitle": "subtitles.encroach.glutton.bite",
+    "sounds": [
+      {
+        "name": "encroach:glutton/bite0",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "encroach:glutton/bite1",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "glutton.rip": {
+    "subtitle": "subtitles.encroach.glutton.rip",
+    "sounds": [
+      {
+        "name": "encroach:glutton/rip0",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "encroach:glutton/rip1",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "glutton.chew": {
+    "subtitle": "subtitles.encroach.glutton.chew",
+    "sounds": [
+      {
+        "name": "encroach:glutton/chew0",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "encroach:glutton/chew1",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "glutton.burp": {
+    "subtitle": "subtitles.encroach.glutton.burp",
+    "sounds": [
+      {
+        "name": "encroach:glutton/burp0",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "encroach:glutton/burp1",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "glutton.stuff": {
+    "subtitle": "subtitles.encroach.glutton.stuff",
+    "sounds": [
+      {
+        "name": "encroach:glutton/stuff0",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "glutton.claw": {
+    "subtitle": "subtitles.encroach.glutton.claw",
+    "sounds": [
+      {
+        "name": "encroach:glutton/claw0",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "encroach:glutton/claw1",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "glutton.maw": {
+    "subtitle": "subtitles.encroach.glutton.maw",
+    "sounds": [
+      {
+        "name": "encroach:glutton/maw0",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "encroach:glutton/maw1",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "glutton.vomit": {
+    "subtitle": "subtitles.encroach.glutton.vomit",
+    "sounds": [
+      {
+        "name": "encroach:glutton/vomit0",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "encroach:glutton/vomit1",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "glutton.rage": {
+    "subtitle": "subtitles.encroach.glutton.rage",
+    "sounds": [
+      {
+        "name": "encroach:glutton/rage0",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "encroach:glutton/rage1",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "glutton.hurt": {
+    "subtitle": "subtitles.encroach.glutton.hurt",
+    "sounds": [
+      {
+        "name": "encroach:glutton/hurt0",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "encroach:glutton/hurt1",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "glutton.death": {
+    "subtitle": "subtitles.encroach.glutton.death",
+    "sounds": [
+      {
+        "name": "encroach:glutton/death0",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "mother.scythe": {
+    "subtitle": "subtitles.encroach.mother.scythe",
+    "sounds": [
+      {
+        "name": "encroach:mother/scythe0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:mother/scythe1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "mother.tail": {
+    "subtitle": "subtitles.encroach.mother.tail",
+    "sounds": [
+      {
+        "name": "encroach:mother/tail0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:mother/tail1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "mother.quills": {
+    "subtitle": "subtitles.encroach.mother.quills",
+    "sounds": [
+      {
+        "name": "encroach:mother/quills0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:mother/quills1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "mother.stab": {
+    "subtitle": "subtitles.encroach.mother.stab",
+    "sounds": [
+      {
+        "name": "encroach:mother/stab0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:mother/stab1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "mother.inject": {
+    "subtitle": "subtitles.encroach.mother.inject",
+    "sounds": [
+      {
+        "name": "encroach:mother/inject0",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "encroach:mother/inject1",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "mother.burrow": {
+    "subtitle": "subtitles.encroach.mother.burrow",
+    "sounds": [
+      {
+        "name": "encroach:mother/burrow0",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "mother.plant": {
+    "subtitle": "subtitles.encroach.mother.plant",
+    "sounds": [
+      {
+        "name": "encroach:mother/plant0",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "aspido.hiss": {
+    "subtitle": "subtitles.encroach.aspido.hiss",
+    "sounds": [
+      {
+        "name": "encroach:aspido/hiss0",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "encroach:aspido/hiss1",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "aspido.blast": {
+    "subtitle": "subtitles.encroach.aspido.blast",
+    "sounds": [
+      {
+        "name": "encroach:aspido/blast0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:aspido/blast1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "aspido.pop": {
+    "subtitle": "subtitles.encroach.aspido.pop",
+    "sounds": [
+      {
+        "name": "encroach:aspido/pop0",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "encroach:aspido/pop1",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "aspido.dash": {
+    "subtitle": "subtitles.encroach.aspido.dash",
+    "sounds": [
+      {
+        "name": "encroach:aspido/dash0",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "encroach:aspido/dash1",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "aspido.spin": {
+    "subtitle": "subtitles.encroach.aspido.spin",
+    "sounds": [
+      {
+        "name": "encroach:aspido/spin0",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "aspido.flip": {
+    "subtitle": "subtitles.encroach.aspido.flip",
+    "sounds": [
+      {
+        "name": "encroach:aspido/flip0",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "bile.squelch": {
+    "subtitle": "subtitles.encroach.bile.squelch",
+    "sounds": [
+      {
+        "name": "encroach:bile/squelch0",
+        "attenuation_distance": 10
+      },
+      {
+        "name": "encroach:bile/squelch1",
+        "attenuation_distance": 10
+      }
+    ]
+  },
+  "bile.step": {
+    "subtitle": "subtitles.encroach.bile.step",
+    "sounds": [
+      {
+        "name": "encroach:bile/step0",
+        "attenuation_distance": 8
+      },
+      {
+        "name": "encroach:bile/step1",
+        "attenuation_distance": 8
+      },
+      {
+        "name": "encroach:bile/step2",
+        "attenuation_distance": 8
+      }
+    ]
+  },
+  "bile.slosh": {
+    "subtitle": "subtitles.encroach.bile.slosh",
+    "sounds": [
+      {
+        "name": "encroach:bile/slosh0",
+        "attenuation_distance": 10
+      },
+      {
+        "name": "encroach:bile/slosh1",
+        "attenuation_distance": 10
+      }
+    ]
+  },
+  "bile.spray": {
+    "subtitle": "subtitles.encroach.bile.spray",
+    "sounds": [
+      {
+        "name": "encroach:bile/spray0",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "bile.throw": {
+    "subtitle": "subtitles.encroach.bile.throw",
+    "sounds": [
+      {
+        "name": "encroach:bile/throw0",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "bile.splat": {
+    "subtitle": "subtitles.encroach.bile.splat",
+    "sounds": [
+      {
+        "name": "encroach:bile/splat0",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "encroach:bile/splat1",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "bile.suck": {
+    "subtitle": "subtitles.encroach.bile.suck",
+    "sounds": [
+      {
+        "name": "encroach:bile/suck0",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "bile.scream": {
+    "subtitle": "subtitles.encroach.bile.scream",
+    "sounds": [
+      {
+        "name": "encroach:bile/scream0",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "bile.burst": {
+    "subtitle": "subtitles.encroach.bile.burst",
+    "sounds": [
+      {
+        "name": "encroach:bile/burst0",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "bile.slap": {
+    "subtitle": "subtitles.encroach.bile.slap",
+    "sounds": [
+      {
+        "name": "encroach:bile/slap0",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "encroach:bile/slap1",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "bile.ram": {
+    "subtitle": "subtitles.encroach.bile.ram",
+    "sounds": [
+      {
+        "name": "encroach:bile/ram0",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "bile.rip": {
+    "subtitle": "subtitles.encroach.bile.rip",
+    "sounds": [
+      {
+        "name": "encroach:bile/rip0",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "dog.bark": {
+    "subtitle": "subtitles.encroach.dog.bark",
+    "sounds": [
+      {
+        "name": "encroach:dog/bark0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:dog/bark1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:dog/bark2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "encroach:dog/bark3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "dog.growl": {
+    "subtitle": "subtitles.encroach.dog.growl",
+    "sounds": [
+      {
+        "name": "encroach:dog/growl0",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "encroach:dog/growl1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "encroach:dog/growl2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "dog.whine": {
+    "subtitle": "subtitles.encroach.dog.whine",
+    "sounds": [
+      {
+        "name": "encroach:dog/whine0",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "encroach:dog/whine1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "encroach:dog/whine2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "dog.pant": {
+    "subtitle": "subtitles.encroach.dog.pant",
+    "sounds": [
+      {
+        "name": "encroach:dog/pant0",
+        "attenuation_distance": 10
+      },
+      {
+        "name": "encroach:dog/pant1",
+        "attenuation_distance": 10
+      }
+    ]
+  },
+  "dog.hurt": {
+    "subtitle": "subtitles.encroach.dog.hurt",
+    "sounds": [
+      {
+        "name": "encroach:dog/hurt0",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "encroach:dog/hurt1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "encroach:dog/hurt2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "dog.death": {
+    "subtitle": "subtitles.encroach.dog.death",
+    "sounds": [
+      {
+        "name": "encroach:dog/death0",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "encroach:dog/death1",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "smoke.rustle": {
+    "subtitle": "subtitles.encroach.smoke.rustle",
+    "sounds": [
+      {
+        "name": "encroach:smoke/rustle0",
+        "attenuation_distance": 6
+      },
+      {
+        "name": "encroach:smoke/rustle1",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "smoke.pull": {
+    "subtitle": "subtitles.encroach.smoke.pull",
+    "sounds": [
+      {
+        "name": "encroach:smoke/pull0",
+        "attenuation_distance": 6
+      },
+      {
+        "name": "encroach:smoke/pull1",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "smoke.lid_open": {
+    "subtitle": "subtitles.encroach.smoke.lid_open",
+    "sounds": [
+      {
+        "name": "encroach:smoke/lid_open0",
+        "attenuation_distance": 8
+      },
+      {
+        "name": "encroach:smoke/lid_open1",
+        "attenuation_distance": 8
+      }
+    ]
+  },
+  "smoke.lid_close": {
+    "subtitle": "subtitles.encroach.smoke.lid_close",
+    "sounds": [
+      {
+        "name": "encroach:smoke/lid_close0",
+        "attenuation_distance": 8
+      }
+    ]
+  },
+  "smoke.strike": {
+    "subtitle": "subtitles.encroach.smoke.strike",
+    "sounds": [
+      {
+        "name": "encroach:smoke/strike0",
+        "attenuation_distance": 8
+      },
+      {
+        "name": "encroach:smoke/strike1",
+        "attenuation_distance": 8
+      }
+    ]
+  },
+  "smoke.match": {
+    "subtitle": "subtitles.encroach.smoke.match",
+    "sounds": [
+      {
+        "name": "encroach:smoke/match0",
+        "attenuation_distance": 8
+      },
+      {
+        "name": "encroach:smoke/match1",
+        "attenuation_distance": 8
+      }
+    ]
+  },
+  "smoke.shake": {
+    "subtitle": "subtitles.encroach.smoke.shake",
+    "sounds": [
+      {
+        "name": "encroach:smoke/shake0",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "smoke.inhale": {
+    "subtitle": "subtitles.encroach.smoke.inhale",
+    "sounds": [
+      {
+        "name": "encroach:smoke/inhale0",
+        "attenuation_distance": 6
+      },
+      {
+        "name": "encroach:smoke/inhale1",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "smoke.exhale": {
+    "subtitle": "subtitles.encroach.smoke.exhale",
+    "sounds": [
+      {
+        "name": "encroach:smoke/exhale0",
+        "attenuation_distance": 8
+      },
+      {
+        "name": "encroach:smoke/exhale1",
+        "attenuation_distance": 8
+      },
+      {
+        "name": "encroach:smoke/exhale2",
+        "attenuation_distance": 8
+      }
+    ]
+  },
+  "smoke.flick": {
+    "subtitle": "subtitles.encroach.smoke.flick",
+    "sounds": [
+      {
+        "name": "encroach:smoke/flick0",
+        "attenuation_distance": 8
+      }
+    ]
+  },
+  "smoke.land": {
+    "subtitle": "subtitles.encroach.smoke.land",
+    "sounds": [
+      {
+        "name": "encroach:smoke/land0",
+        "attenuation_distance": 6
+      },
+      {
+        "name": "encroach:smoke/land1",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "dog.whistle": {
+    "subtitle": "subtitles.encroach.dog.whistle",
+    "sounds": [
+      {
+        "name": "encroach:dog/whistle",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "smoke.scrape": {
+    "subtitle": "subtitles.encroach.smoke.scrape",
+    "sounds": [
+      {
+        "name": "encroach:smoke/scrape0",
+        "attenuation_distance": 6
+      },
+      {
+        "name": "encroach:smoke/scrape1",
+        "attenuation_distance": 6
+      },
+      {
+        "name": "encroach:smoke/scrape2",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "sanity.whisper": {
+    "subtitle": "subtitles.encroach.sanity.whisper",
+    "sounds": [
+      {
+        "name": "encroach:sanity/whisper0",
+        "attenuation_distance": 10
+      },
+      {
+        "name": "encroach:sanity/whisper1",
+        "attenuation_distance": 10
+      },
+      {
+        "name": "encroach:sanity/whisper2",
+        "attenuation_distance": 10
+      },
+      {
+        "name": "encroach:sanity/whisper3",
+        "attenuation_distance": 10
+      }
+    ]
+  },
+  "sanity.ringing": {
+    "subtitle": "subtitles.encroach.sanity.ringing",
+    "sounds": [
+      {
+        "name": "encroach:sanity/ringing0",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "sanity.stinger": {
+    "subtitle": "subtitles.encroach.sanity.stinger",
+    "sounds": [
+      {
+        "name": "encroach:sanity/stinger0",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "encroach:sanity/stinger1",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "ib.silence": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/silence"
+      }
+    ]
+  },
+  "ib.blocks.cloth.hit": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/cloth/hit01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/cloth/hit02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/cloth/hit03"
+      }
+    ]
+  },
+  "ib.blocks.concrete.break": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/concrete/break01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/concrete/break02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/concrete/break03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/concrete/break04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/concrete/break05"
+      }
+    ]
+  },
+  "ib.blocks.concrete.hit": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/concrete/hit01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/concrete/hit02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/concrete/hit03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/concrete/hit04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/concrete/hit05"
+      }
+    ]
+  },
+  "ib.blocks.concrete.impact": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/concrete/impact01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/concrete/impact02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/concrete/impact03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/concrete/impact04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/concrete/impact05"
+      }
+    ]
+  },
+  "ib.blocks.dirt.hit": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/dirt/hit01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/dirt/hit02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/dirt/hit03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/dirt/hit04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/dirt/hit05"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/dirt/hit06"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/dirt/hit07"
+      }
+    ]
+  },
+  "ib.blocks.dirt.debris": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/dirt/debris01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/dirt/debris02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/dirt/debris03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/dirt/debris04"
+      }
+    ]
+  },
+  "ib.blocks.fabric.hit": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/fabric/hit01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/fabric/hit02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/fabric/hit03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/fabric/hit04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/fabric/hit05"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/fabric/hit06"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/fabric/hit07"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/fabric/hit08"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/fabric/hit09"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/fabric/hit10"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/fabric/hit11"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/fabric/hit12"
+      }
+    ]
+  },
+  "ib.blocks.foliage.impact": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/foliage/impact01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/foliage/impact02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/foliage/impact03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/foliage/impact04"
+      }
+    ]
+  },
+  "ib.blocks.fragile.hit": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/fragile/hit01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/fragile/hit02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/fragile/hit03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/fragile/hit04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/fragile/hit05"
+      }
+    ]
+  },
+  "ib.blocks.glass.break": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/glass/break01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/glass/break02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/glass/break03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/glass/break04"
+      }
+    ]
+  },
+  "ib.blocks.glass.debris": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/glass/debris01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/glass/debris02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/glass/debris03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/glass/debris04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/glass/debris05"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/glass/debris06"
+      }
+    ]
+  },
+  "ib.blocks.glass.impact": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/glass/impact01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/glass/impact02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/glass/impact03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/glass/impact04"
+      }
+    ]
+  },
+  "ib.blocks.grass.debris": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/grass/debris01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/grass/debris02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/grass/debris03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/grass/debris04"
+      }
+    ]
+  },
+  "ib.blocks.grass.hit": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/grass/hit01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/grass/hit02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/grass/hit03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/grass/hit04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/grass/hit05"
+      }
+    ]
+  },
+  "ib.blocks.gravel.hit": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/gravel/hit01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/gravel/hit02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/gravel/hit03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/gravel/hit04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/gravel/hit05"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/gravel/hit06"
+      }
+    ]
+  },
+  "ib.blocks.ice.impact": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/ice/impact01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/ice/impact02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/ice/impact03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/ice/impact04"
+      }
+    ]
+  },
+  "ib.blocks.metal.break": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal/break01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal/break02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal/break03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal/break04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal/break05"
+      }
+    ]
+  },
+  "ib.blocks.metal.hit": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal/hit01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal/hit02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal/hit03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal/hit04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal/hit05"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal/hit06"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal/hit07"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal/hit08"
+      }
+    ]
+  },
+  "ib.blocks.metal.superhit": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal/superhit01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal/superhit02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal/superhit03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal/superhit04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal/superhit05"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal/superhit06"
+      }
+    ]
+  },
+  "ib.blocks.metal.debris": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal/debris01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal/debris02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal/debris03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal/debris04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal/debris05"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal/debris06"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal/debris07"
+      }
+    ]
+  },
+  "ib.blocks.metal_thick.hit": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal_thick/hit01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal_thick/hit02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal_thick/hit03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal_thick/hit04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal_thick/hit05"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal_thick/hit06"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/metal_thick/hit07"
+      }
+    ]
+  },
+  "ib.blocks.mud.impact": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/mud/impact01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/mud/impact02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/mud/impact03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/mud/impact04"
+      }
+    ]
+  },
+  "ib.blocks.sand.break": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/sand/break01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/sand/break02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/sand/break03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/sand/break04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/sand/break05"
+      }
+    ]
+  },
+  "ib.blocks.sand.hit": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/sand/hit01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/sand/hit02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/sand/hit03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/sand/hit04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/sand/hit05"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/sand/hit06"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/sand/hit07"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/sand/hit08"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/sand/hit09"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/sand/hit10"
+      }
+    ]
+  },
+  "ib.blocks.snow.hit": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/snow/hit01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/snow/hit02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/snow/hit03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/snow/hit04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/snow/hit05"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/snow/hit06"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/snow/hit07"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/snow/hit08"
+      }
+    ]
+  },
+  "ib.blocks.stone.break": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/stone/break01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/stone/break02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/stone/break03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/stone/break04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/stone/break05"
+      }
+    ]
+  },
+  "ib.blocks.stone.hit": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/stone/hit01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/stone/hit02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/stone/hit03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/stone/hit04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/stone/hit05"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/stone/hit06"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/stone/hit07"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/stone/hit08"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/stone/hit09"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/stone/hit10"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/stone/hit11"
+      }
+    ]
+  },
+  "ib.blocks.wood.hit": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood/hit01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood/hit02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood/hit03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood/hit04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood/hit05"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood/hit06"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood/hit07"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood/hit08"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood/hit09"
+      }
+    ]
+  },
+  "ib.blocks.wood.debris": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood/debris01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood/debris02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood/debris03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood/debris04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood/debris05"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood/debris06"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood/debris07"
+      }
+    ]
+  },
+  "ib.blocks.wood.break": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood/break01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood/break02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood/break03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood/break04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood/break05"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood/break06"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood/break07"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood/break08"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood/break09"
+      }
+    ]
+  },
+  "ib.blocks.wood_log.debris": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood_log/debris01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood_log/debris02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood_log/debris03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood_log/debris04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood_log/debris05"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood_log/debris06"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood_log/debris07"
+      }
+    ]
+  },
+  "ib.blocks.wood_log.hit": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood_log/hit01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood_log/hit02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood_log/hit03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/blocks/wood_log/hit04"
+      }
+    ]
+  },
+  "ib.bullets.flyby.50bmg": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/50bmg/01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/50bmg/02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/50bmg/03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/50bmg/04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/50bmg/05"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/50bmg/06"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/50bmg/07"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/50bmg/08"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/50bmg/09"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/50bmg/10"
+      }
+    ]
+  },
+  "ib.bullets.flyby.pistol": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/pistol/01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/pistol/02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/pistol/03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/pistol/04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/pistol/05"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/pistol/06"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/pistol/07"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/pistol/08"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/pistol/09"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/pistol/10"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/pistol/11"
+      }
+    ]
+  },
+  "ib.bullets.flyby.rifle": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/rifle/01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/rifle/02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/rifle/03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/rifle/04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/rifle/05"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/rifle/06"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/rifle/07"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/rifle/08"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/rifle/09"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/rifle/10"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/rifle/11"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/rifle/12"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/rifle/13"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/rifle/14"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/rifle/15"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/rifle/16"
+      }
+    ]
+  },
+  "ib.bullets.flyby.rocket": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/rocket/01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/rocket/02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/rocket/03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/rocket/04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/rocket/05"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/rocket/06"
+      }
+    ]
+  },
+  "ib.bullets.flyby.sniper": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/sniper/01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/sniper/02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/sniper/03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/sniper/04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/sniper/05"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/sniper/06"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/sniper/07"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/sniper/08"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/sniper/09"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/sniper/10"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/sniper/11"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/sniper/12"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/flyby/sniper/13"
+      }
+    ]
+  },
+  "ib.bullets.crack.50bmg": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/crack/50bmg/01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/crack/50bmg/02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/crack/50bmg/03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/crack/50bmg/04"
+      }
+    ]
+  },
+  "ib.bullets.crack.rifle": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/crack/rifle/01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/crack/rifle/02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/crack/rifle/03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/crack/rifle/04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/crack/rifle/05"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/crack/rifle/06"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/crack/rifle/07"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/crack/rifle/08"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/crack/rifle/09"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/crack/rifle/10"
+      }
+    ]
+  },
+  "ib.bullets.crack.sniper": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/crack/sniper/01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/crack/sniper/02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/crack/sniper/08"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/crack/sniper/04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/crack/sniper/05"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/crack/sniper/06"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/crack/sniper/07"
+      }
+    ]
+  },
+  "ib.bullets.ricochet.50bmg": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/50bmg/01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/50bmg/02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/50bmg/03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/50bmg/04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/50bmg/05"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/50bmg/06"
+      }
+    ]
+  },
+  "ib.bullets.ricochet.pistol": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/pistol/01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/pistol/02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/pistol/03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/pistol/04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/pistol/05"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/pistol/06"
+      }
+    ]
+  },
+  "ib.bullets.ricochet.rifle": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/rifle/01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/rifle/02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/rifle/03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/rifle/04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/rifle/05"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/rifle/06"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/rifle/07"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/rifle/08"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/rifle/09"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/rifle/10"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/rifle/11"
+      }
+    ]
+  },
+  "ib.bullets.ricochet.sniper": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/sniper/01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/sniper/02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/sniper/03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/sniper/04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/sniper/05"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/sniper/06"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/sniper/07"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/sniper/08"
+      }
+    ]
+  },
+  "ib.bullets.ricochet.mg": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/mg/01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/mg/02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/mg/03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/mg/04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/mg/05"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/bullets/ricochet/mg/06"
+      }
+    ]
+  },
+  "ib.generic.impact": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/generic/impact0"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/generic/impact1"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/generic/impact2"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/generic/impact3"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/generic/impact4"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/generic/impact5"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/generic/impact6"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/generic/impact7"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/generic/impact8"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/generic/impact9"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/generic/impact10"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/generic/impact11"
+      }
+    ]
+  },
+  "ib.reverb.12g.close": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/12g/close"
+      }
+    ]
+  },
+  "ib.reverb.12g.far": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/12g/far"
+      }
+    ]
+  },
+  "ib.reverb.12g.medium": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/12g/medium"
+      }
+    ]
+  },
+  "ib.reverb.12g.superfar": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/12g/superfar"
+      }
+    ]
+  },
+  "ib.reverb.30-06.close": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/30-06/close"
+      }
+    ]
+  },
+  "ib.reverb.30-06.far": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/30-06/far"
+      }
+    ]
+  },
+  "ib.reverb.30-06.medium": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/30-06/medium"
+      }
+    ]
+  },
+  "ib.reverb.30-06.superfar": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/30-06/superfar"
+      }
+    ]
+  },
+  "ib.reverb.308.close": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/308/close"
+      }
+    ]
+  },
+  "ib.reverb.308.far": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/308/far"
+      }
+    ]
+  },
+  "ib.reverb.308.medium": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/308/medium"
+      }
+    ]
+  },
+  "ib.reverb.308.superfar": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/308/superfar"
+      }
+    ]
+  },
+  "ib.reverb.338.close": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/338/close"
+      }
+    ]
+  },
+  "ib.reverb.338.far": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/338/far"
+      }
+    ]
+  },
+  "ib.reverb.338.medium": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/338/medium"
+      }
+    ]
+  },
+  "ib.reverb.338.superfar": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/338/superfar"
+      }
+    ]
+  },
+  "ib.reverb.357_mag.close": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/357_mag/close"
+      }
+    ]
+  },
+  "ib.reverb.357_mag.far": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/357_mag/far"
+      }
+    ]
+  },
+  "ib.reverb.357_mag.medium": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/357_mag/medium"
+      }
+    ]
+  },
+  "ib.reverb.357_mag.superfar": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/357_mag/superfar"
+      }
+    ]
+  },
+  "ib.reverb.45_70.close": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/45_70/close"
+      }
+    ]
+  },
+  "ib.reverb.45_70.far": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/45_70/far"
+      }
+    ]
+  },
+  "ib.reverb.45_70.medium": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/45_70/medium"
+      }
+    ]
+  },
+  "ib.reverb.45_70.superfar": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/45_70/superfar"
+      }
+    ]
+  },
+  "ib.reverb.45acp.close": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/45acp/close"
+      }
+    ]
+  },
+  "ib.reverb.45acp.far": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/45acp/far"
+      }
+    ]
+  },
+  "ib.reverb.45acp.medium": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/45acp/medium"
+      }
+    ]
+  },
+  "ib.reverb.45acp.superfar": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/45acp/superfar"
+      }
+    ]
+  },
+  "ib.reverb.46x30.close": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/46x30/close"
+      }
+    ]
+  },
+  "ib.reverb.46x30.far": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/46x30/far"
+      }
+    ]
+  },
+  "ib.reverb.46x30.medium": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/46x30/medium"
+      }
+    ]
+  },
+  "ib.reverb.46x30.superfar": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/46x30/superfar"
+      }
+    ]
+  },
+  "ib.reverb.50ae.close": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/50ae/close"
+      }
+    ]
+  },
+  "ib.reverb.50ae.far": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/50ae/far"
+      }
+    ]
+  },
+  "ib.reverb.50ae.medium": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/50ae/medium"
+      }
+    ]
+  },
+  "ib.reverb.50ae.superfar": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/50ae/superfar"
+      }
+    ]
+  },
+  "ib.reverb.50bmg.close": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/50bmg/close"
+      }
+    ]
+  },
+  "ib.reverb.50bmg.far": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/50bmg/far"
+      }
+    ]
+  },
+  "ib.reverb.50bmg.medium": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/50bmg/medium"
+      }
+    ]
+  },
+  "ib.reverb.50bmg.superfar": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/50bmg/superfar"
+      }
+    ]
+  },
+  "ib.reverb.57x28.close": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/57x28/close"
+      }
+    ]
+  },
+  "ib.reverb.57x28.far": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/57x28/far"
+      }
+    ]
+  },
+  "ib.reverb.57x28.medium": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/57x28/medium"
+      }
+    ]
+  },
+  "ib.reverb.57x28.superfar": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/57x28/superfar"
+      }
+    ]
+  },
+  "ib.reverb.58x42.close": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/58x42/close"
+      }
+    ]
+  },
+  "ib.reverb.58x42.far": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/58x42/far"
+      }
+    ]
+  },
+  "ib.reverb.58x42.medium": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/58x42/medium"
+      }
+    ]
+  },
+  "ib.reverb.58x42.superfar": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/58x42/superfar"
+      }
+    ]
+  },
+  "ib.reverb.5_56x45.close": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/5_56x45/close"
+      }
+    ]
+  },
+  "ib.reverb.5_56x45.far": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/5_56x45/far"
+      }
+    ]
+  },
+  "ib.reverb.5_56x45.medium": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/5_56x45/medium"
+      }
+    ]
+  },
+  "ib.reverb.5_56x45.superfar": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/5_56x45/superfar"
+      }
+    ]
+  },
+  "ib.reverb.68x51fury.close": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/68x51fury/close"
+      }
+    ]
+  },
+  "ib.reverb.68x51fury.far": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/68x51fury/far"
+      }
+    ]
+  },
+  "ib.reverb.68x51fury.medium": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/68x51fury/medium"
+      }
+    ]
+  },
+  "ib.reverb.68x51fury.superfar": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/68x51fury/superfar"
+      }
+    ]
+  },
+  "ib.reverb.762x25.close": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/762x25/close"
+      }
+    ]
+  },
+  "ib.reverb.762x25.far": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/762x25/far"
+      }
+    ]
+  },
+  "ib.reverb.762x25.medium": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/762x25/medium"
+      }
+    ]
+  },
+  "ib.reverb.762x25.superfar": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/762x25/superfar"
+      }
+    ]
+  },
+  "ib.reverb.762x54.close": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/762x54/close"
+      }
+    ]
+  },
+  "ib.reverb.762x54.far": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/762x54/far"
+      }
+    ]
+  },
+  "ib.reverb.762x54.medium": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/762x54/medium"
+      }
+    ]
+  },
+  "ib.reverb.762x54.superfar": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/762x54/superfar"
+      }
+    ]
+  },
+  "ib.reverb.7_62x39.close": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/7_62x39/close"
+      }
+    ]
+  },
+  "ib.reverb.7_62x39.far": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/7_62x39/far"
+      }
+    ]
+  },
+  "ib.reverb.7_62x39.medium": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/7_62x39/medium"
+      }
+    ]
+  },
+  "ib.reverb.7_62x39.superfar": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/7_62x39/superfar"
+      }
+    ]
+  },
+  "ib.reverb.9mm.close": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/9mm/close"
+      }
+    ]
+  },
+  "ib.reverb.9mm.far": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/9mm/far"
+      }
+    ]
+  },
+  "ib.reverb.9mm.medium": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/9mm/medium"
+      }
+    ]
+  },
+  "ib.reverb.9mm.superfar": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/9mm/superfar"
+      }
+    ]
+  },
+  "ib.reverb.rocket.crack": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/reverb/rocket/crack01"
+      }
+    ]
+  },
+  "ib.shared.body.hit": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/shared/body/hit01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/shared/body/hit02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/shared/body/hit03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/shared/body/hit04"
+      }
+    ]
+  },
+  "ib.shared.flesh.hit": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/shared/flesh/hit01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/shared/flesh/hit02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/shared/flesh/hit03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/shared/flesh/hit04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/shared/flesh/hit05"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/shared/flesh/hit06"
+      }
+    ]
+  },
+  "ib.entity.flesh.impact": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/entity/flesh/impact00"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/entity/flesh/impact01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/entity/flesh/impact02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/entity/flesh/impact03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/entity/flesh/impact04"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/entity/flesh/impact05"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/entity/flesh/impact06"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/entity/flesh/impact07"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/entity/flesh/impact08"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/entity/flesh/impact09"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/entity/flesh/impact10"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/entity/flesh/impact11"
+      }
+    ]
+  },
+  "ib.entity.flesh.head": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/entity/flesh/head00"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/entity/flesh/head01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/entity/flesh/head02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/entity/flesh/head03"
+      }
+    ]
+  },
+  "ib.entity.flesh.local": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/entity/flesh/local00"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/entity/flesh/local01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/entity/flesh/local02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/entity/flesh/local03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/entity/flesh/local04"
+      }
+    ]
+  },
+  "ib.shared.mortar.incoming": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/shared/mortar/incoming01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/shared/mortar/incoming02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/shared/mortar/incoming03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/shared/mortar/incoming04"
+      }
+    ]
+  },
+  "ib.fluids.water.pistol.impact": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/fluids/water/pistol/impact01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/fluids/water/pistol/impact02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/fluids/water/pistol/impact03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/fluids/water/pistol/impact04"
+      }
+    ]
+  },
+  "ib.fluids.water.rifle.impact": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/fluids/water/rifle/impact01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/fluids/water/rifle/impact02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/fluids/water/rifle/impact03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/fluids/water/rifle/impact04"
+      }
+    ]
+  },
+  "ib.fluids.water.sniper.impact": {
+    "sounds": [
+      {
+        "type": "file",
+        "name": "encroach:ib/fluids/water/sniper/impact01"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/fluids/water/sniper/impact02"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/fluids/water/sniper/impact03"
+      },
+      {
+        "type": "file",
+        "name": "encroach:ib/fluids/water/sniper/impact04"
+      }
+    ]
+  },
+  "javelin.locking": {
+    "sounds": [
+      {
+        "name": "encroach:javelin/locking"
+      }
+    ],
+    "subtitle": "subtitles.encroach.javelin.locking"
+  },
+  "javelin.locked": {
+    "sounds": [
+      {
+        "name": "encroach:javelin/locked"
+      }
+    ],
+    "subtitle": "subtitles.encroach.javelin.locked"
+  },
+  "javelin.far": {
+    "sounds": [
+      {
+        "name": "encroach:javelin/far"
+      }
+    ],
+    "subtitle": "subtitles.encroach.javelin.far"
+  },
+  "igla.locking": {
+    "sounds": [
+      {
+        "name": "encroach:igla/locking"
+      }
+    ],
+    "subtitle": "subtitles.encroach.igla.locking"
+  },
+  "igla.locked": {
+    "sounds": [
+      {
+        "name": "encroach:igla/locked"
+      }
+    ],
+    "subtitle": "subtitles.encroach.igla.locked"
+  },
+  "igla.far": {
+    "sounds": [
+      {
+        "name": "encroach:igla/far"
+      }
+    ],
+    "subtitle": "subtitles.encroach.igla.far"
+  },
+  "voice.caravan_greet_ally_1": {
+    "sounds": [
+      {
+        "name": "encroach:voice/caravan/caravan_greet_ally_1",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "voice.caravan_greet_ally_1.mask": {
+    "sounds": [
+      {
+        "name": "encroach:voice/caravan/caravan_greet_ally_1_mask",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "voice.caravan_greet_ally_2": {
+    "sounds": [
+      {
+        "name": "encroach:voice/caravan/caravan_greet_ally_2",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "voice.caravan_greet_ally_2.mask": {
+    "sounds": [
+      {
+        "name": "encroach:voice/caravan/caravan_greet_ally_2_mask",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "voice.caravan_greet_distrust_1": {
+    "sounds": [
+      {
+        "name": "encroach:voice/caravan/caravan_greet_distrust_1",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "voice.caravan_greet_distrust_1.mask": {
+    "sounds": [
+      {
+        "name": "encroach:voice/caravan/caravan_greet_distrust_1_mask",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "voice.caravan_greet_distrust_2": {
+    "sounds": [
+      {
+        "name": "encroach:voice/caravan/caravan_greet_distrust_2",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "voice.caravan_greet_distrust_2.mask": {
+    "sounds": [
+      {
+        "name": "encroach:voice/caravan/caravan_greet_distrust_2_mask",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "voice.caravan_greet_first_1": {
+    "sounds": [
+      {
+        "name": "encroach:voice/caravan/caravan_greet_first_1",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "voice.caravan_greet_first_1.mask": {
+    "sounds": [
+      {
+        "name": "encroach:voice/caravan/caravan_greet_first_1_mask",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "voice.caravan_greet_first_2": {
+    "sounds": [
+      {
+        "name": "encroach:voice/caravan/caravan_greet_first_2",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "voice.caravan_greet_first_2.mask": {
+    "sounds": [
+      {
+        "name": "encroach:voice/caravan/caravan_greet_first_2_mask",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "voice.caravan_greet_hostile": {
+    "sounds": [
+      {
+        "name": "encroach:voice/caravan/caravan_greet_hostile",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "voice.caravan_greet_hostile.mask": {
+    "sounds": [
+      {
+        "name": "encroach:voice/caravan/caravan_greet_hostile_mask",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "rusty_wheel.truck_idle": {
+    "subtitle": "subtitles.encroach.rusty_wheel.truck_idle",
+    "sounds": [
+      {
+        "name": "encroach:rusty_wheel/truck_idle",
+        "attenuation_distance": 24
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+# 빌드 결과 · 캐시
+build/
+.gradle/
+run/
+out/
+*.class
+__pycache__/
+*.pyc
+# 외부 모드 jar 는 저장소에 넣지 않음 (자동 빌드가 mods.lock.json 의 고정 주소에서 받음)
+libs/*.jar
+# 인터체인지 작업 중간 결과 · 예전 도면
+tools/mobdocs/interchange/baked/
+tools/mobdocs/interchange/results/
+tools/mobdocs/interchange/도면_v6/
+tools/mobdocs/interchange/도면_v7/
+tools/mobdocs/interchange/도면_v8/
+tools/mobdocs/interchange/도면_v9/
+tools/mobdocs/interchange/도면_v10/
+tools/reference/
+tools/caravan/out/

@@ -1,0 +1,68 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/autopsy_table",
+  "particle": "encroach:block/prop/autopsy_table"
+ },
+ "elements": [
+  {
+   "from": [
+    4.5,
+    0,
+    7
+   ],
+   "to": [
+    11.5,
+    1.5,
+    12
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      10.875,
+      1.75,
+      11.25
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      1.75,
+      10.875,
+      3.5,
+      11.25
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      3.5,
+      10.875,
+      4.75,
+      11.25
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      4.75,
+      10.875,
+      6.0,
+      11.25
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      9.0,
+      7.5,
+      10.75,
+      8.75
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

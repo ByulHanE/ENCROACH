@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "create:iron_sheet"
+    },
+    "S": {
+      "item": "create:copper_sheet"
+    },
+    "F": {
+      "item": "create:encased_fan"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "A": {
+      "item": "create:andesite_casing"
+    }
+  },
+  "pattern": [
+    "ISSI",
+    "IFFI",
+    "ICCI",
+    "IAAI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "encroach:refrigerator"
+  }
+}

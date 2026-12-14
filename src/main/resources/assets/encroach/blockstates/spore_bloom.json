@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "charged=true": {
+      "model": "encroach:block/spore_bloom"
+    },
+    "charged=false": {
+      "model": "encroach:block/spore_bloom_spent"
+    }
+  }
+}

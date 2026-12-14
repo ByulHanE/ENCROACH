@@ -1,0 +1,50 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/logo_lumentra",
+  "particle": "encroach:block/prop/logo_lumentra"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0.5,
+    14.4
+   ],
+   "to": [
+    16,
+    16,
+    15.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2.0,
+      3.9375,
+      4.0,
+      5.875
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      12.0,
+      3.9375,
+      14.0,
+      5.875
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      4.0,
+      11.75,
+      6.0,
+      11.875
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

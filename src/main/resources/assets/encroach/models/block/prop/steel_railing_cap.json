@@ -1,0 +1,78 @@
+{
+ "render_type": "minecraft:cutout",
+ "ambientocclusion": false,
+ "textures": {
+  "s": "encroach:block/prop/link_steel",
+  "particle": "encroach:block/prop/link_steel"
+ },
+ "elements": [
+  {
+   "from": [
+    6.6,
+    15.4,
+    6.6
+   ],
+   "to": [
+    9.4,
+    16.4,
+    9.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.6,
+      0,
+      9.4,
+      1.0
+     ],
+     "texture": "#s"
+    },
+    "south": {
+     "uv": [
+      6.6,
+      0,
+      9.4,
+      1.0
+     ],
+     "texture": "#s"
+    },
+    "east": {
+     "uv": [
+      6.6,
+      0,
+      9.4,
+      1.0
+     ],
+     "texture": "#s"
+    },
+    "west": {
+     "uv": [
+      6.6,
+      0,
+      9.4,
+      1.0
+     ],
+     "texture": "#s"
+    },
+    "up": {
+     "uv": [
+      6.6,
+      6.6,
+      9.4,
+      9.4
+     ],
+     "texture": "#s"
+    },
+    "down": {
+     "uv": [
+      6.6,
+      6.6,
+      9.4,
+      9.4
+     ],
+     "texture": "#s"
+    }
+   }
+  }
+ ]
+}

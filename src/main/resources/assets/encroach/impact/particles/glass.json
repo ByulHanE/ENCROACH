@@ -1,0 +1,14 @@
+{
+ "type": "block",
+ "blocks": [
+  "#encroach:impact/glass"
+ ],
+ "break": [
+  {
+   "particle": "encroach:ib_glass_shard %s 3.4",
+   "count": 8,
+   "speed": 3,
+   "force": true
+  }
+ ]
+}

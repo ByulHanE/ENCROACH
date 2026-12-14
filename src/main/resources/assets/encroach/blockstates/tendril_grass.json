@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "encroach:block/tendril_grass"
+      },
+      {
+        "model": "encroach:block/tendril_grass_2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,581 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 5
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:string",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stick",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 6
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:leather",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_nugget",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:candle",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:book",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:torch",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 6
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:glass_bottle",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bread",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            },
+            {
+              "function": "encroach:age_food",
+              "min": 0.4,
+              "max": 1.3
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:redstone",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_nugget",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 6
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:skill_chip",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "encroach:skill_chip": {
+                  "skill": "crafting",
+                  "vol": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:skill_chip",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "encroach:skill_chip": {
+                  "skill": "stealth",
+                  "vol": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:skill_chip",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "encroach:skill_chip": {
+                  "skill": "diagnosis",
+                  "vol": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:cigarette_pack",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.1,
+                "max": 0.9
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:lighter",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.2,
+                "max": 0.95
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:matches",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.1,
+                "max": 0.8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:map_chip",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "encroach:region_map"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 0,
+        "max": 1
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "encroach:mycelium_suppressant",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:antidote",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:regen_stimulant",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:concentrated_antidote",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:injector_rush",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:injector_ironhide",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:injector_nighteye",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:injector_sapper",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "encroach:cup_noodle",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:potato_chips",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:chocolate_bar",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:soda_can",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:energy_drink",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:bottled_water",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:energy_bar",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:rice_ball",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "encroach:age_food",
+              "min": 0.4,
+              "max": 1.3
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:canned_green_tea",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:hot_rod",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:cola",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:beef_jerky",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:croissant",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "encroach:age_food",
+              "min": 0.4,
+              "max": 1.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.05
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "encroach:lucky_charm",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:running_insoles",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.1
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "encroach:round_specs",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:star_clips",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:blush_stickers",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:pudding_pouch",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:sleep_mask",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:penguin_hat",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:heart_shades",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:cateye_specs",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:star_shades",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:knit_scarf",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:bakery_apron",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:school_uniform",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:dress_uniform",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:police_uniform",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

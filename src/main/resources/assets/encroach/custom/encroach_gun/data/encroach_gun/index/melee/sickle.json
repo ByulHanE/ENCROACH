@@ -1,0 +1,44 @@
+{
+  "sort": 39,
+  "name": "encroach_gun.melee.sickle.name",
+  "tooltip": "encroach_gun.melee.sickle.desc",
+  "type": "lrtactical:normal",
+  "base_item": "lrtactical:melee",
+  "data": {
+    "attributes": {
+      "generic.attack_damage": 3.8
+    },
+    "draw_time": 14,
+    "put_away_time": 10,
+    "max_durability": 150,
+    "enchantment_value": 12,
+    "attack": {
+      "attack_left": {
+        "factor": 1.0,
+        "knockback": 0.1,
+        "cooldown": 11,
+        "delay": 4,
+        "durability_damage": 1,
+        "hitbox": {
+          "type": "cone",
+          "max_range": 3.0,
+          "max_angle": 120,
+          "exclude_self": true
+        }
+      },
+      "attack_right": {
+        "factor": 1.5,
+        "knockback": -0.3,
+        "cooldown": 26,
+        "delay": 9,
+        "durability_damage": 2,
+        "hitbox": {
+          "type": "cone",
+          "max_range": 3.0,
+          "max_angle": 50,
+          "exclude_self": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#encroach:infected_chicken_spawns",
+  "spawners": {
+    "type": "encroach:infected_chicken",
+    "weight": 10,
+    "minCount": 3,
+    "maxCount": 5
+  }
+}

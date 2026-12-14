@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "P": {
+      "item": "create:mechanical_press"
+    },
+    "A": {
+      "item": "create:andesite_casing"
+    }
+  },
+  "pattern": [
+    " H ",
+    "SPS",
+    " A "
+  ],
+  "result": {
+    "count": 1,
+    "id": "encroach:meat_grinder"
+  }
+}

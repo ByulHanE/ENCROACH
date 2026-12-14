@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "LGL",
+    "SBS",
+    "LLL"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "G": {
+      "item": "minecraft:green_dye"
+    },
+    "S": {
+      "item": "minecraft:string"
+    },
+    "B": {
+      "item": "encroach:small_backpack"
+    }
+  },
+  "result": {
+    "id": "encroach:military_backpack",
+    "count": 1
+  }
+}

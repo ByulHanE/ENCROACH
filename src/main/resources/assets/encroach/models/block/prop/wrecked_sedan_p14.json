@@ -1,0 +1,82 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/wrecked_sedan",
+  "particle": "encroach:block/prop/wrecked_sedan"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    4.2,
+    0
+   ],
+   "to": [
+    11.6,
+    15.4,
+    16
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      2.2439,
+      5.8281,
+      3.2445,
+      6.5312
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      1.7272,
+      1.8336,
+      2.4531,
+      2.8342
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      4.1803,
+      2.2439,
+      4.9062,
+      3.2445
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    15.4,
+    0
+   ],
+   "to": [
+    8.8,
+    16,
+    16
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      3.0238,
+      5.7903,
+      4.0237,
+      5.8281
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      8.5454,
+      0.93,
+      9.0938,
+      1.93
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

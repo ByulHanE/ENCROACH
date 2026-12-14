@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,stock=0": {
+      "model": "encroach:block/caravan/caravan_display_crate_a"
+    },
+    "facing=north,stock=1": {
+      "model": "encroach:block/caravan/caravan_display_crate_b"
+    },
+    "facing=east,stock=0": {
+      "model": "encroach:block/caravan/caravan_display_crate_a",
+      "y": 90
+    },
+    "facing=east,stock=1": {
+      "model": "encroach:block/caravan/caravan_display_crate_b",
+      "y": 90
+    },
+    "facing=south,stock=0": {
+      "model": "encroach:block/caravan/caravan_display_crate_a",
+      "y": 180
+    },
+    "facing=south,stock=1": {
+      "model": "encroach:block/caravan/caravan_display_crate_b",
+      "y": 180
+    },
+    "facing=west,stock=0": {
+      "model": "encroach:block/caravan/caravan_display_crate_a",
+      "y": 270
+    },
+    "facing=west,stock=1": {
+      "model": "encroach:block/caravan/caravan_display_crate_b",
+      "y": 270
+    }
+  }
+}

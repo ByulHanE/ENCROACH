@@ -1,0 +1,18 @@
+
+// [TacGear] 전술 장비 — build.ps1 이 빌드 직전에 자동으로 붙임 (지우지 마세요. 지워도 다음 빌드 때 다시 붙음)
+repositories {
+    maven {
+        name = 'GeckoLib'
+        url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+        content { includeGroup('software.bernie.geckolib') }
+    }
+}
+dependencies {
+    // GeckoLib 을 jar 안에 같이 넣음 → 게임에 따로 설치할 필요 없음 (이미 있으면 더 높은 버전을 씀)
+    jarJar(implementation("software.bernie.geckolib:geckolib-neoforge-1.21.1")) {
+        version {
+            strictly '[4.7.6,5.0)'
+            prefer '4.7.6'
+        }
+    }
+}

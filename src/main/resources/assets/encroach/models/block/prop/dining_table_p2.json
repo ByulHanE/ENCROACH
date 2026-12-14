@@ -1,0 +1,60 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/dining_table",
+  "particle": "encroach:block/prop/dining_table"
+ },
+ "elements": [
+  {
+   "from": [
+    14,
+    0,
+    6
+   ],
+   "to": [
+    16,
+    1,
+    10
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      13.5,
+      3.5,
+      14.0,
+      3.75
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      14.0,
+      3.5,
+      14.5,
+      3.75
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      6.5,
+      1.0,
+      6.75
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      11.0,
+      3.5,
+      11.5,
+      4.5
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:translucent"
+}

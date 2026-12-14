@@ -1,0 +1,15 @@
+{
+ "loader": "neoforge:obj",
+ "model": "encroach:models/obj/egg_petal_2.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "skin": "encroach:block/egg/egg_skin",
+  "inner": "encroach:block/egg/egg_inner",
+  "goo": "encroach:block/egg/egg_goo",
+  "embryo": "encroach:block/egg/egg_embryo",
+  "root": "encroach:block/egg/egg_root",
+  "particle": "encroach:block/egg/egg_skin"
+ }
+}

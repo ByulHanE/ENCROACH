@@ -1,0 +1,48 @@
+{
+ "type": "block",
+ "blocks": [
+  "#encroach:impact/fabric"
+ ],
+ "hit": [
+  {
+   "particle": "encroach:ib_fabric %s",
+   "count": 5,
+   "speed": 0.8,
+   "force": true
+  },
+  {
+   "particle": "encroach:ib_dust_cloud minecraft:white_wool 0.8 25",
+   "count": 1,
+   "speed": 0.4,
+   "force": true,
+   "duration": 5
+  },
+  {
+   "particle": "minecraft:block %s",
+   "count": 5,
+   "speed": 1,
+   "force": true
+  }
+ ],
+ "pierce": [
+  {
+   "particle": "encroach:ib_fabric %s",
+   "count": 5,
+   "speed": 0.8,
+   "force": true
+  },
+  {
+   "particle": "encroach:ib_dust_cloud minecraft:white_wool 0.8 25",
+   "count": 1,
+   "speed": 0.4,
+   "force": true,
+   "duration": 5
+  },
+  {
+   "particle": "minecraft:block %s",
+   "count": 5,
+   "speed": 1,
+   "force": true
+  }
+ ]
+}

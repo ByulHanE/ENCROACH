@@ -1,0 +1,56 @@
+newmtl flesh
+Kd 1 1 1
+map_Kd #flesh
+
+newmtl shell
+Kd 1 1 1
+map_Kd #shell
+
+newmtl throat
+Kd 1 1 1
+map_Kd #throat
+
+newmtl eye
+Kd 1 1 1
+map_Kd #eye
+
+newmtl iris
+Kd 1 1 1
+map_Kd #iris
+
+newmtl lid
+Kd 1 1 1
+map_Kd #lid
+
+newmtl boil
+Kd 1 1 1
+map_Kd #boil
+
+newmtl leg
+Kd 1 1 1
+map_Kd #leg
+
+newmtl knot
+Kd 1 1 1
+map_Kd #knot
+
+newmtl bone
+Kd 1 1 1
+map_Kd #bone
+
+newmtl tent
+Kd 1 1 1
+map_Kd #tent
+
+newmtl sac
+Kd 1 1 1
+map_Kd #sac
+
+newmtl egg
+Kd 1 1 1
+map_Kd #egg
+
+newmtl mound
+Kd 1 1 1
+map_Kd #mound
+

@@ -1,0 +1,13 @@
+{
+  "ammo_id": "tacz:45acp",
+  "variant": "enc_ap_45acp",
+  "life": 42,
+  "friction": 0.0238,
+  "gravity": 0.1361,
+  "recoil_multiplier": 1.1,
+  "inaccuracy_multiplier": 1.05,
+  "penetration_class": 8,
+  "armor_damage": 0.08,
+  "flesh_damage": 5.2,
+  "stack_size": 60
+}

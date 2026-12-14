@@ -1,0 +1,64 @@
+{
+ "type": "block",
+ "target": {
+  "type": "category",
+  "values": [
+   "mg"
+  ]
+ },
+ "blocks": [
+  "#encroach:impact/mud"
+ ],
+ "hit": [
+  {
+   "sound": "encroach:ib.blocks.mud.impact",
+   "volume": 0.8
+  },
+  {
+   "sound": "encroach:ib.bullets.ricochet.mg",
+   "volume": 0.45,
+   "range": 5
+  },
+  {
+   "sound": "encroach:ib.bullets.crack.rifle",
+   "volume": 0.7,
+   "range": 124
+  }
+ ],
+ "pierce": [
+  {
+   "sound": "encroach:ib.blocks.mud.impact",
+   "volume": 0.8
+  },
+  {
+   "sound": "encroach:ib.bullets.ricochet.mg",
+   "volume": 0.45,
+   "range": 5
+  },
+  {
+   "sound": "encroach:ib.bullets.crack.rifle",
+   "volume": 0.7,
+   "range": 124
+  }
+ ],
+ "break": [
+  {
+   "sound": "encroach:ib.blocks.mud.impact",
+   "volume": 0.8
+  },
+  {
+   "sound": "encroach:ib.blocks.sand.break",
+   "volume": 0.8
+  },
+  {
+   "sound": "encroach:ib.bullets.ricochet.mg",
+   "volume": 0.45,
+   "range": 5
+  },
+  {
+   "sound": "encroach:ib.bullets.crack.rifle",
+   "volume": 0.7,
+   "range": 124
+  }
+ ]
+}

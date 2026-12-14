@@ -1,0 +1,97 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/fuel_truck",
+  "particle": "encroach:block/prop/fuel_truck"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    6,
+    0
+   ],
+   "to": [
+    16,
+    12,
+    16
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0.375,
+      1.125,
+      0.875,
+      1.625
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      1.625,
+      1.375,
+      2.125,
+      1.875
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    12,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      3.9375,
+      1.3125,
+      4.4375,
+      1.8125
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    9.5,
+    0
+   ],
+   "to": [
+    16,
+    12,
+    16
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      6.8438,
+      0.9375,
+      7.3438,
+      1.4375
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      7.7812,
+      1.25,
+      8.2812,
+      1.75
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout"
+}

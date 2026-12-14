@@ -1,0 +1,31 @@
+{
+  "replace": false,
+  "values": [
+    "encroach:splitface",
+    "encroach:infected_golem",
+    "encroach:infected_creeper",
+    "encroach:infected_human",
+    "encroach:infected_crawler",
+    "minecraft:zombie",
+    "minecraft:husk",
+    "minecraft:drowned",
+    "minecraft:zombie_villager",
+    "encroach:brood_maggot",
+    "encroach:infected_bat",
+    "encroach:infected_phantom",
+    "encroach:brood_carrier",
+    "encroach:flesh_amalgam",
+    "encroach:spore_puffer",
+    "encroach:mimic_axolotl",
+    "encroach:abyssal_elder",
+    "encroach:tentacle_binder",
+    "encroach:gutted_salmon",
+    "encroach:tidemaw",
+    "encroach:wailing_dolphin",
+    "encroach:rotmine_turtle",
+    "encroach:giant_parasite",
+    "encroach:bile_porter",
+    "encroach:bristle_larva",
+    "encroach:corpse_glutton"
+  ]
+}

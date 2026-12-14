@@ -1,0 +1,33 @@
+{
+  "type": "encroach:stove",
+  "tool": "pot",
+  "ingredients": [
+    {
+      "item": "encroach:bottled_water"
+    },
+    {
+      "item": "encroach:soy_sauce"
+    },
+    {
+      "item": "encroach:garlic"
+    },
+    [
+      {
+        "item": "minecraft:cod"
+      },
+      {
+        "item": "minecraft:salmon"
+      }
+    ],
+    {
+      "item": "encroach:green_onion"
+    }
+  ],
+  "result": {
+    "id": "encroach:braised_fish",
+    "count": 1
+  },
+  "time": 300,
+  "bowl": true,
+  "ordered": true
+}

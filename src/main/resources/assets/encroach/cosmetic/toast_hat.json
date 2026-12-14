@@ -1,0 +1,143 @@
+{
+ "texture": "encroach:textures/cosmetic/toast_hat.png",
+ "w": 64,
+ "h": 64,
+ "cubes": [
+  {
+   "bone": "head",
+   "from": [
+    -4,
+    -8.6,
+    -4
+   ],
+   "size": [
+    8,
+    1,
+    8
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "inflate": 0.5
+  },
+  {
+   "bone": "head",
+   "from": [
+    -5,
+    -10.6,
+    -5
+   ],
+   "size": [
+    10,
+    2,
+    10
+   ],
+   "uv": [
+    0,
+    9
+   ],
+   "group": "toast"
+  },
+  {
+   "bone": "head",
+   "from": [
+    -4,
+    -11.6,
+    -1
+   ],
+   "size": [
+    8,
+    1,
+    6
+   ],
+   "uv": [
+    0,
+    21
+   ],
+   "group": "toast"
+  },
+  {
+   "bone": "head",
+   "from": [
+    -1,
+    -11.4,
+    -3.5
+   ],
+   "size": [
+    2,
+    1,
+    2
+   ],
+   "uv": [
+    28,
+    21
+   ],
+   "group": "toast"
+  },
+  {
+   "bone": "head",
+   "from": [
+    1.0,
+    -12.4,
+    -3.6
+   ],
+   "size": [
+    2,
+    2,
+    0
+   ],
+   "uv": [
+    36,
+    21
+   ],
+   "group": "toast",
+   "glow": {
+    "base": 0.0,
+    "flash": [
+     3.0,
+     0.5,
+     0.0,
+     1.0
+    ]
+   }
+  }
+ ],
+ "groups": [
+  {
+   "name": "toast",
+   "bone": "head",
+   "pivot": [
+    0,
+    -8.6,
+    0
+   ],
+   "anim": {
+    "breathe": [
+     0.05,
+     0.16
+    ],
+    "scale": [
+     1,
+     -0.8,
+     1
+    ],
+    "spring": {
+     "walk": 6,
+     "fwd": -30,
+     "up": 60,
+     "sway": 6,
+     "max": 10,
+     "k": 0.32,
+     "d": 0.12
+    },
+    "wiggle": [
+     1.5,
+     0,
+     1.5,
+     0.2
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/wrecked_bus",
+  "particle": "encroach:block/prop/wrecked_bus"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    6.6,
+    16
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0.3941,
+      0.9198,
+      0.8945,
+      1.4196
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    6.6,
+    0
+   ],
+   "to": [
+    16,
+    9.2,
+    16
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      3.8906,
+      0.1888,
+      4.3906,
+      0.6888
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      5.5156,
+      0.9362,
+      6.0156,
+      1.4363
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

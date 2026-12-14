@@ -1,0 +1,49 @@
+bow_aim_mid	COMPOSITE_LAYER	MIDDLE	ALL=root_upper_joints
+bow_shot_mid	COMPOSITE_LAYER	MIDDLE	ALL=root_upper_joints
+crossbow_aim_mid	COMPOSITE_LAYER	MIDDLE	ALL=root_upper_joints
+crossbow_reload	COMPOSITE_LAYER	MIDDLE	ALL=arms
+crossbow_shot_mid	COMPOSITE_LAYER	MIDDLE	ALL=root_upper_joints
+hit_shield_mainhand	COMPOSITE_LAYER	HIGH	ALL=root_upper_joints
+hit_shield_offhand	COMPOSITE_LAYER	HIGH	ALL=root_upper_joints
+javelin_aim_mid	COMPOSITE_LAYER	MIDDLE	ALL=root_upper_joints
+javelin_throw_mid	COMPOSITE_LAYER	MIDDLE	ALL=root_upper_joints
+climb	BASE_LAYER	HIGHEST	
+dig_mainhand	COMPOSITE_LAYER	MIDDLE	ALL=root_upper_joints;SWIM=arms;FLY=arms
+dig_offhand	COMPOSITE_LAYER	MIDDLE	ALL=root_upper_joints;SWIM=arms;FLY=arms
+drink_mainhand	COMPOSITE_LAYER	MIDDLE	ALL=right_arms_body
+drink_offhand	COMPOSITE_LAYER	MIDDLE	ALL=left_arms_body
+eat_mainhand	COMPOSITE_LAYER	MIDDLE	ALL=right_arms_body
+eat_offhand	COMPOSITE_LAYER	MIDDLE	ALL=left_arms_body
+equip_item	COMPOSITE_LAYER	HIGH	ALL=right_arms
+equip_item_offhand	COMPOSITE_LAYER	HIGHEST	ALL=left_arms
+hold_crossbow	COMPOSITE_LAYER	MIDDLE	ALL=arms
+hold_dual	COMPOSITE_LAYER	LOWEST	IDLE=none;ALL=arms
+hold_greatsword	COMPOSITE_LAYER	MIDDLE	ALL=arms;IDLE=none
+hold_liechtenauer	COMPOSITE_LAYER	MIDDLE	ALL=arms;IDLE=none;SWIM=right_arms
+hold_longsword	COMPOSITE_LAYER	LOWEST	ALL=arms;IDLE=none;SWIM=right_arms
+hold_map_mainhand	COMPOSITE_LAYER	MIDDLE	ALL=right_arms
+hold_map_mainhand_move	COMPOSITE_LAYER	MIDDLE	ALL=right_arms
+hold_map_offhand	COMPOSITE_LAYER	MIDDLE	ALL=left_arms
+hold_map_offhand_move	COMPOSITE_LAYER	MIDDLE	ALL=left_arms
+hold_map_twohand	COMPOSITE_LAYER	MIDDLE	ALL=arms
+hold_map_twohand_move	COMPOSITE_LAYER	MIDDLE	ALL=arms
+hold_spear	COMPOSITE_LAYER	MIDDLE	ALL=arms;IDLE=none;SWIM=right_arms
+hold_tachi	COMPOSITE_LAYER	MIDDLE	IDLE=none;ALL=right_arms
+hold_uchigatana	COMPOSITE_LAYER	MIDDLE	ALL=arms;IDLE=none
+hold_uchigatana_sheath	COMPOSITE_LAYER	MIDDLE	ALL=arms;IDLE=none
+landing	BASE_LAYER	LOWEST	
+liechtenauer_ready	COMPOSITE_LAYER	HIGHEST	ALL=root_upper_joints;IDLE=none;KNEEL=arms;SWIM=arms
+run_uchigatana	COMPOSITE_LAYER	MIDDLE	ALL=arms
+shield_mainhand	COMPOSITE_LAYER	MIDDLE	ALL=root_upper_joints
+shield_offhand	COMPOSITE_LAYER	MIDDLE	ALL=root_upper_joints
+spyglass_mainhand	COMPOSITE_LAYER	MIDDLE	ALL=root_upper_joints;SWIM=right_arms_body
+spyglass_offhand	COMPOSITE_LAYER	MIDDLE	ALL=root_upper_joints;SWIM=left_arms_body
+uchigatana_scrap	COMPOSITE_LAYER	HIGH	ALL=root_upper_joints;IDLE=none;WALK=arms;RUN=arms;KNEEL=arms;SWIM=arms
+unequip_item	COMPOSITE_LAYER	HIGH	ALL=right_arms
+unequip_item_offhand	COMPOSITE_LAYER	HIGHEST	ALL=left_arms
+frustrated	BASE_LAYER	HIGHEST	
+hopak	BASE_LAYER	HIGHEST	
+laugh	BASE_LAYER	HIGHEST	
+salute	BASE_LAYER	HIGHEST	
+slit_throat	BASE_LAYER	HIGHEST	
+wave_hand	BASE_LAYER	HIGHEST	

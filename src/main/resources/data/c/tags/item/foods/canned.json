@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "encroach:canned_tuna",
+    "encroach:canned_beans",
+    "encroach:canned_meat",
+    "encroach:canned_peaches",
+    "encroach:canned_tomato_soup",
+    "encroach:canned_beef_stew",
+    "encroach:canned_herring",
+    "encroach:canned_duck_pate"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/fuel_truck",
+  "particle": "encroach:block/prop/fuel_truck"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0.8
+   ],
+   "to": [
+    12,
+    2,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.125,
+      3.0,
+      5.5,
+      3.0625
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      8.0007,
+      3.0,
+      8.4766,
+      3.0625
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      10.2031,
+      3.0,
+      10.5781,
+      3.4759
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout"
+}

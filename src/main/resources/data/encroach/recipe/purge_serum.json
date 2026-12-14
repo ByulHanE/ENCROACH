@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ESE",
+    "ATA",
+    "GHG"
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:echo_shard"
+    },
+    "S": {
+      "item": "encroach:screamer_vocal_sac"
+    },
+    "A": {
+      "item": "encroach:concentrated_antidote"
+    },
+    "T": {
+      "item": "minecraft:totem_of_undying"
+    },
+    "G": {
+      "item": "minecraft:glow_ink_sac"
+    },
+    "H": {
+      "item": "encroach:amalgam_heart"
+    }
+  },
+  "result": {
+    "id": "encroach:purge_serum",
+    "count": 1
+  }
+}

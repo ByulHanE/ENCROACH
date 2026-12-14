@@ -1,0 +1,89 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "post": "true"
+   },
+   "apply": {
+    "model": "encroach:block/prop/guardrail_beam_post"
+   }
+  },
+  {
+   "apply": {
+    "model": "encroach:block/prop/guardrail_beam_center"
+   }
+  },
+  {
+   "when": {
+    "north": "true"
+   },
+   "apply": {
+    "model": "encroach:block/prop/guardrail_beam_side",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "east": "true"
+   },
+   "apply": {
+    "model": "encroach:block/prop/guardrail_beam_side",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "south": "true"
+   },
+   "apply": {
+    "model": "encroach:block/prop/guardrail_beam_side",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "west": "true"
+   },
+   "apply": {
+    "model": "encroach:block/prop/guardrail_beam_side",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "northeast": "true"
+   },
+   "apply": {
+    "model": "encroach:block/prop/guardrail_beam_diag",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "southeast": "true"
+   },
+   "apply": {
+    "model": "encroach:block/prop/guardrail_beam_diag",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "southwest": "true"
+   },
+   "apply": {
+    "model": "encroach:block/prop/guardrail_beam_diag",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "northwest": "true"
+   },
+   "apply": {
+    "model": "encroach:block/prop/guardrail_beam_diag",
+    "y": 270
+   }
+  }
+ ]
+}

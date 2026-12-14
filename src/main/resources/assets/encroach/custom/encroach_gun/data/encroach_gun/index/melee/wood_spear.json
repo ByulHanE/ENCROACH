@@ -1,0 +1,46 @@
+{
+  "sort": 41,
+  "name": "encroach_gun.melee.wood_spear.name",
+  "tooltip": "encroach_gun.melee.wood_spear.desc",
+  "type": "lrtactical:normal",
+  "base_item": "lrtactical:melee",
+  "data": {
+    "attributes": {
+      "generic.attack_damage": 3.8,
+      "minecraft:generic.movement_speed": {
+        "amount": -0.05,
+        "operation": "percent"
+      }
+    },
+    "draw_time": 20,
+    "put_away_time": 14,
+    "max_durability": 60,
+    "enchantment_value": 12,
+    "attack": {
+      "attack_left": {
+        "factor": 1.0,
+        "knockback": 0.3,
+        "cooldown": 15,
+        "delay": 6,
+        "durability_damage": 1,
+        "hitbox": {
+          "type": "ray",
+          "max_range": 4.5,
+          "penetration": 0
+        }
+      },
+      "attack_right": {
+        "factor": 1.5,
+        "knockback": 0.5,
+        "cooldown": 24,
+        "delay": 9,
+        "durability_damage": 2,
+        "hitbox": {
+          "type": "ray",
+          "max_range": 4.5,
+          "penetration": 0
+        }
+      }
+    }
+  }
+}

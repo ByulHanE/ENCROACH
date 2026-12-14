@@ -1,0 +1,68 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/beauty_table",
+  "particle": "encroach:block/prop/beauty_table"
+ },
+ "elements": [
+  {
+   "from": [
+    6,
+    0,
+    6
+   ],
+   "to": [
+    10,
+    2,
+    7
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      10.5,
+      3.75,
+      11.5,
+      4.25
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      11.5,
+      3.75,
+      12.5,
+      4.25
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      12.5,
+      3.75,
+      12.75,
+      4.25
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      12.75,
+      3.75,
+      13.0,
+      4.25
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      15.0,
+      6.9375,
+      16.0,
+      7.1875
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

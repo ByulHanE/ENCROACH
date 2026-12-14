@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "encroach:block/fang/marker_knot",
+   "y": 0
+  },
+  "facing=east": {
+   "model": "encroach:block/fang/marker_knot",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "encroach:block/fang/marker_knot",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "encroach:block/fang/marker_knot",
+   "y": 270
+  }
+ }
+}

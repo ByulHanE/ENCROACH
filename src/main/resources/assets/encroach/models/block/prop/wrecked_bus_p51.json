@@ -1,0 +1,41 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/wrecked_bus",
+  "particle": "encroach:block/prop/wrecked_bus"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    5.2,
+    0
+   ],
+   "to": [
+    12.6,
+    16,
+    16
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      4.4164,
+      7.5446,
+      4.9163,
+      7.8828
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      3.184,
+      4.4164,
+      3.5781,
+      4.9163
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

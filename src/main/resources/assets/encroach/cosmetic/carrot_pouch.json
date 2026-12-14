@@ -1,0 +1,179 @@
+{
+ "texture": "encroach:textures/cosmetic/carrot_pouch.png",
+ "w": 64,
+ "h": 64,
+ "cubes": [
+  {
+   "bone": "body",
+   "from": [
+    -6,
+    2,
+    -2.5
+   ],
+   "size": [
+    12,
+    1,
+    5
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "pivot": [
+    0,
+    2.5,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    38
+   ]
+  },
+  {
+   "bone": "body",
+   "from": [
+    2,
+    7,
+    -4.2
+   ],
+   "size": [
+    3,
+    2,
+    2
+   ],
+   "uv": [
+    34,
+    0
+   ],
+   "group": "bag"
+  },
+  {
+   "bone": "body",
+   "from": [
+    2.5,
+    9,
+    -4.2
+   ],
+   "size": [
+    2,
+    1,
+    2
+   ],
+   "uv": [
+    44,
+    0
+   ],
+   "grow": [
+    0.0,
+    0.0,
+    -0.2
+   ],
+   "group": "bag"
+  },
+  {
+   "bone": "body",
+   "from": [
+    3,
+    10,
+    -4.2
+   ],
+   "size": [
+    1,
+    1,
+    2
+   ],
+   "uv": [
+    52,
+    0
+   ],
+   "grow": [
+    0.0,
+    0.0,
+    -0.4
+   ],
+   "group": "bag"
+  },
+  {
+   "bone": "body",
+   "from": [
+    2.5,
+    5,
+    -3.5
+   ],
+   "size": [
+    1,
+    2,
+    1
+   ],
+   "uv": [
+    58,
+    0
+   ],
+   "group": "leaf"
+  },
+  {
+   "bone": "body",
+   "from": [
+    3.5,
+    5,
+    -3.5
+   ],
+   "size": [
+    1,
+    2,
+    1
+   ],
+   "uv": [
+    0,
+    6
+   ],
+   "group": "leaf"
+  }
+ ],
+ "groups": [
+  {
+   "name": "bag",
+   "bone": "body",
+   "pivot": [
+    3.6,
+    6.8,
+    -2.4
+   ],
+   "anim": {
+    "hang": 1,
+    "spring": {
+     "walk": 14,
+     "fwd": 60,
+     "sway": 18,
+     "max": 28,
+     "k": 0.26,
+     "d": 0.12
+    }
+   }
+  },
+  {
+   "name": "leaf",
+   "bone": "body",
+   "pivot": [
+    3.5,
+    7,
+    -3.2
+   ],
+   "parent": "bag",
+   "anim": {
+    "wiggle": [
+     0,
+     0,
+     12,
+     0.2
+    ],
+    "spring": {
+     "walk": 18,
+     "fwd": 60,
+     "max": 24
+    }
+   }
+  }
+ ]
+}

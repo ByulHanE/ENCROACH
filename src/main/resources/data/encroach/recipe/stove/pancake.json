@@ -1,0 +1,24 @@
+{
+  "type": "encroach:stove",
+  "tool": "pan",
+  "ingredients": [
+    {
+      "item": "encroach:flour_bag"
+    },
+    {
+      "item": "encroach:bottled_water"
+    },
+    {
+      "item": "encroach:onion"
+    },
+    {
+      "item": "encroach:cooking_oil"
+    }
+  ],
+  "result": {
+    "id": "encroach:pancake",
+    "count": 1
+  },
+  "time": 200,
+  "bowl": false
+}

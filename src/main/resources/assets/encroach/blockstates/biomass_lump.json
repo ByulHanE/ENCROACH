@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "encroach:block/biomass_lump"
+      },
+      {
+        "model": "encroach:block/biomass_lump",
+        "y": 90
+      },
+      {
+        "model": "encroach:block/biomass_lump",
+        "y": 180
+      },
+      {
+        "model": "encroach:block/biomass_lump",
+        "y": 270
+      },
+      {
+        "model": "encroach:block/biomass_lump_2"
+      },
+      {
+        "model": "encroach:block/biomass_lump_2",
+        "y": 90
+      },
+      {
+        "model": "encroach:block/biomass_lump_2",
+        "y": 180
+      },
+      {
+        "model": "encroach:block/biomass_lump_2",
+        "y": 270
+      }
+    ]
+  }
+}

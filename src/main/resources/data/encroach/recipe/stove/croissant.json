@@ -1,0 +1,21 @@
+{
+  "type": "encroach:stove",
+  "tool": "pan",
+  "ingredients": [
+    {
+      "item": "encroach:dough"
+    },
+    {
+      "item": "encroach:cooking_oil"
+    },
+    {
+      "item": "encroach:cooking_oil"
+    }
+  ],
+  "result": {
+    "id": "encroach:croissant",
+    "count": 2
+  },
+  "time": 280,
+  "bowl": false
+}

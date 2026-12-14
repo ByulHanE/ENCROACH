@@ -1,0 +1,19 @@
+{
+  "type": "encroach:stove",
+  "tool": "pan",
+  "ingredients": [
+    {
+      "item": "encroach:dough"
+    },
+    {
+      "item": "minecraft:egg"
+    }
+  ],
+  "result": {
+    "id": "encroach:burger_bun",
+    "count": 2
+  },
+  "time": 200,
+  "bowl": false,
+  "ordered": true
+}

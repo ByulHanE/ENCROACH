@@ -1,0 +1,13 @@
+{
+  "ammo_id": "tacz:57x28",
+  "variant": "enc_ap_57x28",
+  "life": 45,
+  "friction": 0.019,
+  "gravity": 0.15,
+  "recoil_multiplier": 1.1,
+  "inaccuracy_multiplier": 1.05,
+  "penetration_class": 8,
+  "armor_damage": 0.08,
+  "flesh_damage": 2.6,
+  "stack_size": 60
+}

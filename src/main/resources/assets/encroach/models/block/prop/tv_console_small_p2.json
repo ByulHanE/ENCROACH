@@ -1,0 +1,59 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/tv_console_small",
+  "particle": "encroach:block/prop/tv_console_small"
+ },
+ "elements": [
+  {
+   "from": [
+    2.0,
+    0,
+    13.2
+   ],
+   "to": [
+    16,
+    4.76,
+    14.2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      3.5,
+      0.0,
+      7.0,
+      1.189
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      7.0,
+      0.0,
+      10.5,
+      1.189
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      14.25,
+      0.0,
+      14.5,
+      1.189
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      0.0,
+      7.5625,
+      3.5,
+      7.8125
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

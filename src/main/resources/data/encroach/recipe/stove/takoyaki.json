@@ -1,0 +1,31 @@
+{
+  "type": "encroach:stove",
+  "tool": "pan",
+  "ingredients": [
+    {
+      "item": "encroach:cooking_oil"
+    },
+    {
+      "item": "encroach:batter"
+    },
+    {
+      "item": "encroach:raw_octopus"
+    },
+    {
+      "item": "encroach:green_onion"
+    },
+    {
+      "item": "encroach:batter"
+    },
+    {
+      "item": "encroach:soy_sauce"
+    }
+  ],
+  "result": {
+    "id": "encroach:takoyaki",
+    "count": 1
+  },
+  "time": 240,
+  "bowl": false,
+  "ordered": true
+}

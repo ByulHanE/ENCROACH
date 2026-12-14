@@ -1,0 +1,42 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/guard_booth",
+  "particle": "encroach:block/prop/guard_booth"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    14,
+    16,
+    14
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      5.25,
+      0.75,
+      7.0,
+      2.75
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      7.0,
+      0.75,
+      8.75,
+      2.75
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout"
+}

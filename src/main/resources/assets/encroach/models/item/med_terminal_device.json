@@ -1,0 +1,978 @@
+{
+ "credit": "encroach — 의료용 스마트 워치 (tools/devices/make_devices.py)",
+ "texture_size": [
+  64,
+  64
+ ],
+ "textures": {
+  "w": "encroach:item/med_terminal_watch",
+  "s": "encroach:item/med_terminal_dial",
+  "particle": "encroach:item/med_terminal_watch"
+ },
+ "elements": [
+  {
+   "name": "case",
+   "from": [
+    4.9,
+    4.1,
+    7.0
+   ],
+   "to": [
+    11.1,
+    11.9,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    },
+    "south": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    },
+    "east": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    },
+    "west": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    },
+    "up": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    },
+    "down": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    }
+   }
+  },
+  {
+   "name": "case_side",
+   "from": [
+    4.6,
+    4.4,
+    7.1
+   ],
+   "to": [
+    11.4,
+    11.6,
+    8.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    },
+    "south": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    },
+    "east": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    },
+    "west": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    },
+    "up": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    },
+    "down": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    }
+   }
+  },
+  {
+   "name": "glass",
+   "from": [
+    5.0,
+    4.4,
+    8.5
+   ],
+   "to": [
+    11.0,
+    11.6,
+    8.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#w",
+     "uv": [
+      0,
+      8,
+      8,
+      12
+     ]
+    },
+    "south": {
+     "texture": "#w",
+     "uv": [
+      0,
+      8,
+      8,
+      12
+     ]
+    },
+    "east": {
+     "texture": "#w",
+     "uv": [
+      0,
+      8,
+      8,
+      12
+     ]
+    },
+    "west": {
+     "texture": "#w",
+     "uv": [
+      0,
+      8,
+      8,
+      12
+     ]
+    },
+    "up": {
+     "texture": "#w",
+     "uv": [
+      0,
+      8,
+      8,
+      12
+     ]
+    },
+    "down": {
+     "texture": "#w",
+     "uv": [
+      0,
+      8,
+      8,
+      12
+     ]
+    }
+   }
+  },
+  {
+   "name": "screen",
+   "from": [
+    5.2,
+    5.2,
+    8.62
+   ],
+   "to": [
+    10.8,
+    10.8,
+    8.62
+   ],
+   "faces": {
+    "south": {
+     "texture": "#s",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "neoforge_data": {
+      "block_light": 9,
+      "sky_light": 9
+     }
+    }
+   }
+  },
+  {
+   "name": "caseback",
+   "from": [
+    5.6,
+    5.6,
+    6.9
+   ],
+   "to": [
+    10.4,
+    10.4,
+    7.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#w",
+     "uv": [
+      0,
+      8,
+      8,
+      12
+     ]
+    },
+    "south": {
+     "texture": "#w",
+     "uv": [
+      0,
+      8,
+      8,
+      12
+     ]
+    },
+    "east": {
+     "texture": "#w",
+     "uv": [
+      0,
+      8,
+      8,
+      12
+     ]
+    },
+    "west": {
+     "texture": "#w",
+     "uv": [
+      0,
+      8,
+      8,
+      12
+     ]
+    },
+    "up": {
+     "texture": "#w",
+     "uv": [
+      0,
+      8,
+      8,
+      12
+     ]
+    },
+    "down": {
+     "texture": "#w",
+     "uv": [
+      0,
+      8,
+      8,
+      12
+     ]
+    }
+   }
+  },
+  {
+   "name": "sensor_green",
+   "from": [
+    6.6,
+    7.4,
+    6.85
+   ],
+   "to": [
+    7.6,
+    8.4,
+    6.9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#w",
+     "uv": [
+      8,
+      8,
+      12,
+      12
+     ],
+     "neoforge_data": {
+      "block_light": 15,
+      "sky_light": 15
+     }
+    }
+   }
+  },
+  {
+   "name": "sensor_red",
+   "from": [
+    8.4,
+    7.4,
+    6.85
+   ],
+   "to": [
+    9.4,
+    8.4,
+    6.9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#w",
+     "uv": [
+      12,
+      8,
+      16,
+      12
+     ],
+     "neoforge_data": {
+      "block_light": 15,
+      "sky_light": 15
+     }
+    }
+   }
+  },
+  {
+   "name": "strap_top",
+   "from": [
+    5.7,
+    11.9,
+    7.2
+   ],
+   "to": [
+    10.3,
+    15.6,
+    8.1
+   ],
+   "faces": {
+    "north": {
+     "texture": "#w",
+     "uv": [
+      8,
+      0,
+      16,
+      8
+     ]
+    },
+    "south": {
+     "texture": "#w",
+     "uv": [
+      8,
+      0,
+      16,
+      8
+     ]
+    },
+    "east": {
+     "texture": "#w",
+     "uv": [
+      8,
+      0,
+      16,
+      8
+     ]
+    },
+    "west": {
+     "texture": "#w",
+     "uv": [
+      8,
+      0,
+      16,
+      8
+     ]
+    },
+    "up": {
+     "texture": "#w",
+     "uv": [
+      8,
+      0,
+      16,
+      8
+     ]
+    },
+    "down": {
+     "texture": "#w",
+     "uv": [
+      8,
+      0,
+      16,
+      8
+     ]
+    }
+   }
+  },
+  {
+   "name": "strap_bottom",
+   "from": [
+    5.7,
+    0.5,
+    7.2
+   ],
+   "to": [
+    10.3,
+    4.1,
+    8.1
+   ],
+   "faces": {
+    "north": {
+     "texture": "#w",
+     "uv": [
+      8,
+      0,
+      16,
+      8
+     ]
+    },
+    "south": {
+     "texture": "#w",
+     "uv": [
+      8,
+      0,
+      16,
+      8
+     ]
+    },
+    "east": {
+     "texture": "#w",
+     "uv": [
+      8,
+      0,
+      16,
+      8
+     ]
+    },
+    "west": {
+     "texture": "#w",
+     "uv": [
+      8,
+      0,
+      16,
+      8
+     ]
+    },
+    "up": {
+     "texture": "#w",
+     "uv": [
+      8,
+      0,
+      16,
+      8
+     ]
+    },
+    "down": {
+     "texture": "#w",
+     "uv": [
+      8,
+      0,
+      16,
+      8
+     ]
+    }
+   }
+  },
+  {
+   "name": "buckle",
+   "from": [
+    5.4,
+    0.1,
+    7.1
+   ],
+   "to": [
+    10.6,
+    0.7,
+    8.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    },
+    "south": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    },
+    "east": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    },
+    "west": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    },
+    "up": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    },
+    "down": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    }
+   }
+  },
+  {
+   "name": "buckle_pin",
+   "from": [
+    7.7,
+    0.0,
+    7.4
+   ],
+   "to": [
+    8.3,
+    1.2,
+    7.9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    },
+    "south": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    },
+    "east": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    },
+    "west": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    },
+    "up": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    },
+    "down": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    }
+   }
+  },
+  {
+   "name": "keeper",
+   "from": [
+    5.5,
+    14.4,
+    7.1
+   ],
+   "to": [
+    10.5,
+    15.0,
+    8.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#w",
+     "uv": [
+      8,
+      0,
+      16,
+      8
+     ]
+    },
+    "south": {
+     "texture": "#w",
+     "uv": [
+      8,
+      0,
+      16,
+      8
+     ]
+    },
+    "east": {
+     "texture": "#w",
+     "uv": [
+      8,
+      0,
+      16,
+      8
+     ]
+    },
+    "west": {
+     "texture": "#w",
+     "uv": [
+      8,
+      0,
+      16,
+      8
+     ]
+    },
+    "up": {
+     "texture": "#w",
+     "uv": [
+      8,
+      0,
+      16,
+      8
+     ]
+    },
+    "down": {
+     "texture": "#w",
+     "uv": [
+      8,
+      0,
+      16,
+      8
+     ]
+    }
+   }
+  },
+  {
+   "name": "crown",
+   "from": [
+    11.4,
+    7.4,
+    7.4
+   ],
+   "to": [
+    12.0,
+    8.6,
+    8.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    },
+    "south": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    },
+    "east": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    },
+    "west": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    },
+    "up": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    },
+    "down": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    }
+   }
+  },
+  {
+   "name": "side_button",
+   "from": [
+    11.4,
+    9.2,
+    7.5
+   ],
+   "to": [
+    11.8,
+    10.4,
+    8.1
+   ],
+   "faces": {
+    "north": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    },
+    "south": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    },
+    "east": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    },
+    "west": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    },
+    "up": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    },
+    "down": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ]
+    }
+   }
+  }
+ ],
+ "display": {
+  "firstperson_righthand": {
+   "rotation": [
+    5,
+    -25,
+    0
+   ],
+   "translation": [
+    2.0,
+    3.2,
+    -1.5
+   ],
+   "scale": [
+    0.72,
+    0.72,
+    0.72
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    5,
+    25,
+    0
+   ],
+   "translation": [
+    -2.0,
+    3.2,
+    -1.5
+   ],
+   "scale": [
+    0.72,
+    0.72,
+    0.72
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    -10,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    1.5
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    -10,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    1.5
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    2,
+    0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ]
+  },
+  "head": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0,
+    13,
+    7
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

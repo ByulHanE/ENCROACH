@@ -1,0 +1,13 @@
+{
+  "ammo_id": "tacz:22wmr",
+  "variant": "enc_ap_22wmr",
+  "life": 36,
+  "friction": 0.0142,
+  "gravity": 0.125,
+  "recoil_multiplier": 1.1,
+  "inaccuracy_multiplier": 1.05,
+  "penetration_class": 5,
+  "armor_damage": 0.08,
+  "flesh_damage": 2.6,
+  "stack_size": 60
+}

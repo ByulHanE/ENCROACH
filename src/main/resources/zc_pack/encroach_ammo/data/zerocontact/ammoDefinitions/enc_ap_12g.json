@@ -1,0 +1,14 @@
+{
+  "ammo_id": "tacz:12g",
+  "variant": "enc_ap_12g",
+  "life": 42,
+  "friction": 0.06,
+  "gravity": 0.1361,
+  "recoil_multiplier": 1.12,
+  "inaccuracy_multiplier": 1.1,
+  "penetration_class": 7,
+  "armor_damage": 0.13,
+  "flesh_damage": 16,
+  "stack_size": 20,
+  "bullet_amount": 1
+}

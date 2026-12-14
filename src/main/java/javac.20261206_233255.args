@@ -1,0 +1,10 @@
+-proc:none
+-d
+/tmp/jc
+com/example/encroach/econ/Trades.java
+com/example/encroach/cooking/Cooking.java
+com/example/encroach/cooking/StoveMenu.java
+com/example/encroach/cooking/CampStoveBlock.java
+com/example/encroach/cooking/CampStoveBlockEntity.java
+com/example/encroach/compat/MeleeLoot.java
+com/example/encroach/gear/ItemSize.java

@@ -1,0 +1,284 @@
+{
+ "loader": "neoforge:composite",
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/iv_stand",
+  "particle": "encroach:block/prop/iv_stand"
+ },
+ "children": {
+  "solid": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/iv_stand",
+    "particle": "encroach:block/prop/iv_stand"
+   },
+   "render_type": "minecraft:cutout",
+   "elements": [
+    {
+     "from": [
+      7.5,
+      0.6,
+      7.5
+     ],
+     "to": [
+      8.5,
+      16,
+      8.5
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        0.0,
+        6.5229,
+        0.5,
+        14.25
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        0.5,
+        6.5229,
+        1.0,
+        14.25
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        1.0,
+        6.5229,
+        1.5,
+        14.25
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        1.5,
+        6.5229,
+        2.0,
+        14.25
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        4.5,
+        14.25,
+        5.0,
+        14.75
+       ],
+       "texture": "#t"
+      }
+     }
+    },
+    {
+     "from": [
+      4,
+      0,
+      7.4
+     ],
+     "to": [
+      12,
+      0.6,
+      8.6
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        11.0,
+        14.25,
+        15.0,
+        14.5
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        0.0,
+        14.875,
+        4.0,
+        15.125
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        4.0,
+        14.875,
+        4.625,
+        15.125
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        4.625,
+        14.875,
+        5.25,
+        15.125
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        10.75,
+        0.0,
+        14.75,
+        0.625
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        0.0,
+        14.25,
+        4.0,
+        14.875
+       ],
+       "texture": "#t"
+      }
+     }
+    },
+    {
+     "from": [
+      7.4,
+      0,
+      4
+     ],
+     "to": [
+      8.6,
+      0.6,
+      12
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        5.25,
+        14.875,
+        5.875,
+        15.125
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        5.875,
+        14.875,
+        6.5,
+        15.125
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        6.5,
+        14.875,
+        10.5,
+        15.125
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        10.5,
+        14.875,
+        14.5,
+        15.125
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        2.0,
+        0.0,
+        2.625,
+        4.0
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        2.625,
+        0.0,
+        3.25,
+        4.0
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  },
+  "glass": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/iv_stand",
+    "particle": "encroach:block/prop/iv_stand"
+   },
+   "render_type": "minecraft:translucent",
+   "elements": [
+    {
+     "from": [
+      6.6,
+      15,
+      7.8
+     ],
+     "to": [
+      7.2,
+      16,
+      8.2
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        3.25,
+        2.75,
+        3.5,
+        3.25
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        3.5,
+        2.75,
+        3.75,
+        3.25
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        3.75,
+        2.75,
+        4.0,
+        3.25
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        4.0,
+        2.75,
+        4.25,
+        3.25
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        7.0,
+        15.125,
+        7.25,
+        15.375
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "encroach:sliced_bread"
+    },
+    {
+      "item": "encroach:sliced_bread"
+    },
+    [
+      {
+        "item": "encroach:canned_meat"
+      },
+      {
+        "item": "minecraft:cooked_porkchop"
+      },
+      {
+        "item": "encroach:grilled_spam"
+      }
+    ],
+    {
+      "item": "encroach:lettuce"
+    }
+  ],
+  "result": {
+    "id": "encroach:ham_sandwich",
+    "count": 2
+  }
+}

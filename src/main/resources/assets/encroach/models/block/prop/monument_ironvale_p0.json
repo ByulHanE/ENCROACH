@@ -1,0 +1,118 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/monument_ironvale",
+  "particle": "encroach:block/prop/monument_ironvale"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "to": [
+    16,
+    6,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.0,
+      4.8125,
+      6.0,
+      5.1875
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      6.0,
+      4.8125,
+      7.0,
+      5.1875
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      12.9375,
+      4.8125,
+      13.875,
+      5.1875
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      0.0,
+      2.375,
+      1.0,
+      3.3125
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      6.0,
+      2.375,
+      7.0,
+      3.3125
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    6,
+    3
+   ],
+   "to": [
+    16,
+    16,
+    14
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.875,
+      1.75,
+      5.75,
+      2.375
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      5.75,
+      1.75,
+      6.625,
+      2.375
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      12.1875,
+      1.75,
+      12.875,
+      2.375
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      5.75,
+      4.125,
+      6.625,
+      4.8125
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

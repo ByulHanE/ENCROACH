@@ -1,0 +1,256 @@
+{
+ "values": [
+  {
+   "id": "#minecraft:banners",
+   "required": false
+  },
+  {
+   "id": "#minecraft:buttons",
+   "required": false
+  },
+  {
+   "id": "#minecraft:wool_carpets",
+   "required": false
+  },
+  {
+   "id": "#minecraft:corals",
+   "required": false
+  },
+  {
+   "id": "#minecraft:wooden_doors",
+   "required": false
+  },
+  {
+   "id": "#minecraft:flower_pots",
+   "required": false
+  },
+  {
+   "id": "#minecraft:beds",
+   "required": false
+  },
+  {
+   "id": "#minecraft:leaves",
+   "required": false
+  },
+  {
+   "id": "#minecraft:rails",
+   "required": false
+  },
+  {
+   "id": "#minecraft:wooden_pressure_plates",
+   "required": false
+  },
+  {
+   "id": "#minecraft:wooden_trapdoors",
+   "required": false
+  },
+  {
+   "id": "#minecraft:candle_cakes",
+   "required": false
+  },
+  {
+   "id": "#minecraft:candles",
+   "required": false
+  },
+  {
+   "id": "minecraft:air",
+   "required": false
+  },
+  {
+   "id": "minecraft:cave_air",
+   "required": false
+  },
+  {
+   "id": "minecraft:void_air",
+   "required": false
+  },
+  {
+   "id": "minecraft:light",
+   "required": false
+  },
+  {
+   "id": "minecraft:structure_void",
+   "required": false
+  },
+  {
+   "id": "#encroach:impact/plant",
+   "required": false
+  },
+  {
+   "id": "minecraft:cobweb",
+   "required": false
+  },
+  {
+   "id": "minecraft:torch",
+   "required": false
+  },
+  {
+   "id": "minecraft:wall_torch",
+   "required": false
+  },
+  {
+   "id": "minecraft:end_rod",
+   "required": false
+  },
+  {
+   "id": "minecraft:ladder",
+   "required": false
+  },
+  {
+   "id": "minecraft:snow",
+   "required": false
+  },
+  {
+   "id": "minecraft:cake",
+   "required": false
+  },
+  {
+   "id": "minecraft:iron_bars",
+   "required": false
+  },
+  {
+   "id": "minecraft:lever",
+   "required": false
+  },
+  {
+   "id": "minecraft:light_weighted_pressure_plate",
+   "required": false
+  },
+  {
+   "id": "minecraft:heavy_weighted_pressure_plate",
+   "required": false
+  },
+  {
+   "id": "minecraft:redstone_wire",
+   "required": false
+  },
+  {
+   "id": "minecraft:redstone_torch",
+   "required": false
+  },
+  {
+   "id": "minecraft:redstone_wall_torch",
+   "required": false
+  },
+  {
+   "id": "minecraft:tripwire_hook",
+   "required": false
+  },
+  {
+   "id": "minecraft:conduit",
+   "required": false
+  },
+  {
+   "id": "minecraft:turtle_egg",
+   "required": false
+  },
+  {
+   "id": "minecraft:fire",
+   "required": false
+  },
+  {
+   "id": "minecraft:barrier",
+   "required": false
+  },
+  {
+   "id": "minecraft:scaffolding",
+   "required": false
+  },
+  {
+   "id": "minecraft:tripwire",
+   "required": false
+  },
+  {
+   "id": "minecraft:chain",
+   "required": false
+  },
+  {
+   "id": "minecraft:small_amethyst_bud",
+   "required": false
+  },
+  {
+   "id": "minecraft:medium_amethyst_bud",
+   "required": false
+  },
+  {
+   "id": "minecraft:large_amethyst_bud",
+   "required": false
+  },
+  {
+   "id": "minecraft:lightning_rod",
+   "required": false
+  },
+  {
+   "id": "minecraft:frogspawn",
+   "required": false
+  },
+  {
+   "id": "minecraft:sculk_vein",
+   "required": false
+  },
+  {
+   "id": "minecraft:white_carpet",
+   "required": false
+  },
+  {
+   "id": "minecraft:orange_carpet",
+   "required": false
+  },
+  {
+   "id": "minecraft:magenta_carpet",
+   "required": false
+  },
+  {
+   "id": "minecraft:light_blue_carpet",
+   "required": false
+  },
+  {
+   "id": "minecraft:yellow_carpet",
+   "required": false
+  },
+  {
+   "id": "minecraft:lime_carpet",
+   "required": false
+  },
+  {
+   "id": "minecraft:pink_carpet",
+   "required": false
+  },
+  {
+   "id": "minecraft:gray_carpet",
+   "required": false
+  },
+  {
+   "id": "minecraft:light_gray_carpet",
+   "required": false
+  },
+  {
+   "id": "minecraft:cyan_carpet",
+   "required": false
+  },
+  {
+   "id": "minecraft:purple_carpet",
+   "required": false
+  },
+  {
+   "id": "minecraft:blue_carpet",
+   "required": false
+  },
+  {
+   "id": "minecraft:brown_carpet",
+   "required": false
+  },
+  {
+   "id": "minecraft:green_carpet",
+   "required": false
+  },
+  {
+   "id": "minecraft:red_carpet",
+   "required": false
+  },
+  {
+   "id": "minecraft:black_carpet",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "bulb=true,facing=north,lit=false,wall=false": {
+      "model": "encroach:block/electric/electric_lamp"
+    },
+    "bulb=false,facing=north,lit=false,wall=false": {
+      "model": "encroach:block/electric/electric_lamp_nobulb"
+    },
+    "bulb=true,facing=north,lit=false,wall=true": {
+      "model": "encroach:block/electric/electric_lamp_wall"
+    },
+    "bulb=false,facing=north,lit=false,wall=true": {
+      "model": "encroach:block/electric/electric_lamp_wall_nobulb"
+    },
+    "bulb=true,facing=north,lit=true,wall=false": {
+      "model": "encroach:block/electric/electric_lamp_on"
+    },
+    "bulb=false,facing=north,lit=true,wall=false": {
+      "model": "encroach:block/electric/electric_lamp_nobulb"
+    },
+    "bulb=true,facing=north,lit=true,wall=true": {
+      "model": "encroach:block/electric/electric_lamp_wall_on"
+    },
+    "bulb=false,facing=north,lit=true,wall=true": {
+      "model": "encroach:block/electric/electric_lamp_wall_nobulb"
+    },
+    "bulb=true,facing=east,lit=false,wall=false": {
+      "model": "encroach:block/electric/electric_lamp",
+      "y": 90
+    },
+    "bulb=false,facing=east,lit=false,wall=false": {
+      "model": "encroach:block/electric/electric_lamp_nobulb",
+      "y": 90
+    },
+    "bulb=true,facing=east,lit=false,wall=true": {
+      "model": "encroach:block/electric/electric_lamp_wall",
+      "y": 90
+    },
+    "bulb=false,facing=east,lit=false,wall=true": {
+      "model": "encroach:block/electric/electric_lamp_wall_nobulb",
+      "y": 90
+    },
+    "bulb=true,facing=east,lit=true,wall=false": {
+      "model": "encroach:block/electric/electric_lamp_on",
+      "y": 90
+    },
+    "bulb=false,facing=east,lit=true,wall=false": {
+      "model": "encroach:block/electric/electric_lamp_nobulb",
+      "y": 90
+    },
+    "bulb=true,facing=east,lit=true,wall=true": {
+      "model": "encroach:block/electric/electric_lamp_wall_on",
+      "y": 90
+    },
+    "bulb=false,facing=east,lit=true,wall=true": {
+      "model": "encroach:block/electric/electric_lamp_wall_nobulb",
+      "y": 90
+    },
+    "bulb=true,facing=south,lit=false,wall=false": {
+      "model": "encroach:block/electric/electric_lamp",
+      "y": 180
+    },
+    "bulb=false,facing=south,lit=false,wall=false": {
+      "model": "encroach:block/electric/electric_lamp_nobulb",
+      "y": 180
+    },
+    "bulb=true,facing=south,lit=false,wall=true": {
+      "model": "encroach:block/electric/electric_lamp_wall",
+      "y": 180
+    },
+    "bulb=false,facing=south,lit=false,wall=true": {
+      "model": "encroach:block/electric/electric_lamp_wall_nobulb",
+      "y": 180
+    },
+    "bulb=true,facing=south,lit=true,wall=false": {
+      "model": "encroach:block/electric/electric_lamp_on",
+      "y": 180
+    },
+    "bulb=false,facing=south,lit=true,wall=false": {
+      "model": "encroach:block/electric/electric_lamp_nobulb",
+      "y": 180
+    },
+    "bulb=true,facing=south,lit=true,wall=true": {
+      "model": "encroach:block/electric/electric_lamp_wall_on",
+      "y": 180
+    },
+    "bulb=false,facing=south,lit=true,wall=true": {
+      "model": "encroach:block/electric/electric_lamp_wall_nobulb",
+      "y": 180
+    },
+    "bulb=true,facing=west,lit=false,wall=false": {
+      "model": "encroach:block/electric/electric_lamp",
+      "y": 270
+    },
+    "bulb=false,facing=west,lit=false,wall=false": {
+      "model": "encroach:block/electric/electric_lamp_nobulb",
+      "y": 270
+    },
+    "bulb=true,facing=west,lit=false,wall=true": {
+      "model": "encroach:block/electric/electric_lamp_wall",
+      "y": 270
+    },
+    "bulb=false,facing=west,lit=false,wall=true": {
+      "model": "encroach:block/electric/electric_lamp_wall_nobulb",
+      "y": 270
+    },
+    "bulb=true,facing=west,lit=true,wall=false": {
+      "model": "encroach:block/electric/electric_lamp_on",
+      "y": 270
+    },
+    "bulb=false,facing=west,lit=true,wall=false": {
+      "model": "encroach:block/electric/electric_lamp_nobulb",
+      "y": 270
+    },
+    "bulb=true,facing=west,lit=true,wall=true": {
+      "model": "encroach:block/electric/electric_lamp_wall_on",
+      "y": 270
+    },
+    "bulb=false,facing=west,lit=true,wall=true": {
+      "model": "encroach:block/electric/electric_lamp_wall_nobulb",
+      "y": 270
+    }
+  }
+}

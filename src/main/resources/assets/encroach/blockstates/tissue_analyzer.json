@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "active=false,facing=north": {
+      "model": "encroach:block/machine/tissue_analyzer"
+    },
+    "active=true,facing=north": {
+      "model": "encroach:block/machine/tissue_analyzer_on"
+    },
+    "active=false,facing=east": {
+      "model": "encroach:block/machine/tissue_analyzer",
+      "y": 90
+    },
+    "active=true,facing=east": {
+      "model": "encroach:block/machine/tissue_analyzer_on",
+      "y": 90
+    },
+    "active=false,facing=south": {
+      "model": "encroach:block/machine/tissue_analyzer",
+      "y": 180
+    },
+    "active=true,facing=south": {
+      "model": "encroach:block/machine/tissue_analyzer_on",
+      "y": 180
+    },
+    "active=false,facing=west": {
+      "model": "encroach:block/machine/tissue_analyzer",
+      "y": 270
+    },
+    "active=true,facing=west": {
+      "model": "encroach:block/machine/tissue_analyzer_on",
+      "y": 270
+    }
+  }
+}

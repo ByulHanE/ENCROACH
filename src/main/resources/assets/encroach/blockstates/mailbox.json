@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "encroach:block/prop/mailbox",
+   "y": 0
+  },
+  "facing=east": {
+   "model": "encroach:block/prop/mailbox",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "encroach:block/prop/mailbox",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "encroach:block/prop/mailbox",
+   "y": 270
+  }
+ }
+}

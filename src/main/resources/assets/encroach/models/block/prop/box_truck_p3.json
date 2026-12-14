@@ -1,0 +1,100 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/box_truck",
+  "particle": "encroach:block/prop/box_truck"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    2
+   ],
+   "to": [
+    13,
+    6,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.25,
+      3.8125,
+      8.0625,
+      4.1875
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      10.625,
+      3.8125,
+      11.5,
+      4.1875
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      13.3125,
+      3.8125,
+      14.125,
+      4.6875
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    1.6
+   ],
+   "to": [
+    12,
+    5,
+    2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      5.4375,
+      0.75,
+      5.75
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      2.25,
+      5.4375,
+      3.0,
+      5.75
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      3.0,
+      5.4375,
+      3.0312,
+      5.75
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      14.75,
+      5.875,
+      15.5,
+      5.9062
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

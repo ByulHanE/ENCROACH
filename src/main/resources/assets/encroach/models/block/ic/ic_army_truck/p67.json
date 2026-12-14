@@ -1,0 +1,1 @@
+{"parent":"block/block","ambientocclusion":false,"textures":{"t":"encroach:block/ic/ic_army_truck","particle":"encroach:block/ic/ic_army_truck"},"elements":[{"from":[0,0,4.0],"to":[16,16,5.5],"faces":{"north":{"uv":[9.0049,4.9426,9.4951,5.4397],"texture":"#t"},"south":{"uv":[10.2549,4.9426,10.7451,5.4397],"texture":"#t"}}}],"render_type":"minecraft:translucent"}

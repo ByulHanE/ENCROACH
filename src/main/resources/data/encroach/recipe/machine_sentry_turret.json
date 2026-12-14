@@ -1,0 +1,44 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:spyglass"
+    },
+    "I": {
+      "item": "create:iron_sheet"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "P": {
+      "item": "minecraft:dispenser"
+    },
+    "S": {
+      "item": "create:brass_sheet"
+    },
+    "A": {
+      "item": "create:andesite_casing"
+    },
+    "C": {
+      "item": "create:cogwheel"
+    }
+  },
+  "pattern": [
+    "  B  ",
+    "IMPMI",
+    " SAS ",
+    "  C  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "encroach:sentry_turret"
+  }
+}

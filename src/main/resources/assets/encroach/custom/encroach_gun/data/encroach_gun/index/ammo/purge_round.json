@@ -1,0 +1,6 @@
+{
+  "name": "encroach_gun.ammo.purge_round.name",
+  "display": "encroach_gun:purge_round_display",
+  "stack_size": 16,
+  "sort": 100
+}

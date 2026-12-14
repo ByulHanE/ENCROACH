@@ -1,0 +1,257 @@
+{
+ "loader": "neoforge:composite",
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/fuel_truck",
+  "particle": "encroach:block/prop/fuel_truck"
+ },
+ "children": {
+  "solid": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/fuel_truck",
+    "particle": "encroach:block/prop/fuel_truck"
+   },
+   "render_type": "minecraft:cutout",
+   "elements": [
+    {
+     "from": [
+      0,
+      6,
+      0.8
+     ],
+     "to": [
+      12,
+      16,
+      16
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        5.125,
+        3.5625,
+        5.5,
+        3.875
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        8.0007,
+        3.5625,
+        8.4766,
+        3.875
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        11.4531,
+        3.3757,
+        11.8281,
+        3.8516
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  },
+  "glass": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/fuel_truck",
+    "particle": "encroach:block/prop/fuel_truck"
+   },
+   "render_type": "minecraft:translucent",
+   "elements": [
+    {
+     "from": [
+      0,
+      3,
+      0
+     ],
+     "to": [
+      13,
+      6,
+      1.6
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        8.7188,
+        5.125,
+        9.125,
+        5.2188
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        10.9375,
+        5.125,
+        11.3438,
+        5.2188
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        11.3438,
+        5.125,
+        11.3906,
+        5.2188
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        4.3594,
+        5.375,
+        4.7656,
+        5.4219
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        5.6719,
+        5.375,
+        6.0781,
+        5.4219
+       ],
+       "texture": "#t"
+      }
+     }
+    },
+    {
+     "from": [
+      12,
+      0,
+      9
+     ],
+     "to": [
+      15,
+      10,
+      16
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        13.8438,
+        4.0,
+        13.9375,
+        4.3125
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        14.125,
+        4.0,
+        14.3438,
+        4.3125
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        14.3438,
+        4.0,
+        14.5625,
+        4.3125
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        14.6562,
+        4.0,
+        14.75,
+        4.2188
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        14.75,
+        4.0938,
+        14.8438,
+        4.3125
+       ],
+       "texture": "#t"
+      }
+     }
+    },
+    {
+     "from": [
+      11.9,
+      4,
+      13
+     ],
+     "to": [
+      15.1,
+      6,
+      15
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        15.5938,
+        5.2812,
+        15.6953,
+        5.3438
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        15.6953,
+        5.2812,
+        15.7969,
+        5.3438
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        15.7969,
+        5.2812,
+        15.8594,
+        5.3438
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        15.8594,
+        5.2812,
+        15.9219,
+        5.3438
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        0.0,
+        5.375,
+        0.1016,
+        5.4375
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        0.1016,
+        5.375,
+        0.2031,
+        5.4375
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

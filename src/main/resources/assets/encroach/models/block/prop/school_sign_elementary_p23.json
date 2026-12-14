@@ -1,0 +1,109 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/school_sign_elementary",
+  "particle": "encroach:block/prop/school_sign_elementary"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    13.5
+   ],
+   "to": [
+    16,
+    15.5,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.9687
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      15.0,
+      0.0,
+      16.0,
+      0.9687
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      2.9375,
+      0.1562,
+      3.9062
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      15.0,
+      5.875,
+      16.0,
+      6.0312
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    15.5,
+    12.5
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      8.0006,
+      6.0938,
+      9.0005,
+      6.125
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      6.9995,
+      6.25,
+      7.9994,
+      6.2812
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      7.312,
+      2.9375,
+      8.3119,
+      3.1562
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      6.9995,
+      5.875,
+      7.9994,
+      6.0938
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

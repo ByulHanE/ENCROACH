@@ -1,0 +1,308 @@
+{
+ "texture": "encroach:textures/cosmetic/frog_hat.png",
+ "w": 64,
+ "h": 64,
+ "cubes": [
+  {
+   "bone": "head",
+   "from": [
+    -4,
+    -8,
+    -4
+   ],
+   "size": [
+    8,
+    4,
+    8
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "inflate": 0.55,
+   "group": "hat"
+  },
+  {
+   "bone": "head",
+   "from": [
+    -1,
+    -4.2,
+    -4.75
+   ],
+   "size": [
+    2,
+    1,
+    1
+   ],
+   "uv": [
+    32,
+    0
+   ],
+   "group": "tongue"
+  },
+  {
+   "bone": "head",
+   "from": [
+    -0.5,
+    -9.6,
+    2
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "uv": [
+    38,
+    0
+   ],
+   "group": "sprout"
+  },
+  {
+   "bone": "head",
+   "from": [
+    -1.5,
+    -10.4,
+    2
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "uv": [
+    42,
+    0
+   ],
+   "group": "sprout"
+  },
+  {
+   "bone": "head",
+   "from": [
+    0.5,
+    -10.4,
+    2
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "uv": [
+    46,
+    0
+   ],
+   "group": "sprout"
+  },
+  {
+   "bone": "head",
+   "from": [
+    -4.4,
+    -11.2,
+    -4.6
+   ],
+   "size": [
+    3,
+    3,
+    3
+   ],
+   "uv": [
+    50,
+    0
+   ],
+   "group": "eye0"
+  },
+  {
+   "bone": "head",
+   "from": [
+    -4.4,
+    -11.2,
+    -4.66
+   ],
+   "size": [
+    3,
+    3,
+    0
+   ],
+   "uv": [
+    0,
+    12
+   ],
+   "group": "lid0"
+  },
+  {
+   "bone": "head",
+   "from": [
+    1.4,
+    -11.2,
+    -4.6
+   ],
+   "size": [
+    3,
+    3,
+    3
+   ],
+   "uv": [
+    6,
+    12
+   ],
+   "group": "eye1"
+  },
+  {
+   "bone": "head",
+   "from": [
+    1.4,
+    -11.2,
+    -4.66
+   ],
+   "size": [
+    3,
+    3,
+    0
+   ],
+   "uv": [
+    18,
+    12
+   ],
+   "group": "lid1"
+  }
+ ],
+ "groups": [
+  {
+   "name": "hat",
+   "bone": "head",
+   "pivot": [
+    0,
+    -4.6,
+    0
+   ],
+   "anim": {
+    "spring": {
+     "walk": 3,
+     "up": 40,
+     "max": 5,
+     "k": 0.34,
+     "d": 0.14
+    }
+   }
+  },
+  {
+   "name": "tongue",
+   "bone": "head",
+   "pivot": [
+    0,
+    -4.0,
+    -4.6
+   ],
+   "parent": "hat",
+   "anim": {
+    "spring": {
+     "walk": 10,
+     "fwd": 40,
+     "max": 16,
+     "k": 0.3,
+     "d": 0.12
+    }
+   }
+  },
+  {
+   "name": "sprout",
+   "bone": "head",
+   "pivot": [
+    0,
+    -8.6,
+    2.5
+   ],
+   "parent": "hat",
+   "anim": {
+    "wiggle": [
+     0,
+     0,
+     8,
+     0.12
+    ],
+    "spring": {
+     "walk": 10,
+     "fwd": -40,
+     "max": 18,
+     "k": 0.26,
+     "d": 0.12
+    }
+   }
+  },
+  {
+   "name": "eye0",
+   "bone": "head",
+   "pivot": [
+    -2.9000000000000004,
+    -8.6,
+    -2.9
+   ],
+   "parent": "hat",
+   "anim": {
+    "spring": {
+     "walk": 12,
+     "up": -70,
+     "fwd": 30,
+     "max": 14,
+     "k": 0.3,
+     "d": 0.11
+    }
+   }
+  },
+  {
+   "name": "lid0",
+   "bone": "head",
+   "pivot": [
+    -2.9000000000000004,
+    -10.0,
+    -4.65
+   ],
+   "parent": "eye0",
+   "anim": {
+    "lid": [
+     4.4,
+     4,
+     0
+    ]
+   }
+  },
+  {
+   "name": "eye1",
+   "bone": "head",
+   "pivot": [
+    2.9,
+    -8.6,
+    -2.9
+   ],
+   "parent": "hat",
+   "anim": {
+    "spring": {
+     "walk": 12,
+     "up": -70,
+     "fwd": 30,
+     "max": 14,
+     "k": 0.3,
+     "d": 0.11
+    }
+   }
+  },
+  {
+   "name": "lid1",
+   "bone": "head",
+   "pivot": [
+    2.9,
+    -10.0,
+    -4.65
+   ],
+   "parent": "eye1",
+   "anim": {
+    "lid": [
+     4.4,
+     4,
+     0
+    ]
+   }
+  }
+ ]
+}

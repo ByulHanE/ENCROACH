@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "tools",
+  "pattern": [ " N", "NS" ],
+  "key": { "N": { "item": "minecraft:iron_nugget" }, "S": { "item": "minecraft:stick" } },
+  "result": { "id": "encroach:tweezers", "count": 1 }
+}

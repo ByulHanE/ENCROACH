@@ -1,0 +1,1 @@
+{"parent":"block/block","ambientocclusion":false,"textures":{"t":"encroach:block/ic/ic_stairs6","particle":"encroach:block/ic/ic_stairs6"},"elements":[{"from":[0,0,15.0],"to":[16.0,16,16],"faces":{"north":{"uv":[0.0,0.75,0.5,1.25],"texture":"#t"},"east":{"uv":[4.8438,0.75,4.875,1.25],"texture":"#t"}}}],"render_type":"minecraft:cutout"}

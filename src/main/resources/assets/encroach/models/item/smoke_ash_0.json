@@ -1,0 +1,76 @@
+{
+ "textures": {
+  "t": "encroach:item/smoke_props",
+  "particle": "encroach:item/smoke_props"
+ },
+ "elements": [
+  {
+   "from": [
+    12.4,
+    7.48,
+    7.48
+   ],
+   "to": [
+    12.95,
+    8.52,
+    8.52
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.0,
+      0.0,
+      8.0,
+      2.0
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      6.0,
+      0.0,
+      8.0,
+      2.0
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      6.0,
+      0.0,
+      8.0,
+      2.0
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      6.0,
+      0.0,
+      8.0,
+      2.0
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      6.0,
+      0.0,
+      8.0,
+      2.0
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      6.0,
+      0.0,
+      8.0,
+      2.0
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

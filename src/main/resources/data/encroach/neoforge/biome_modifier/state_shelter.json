@@ -1,0 +1,18 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:savanna",
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:taiga",
+    "minecraft:snowy_plains",
+    "minecraft:meadow",
+    "minecraft:desert",
+    "minecraft:dark_forest",
+    "minecraft:old_growth_pine_taiga"
+  ],
+  "features": "encroach:state_shelter",
+  "step": "underground_structures"
+}

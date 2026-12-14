@@ -1,0 +1,10 @@
+{
+ "replace": false,
+ "values": [
+  "encroach:white_stone_smooth_slab",
+  "encroach:patina_sheet_slab",
+  "encroach:asphalt_slab",
+  "encroach:road_line_yellow_slab",
+  "encroach:road_line_white_slab"
+ ]
+}

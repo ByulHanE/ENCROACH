@@ -1,0 +1,8 @@
+{
+  "name": "encroach_gun.gun.igla.name",
+  "display": "encroach_gun:igla_display",
+  "data": "encroach_gun:igla_data",
+  "tooltip": "encroach_gun.gun.igla.desc",
+  "type": "rpg",
+  "sort": 62
+}

@@ -1,0 +1,42 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/emblem_arche_l",
+  "particle": "encroach:block/prop/emblem_arche_l"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    14.2
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      6.0,
+      1.0,
+      7.0
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      13.0,
+      6.0,
+      14.0,
+      7.0
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout"
+}

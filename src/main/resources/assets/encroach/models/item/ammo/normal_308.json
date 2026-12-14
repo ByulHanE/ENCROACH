@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "tacz:ammo/slot/308",
+    "layer1": "encroach:item/ammo_tag/normal_308"
+  }
+}

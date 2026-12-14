@@ -1,0 +1,174 @@
+{
+ "texture": "encroach:textures/cosmetic/cat_onesie.png",
+ "w": 64,
+ "h": 64,
+ "cubes": [
+  {
+   "bone": "waist",
+   "from": [
+    -1.0,
+    3.5,
+    2.2
+   ],
+   "size": [
+    2,
+    2,
+    3
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "grow": [
+    -0.25,
+    -0.25,
+    0.0
+   ],
+   "group": "tail0"
+  },
+  {
+   "bone": "waist",
+   "from": [
+    -1.0,
+    3.5,
+    5.2
+   ],
+   "size": [
+    2,
+    2,
+    3
+   ],
+   "uv": [
+    10,
+    0
+   ],
+   "grow": [
+    -0.25,
+    -0.25,
+    0.0
+   ],
+   "group": "tail1"
+  },
+  {
+   "bone": "waist",
+   "from": [
+    -1.0,
+    3.5,
+    8.2
+   ],
+   "size": [
+    2,
+    2,
+    3
+   ],
+   "uv": [
+    20,
+    0
+   ],
+   "grow": [
+    -0.25,
+    -0.25,
+    0.0
+   ],
+   "group": "tail2"
+  }
+ ],
+ "groups": [
+  {
+   "name": "tail0",
+   "bone": "waist",
+   "pivot": [
+    0,
+    4.5,
+    2.2
+   ],
+   "rot": [
+    -30,
+    0,
+    0
+   ],
+   "anim": {
+    "wiggle": [
+     3,
+     0,
+     10,
+     0.16,
+     0.0
+    ],
+    "spring": {
+     "walk": 14,
+     "sway": 20,
+     "fwd": 50,
+     "max": 25,
+     "k": 0.28,
+     "d": 0.12
+    }
+   }
+  },
+  {
+   "name": "tail1",
+   "bone": "waist",
+   "pivot": [
+    0,
+    4.5,
+    5.2
+   ],
+   "rot": [
+    28,
+    0,
+    0
+   ],
+   "parent": "tail0",
+   "anim": {
+    "wiggle": [
+     3,
+     0,
+     14,
+     0.16,
+     0.6
+    ],
+    "spring": {
+     "walk": 20,
+     "sway": 20,
+     "fwd": 50,
+     "max": 31,
+     "k": 0.28,
+     "d": 0.12
+    }
+   }
+  },
+  {
+   "name": "tail2",
+   "bone": "waist",
+   "pivot": [
+    0,
+    4.5,
+    8.2
+   ],
+   "rot": [
+    28,
+    0,
+    0
+   ],
+   "parent": "tail1",
+   "anim": {
+    "wiggle": [
+     3,
+     0,
+     18,
+     0.16,
+     1.2
+    ],
+    "spring": {
+     "walk": 26,
+     "sway": 20,
+     "fwd": 50,
+     "max": 37,
+     "k": 0.28,
+     "d": 0.12
+    }
+   }
+  }
+ ],
+ "outfit": "encroach:textures/cosmetic/cat_onesie_outfit.png"
+}

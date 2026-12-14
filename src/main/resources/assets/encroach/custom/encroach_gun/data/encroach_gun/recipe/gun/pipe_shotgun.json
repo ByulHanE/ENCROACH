@@ -1,0 +1,10 @@
+{
+  "materials": [
+    {"item": {"tag": "c:ingots/iron"}, "count": 6},
+    {"item": {"item": "minecraft:flint_and_steel"}, "count": 1},
+    {"item": {"tag": "minecraft:planks"}, "count": 4},
+    {"item": {"tag": "c:dusts/redstone"}, "count": 1}
+  ],
+  "result": {"type": "gun", "id": "encroach_gun:pipe_shotgun"},
+  "type": "tacz:gun_smith_table_crafting"
+}

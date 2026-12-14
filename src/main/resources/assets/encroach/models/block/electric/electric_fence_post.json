@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/iron_bars_post",
+  "textures": {
+    "particle": "encroach:block/electric/electric_fence",
+    "bars": "encroach:block/electric/electric_fence",
+    "edge": "encroach:block/electric/electric_fence_edge"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

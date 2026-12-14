@@ -1,0 +1,22 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:meadow",
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:taiga",
+    "minecraft:snowy_plains",
+    "minecraft:snowy_taiga",
+    "minecraft:savanna",
+    "minecraft:sunflower_plains",
+    "minecraft:flower_forest",
+    "minecraft:grove"
+  ],
+  "spawners": {
+    "type": "encroach:companion_dog",
+    "weight": 3,
+    "minCount": 1,
+    "maxCount": 2
+  }
+}

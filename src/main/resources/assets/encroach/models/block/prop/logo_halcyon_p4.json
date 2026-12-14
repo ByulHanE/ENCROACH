@@ -1,0 +1,59 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/logo_halcyon",
+  "particle": "encroach:block/prop/logo_halcyon"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0.5,
+    14.4
+   ],
+   "to": [
+    16,
+    16,
+    15.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      1.9375,
+      2.0,
+      3.875
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      8.0,
+      5.8125,
+      10.0,
+      7.75
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      10.0,
+      5.8125,
+      10.125,
+      7.75
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      8.0,
+      7.875,
+      10.0,
+      8.0
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

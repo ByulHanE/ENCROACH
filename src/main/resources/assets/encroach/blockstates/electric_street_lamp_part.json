@@ -1,0 +1,58 @@
+{
+  "variants": {
+    "facing=north,lit=false,part=1": {
+      "model": "encroach:block/electric/empty"
+    },
+    "facing=north,lit=false,part=2": {
+      "model": "encroach:block/electric/electric_street_lamp_top"
+    },
+    "facing=north,lit=true,part=1": {
+      "model": "encroach:block/electric/empty"
+    },
+    "facing=north,lit=true,part=2": {
+      "model": "encroach:block/electric/electric_street_lamp_top_on"
+    },
+    "facing=east,lit=false,part=1": {
+      "model": "encroach:block/electric/empty"
+    },
+    "facing=east,lit=false,part=2": {
+      "model": "encroach:block/electric/electric_street_lamp_top",
+      "y": 90
+    },
+    "facing=east,lit=true,part=1": {
+      "model": "encroach:block/electric/empty"
+    },
+    "facing=east,lit=true,part=2": {
+      "model": "encroach:block/electric/electric_street_lamp_top_on",
+      "y": 90
+    },
+    "facing=south,lit=false,part=1": {
+      "model": "encroach:block/electric/empty"
+    },
+    "facing=south,lit=false,part=2": {
+      "model": "encroach:block/electric/electric_street_lamp_top",
+      "y": 180
+    },
+    "facing=south,lit=true,part=1": {
+      "model": "encroach:block/electric/empty"
+    },
+    "facing=south,lit=true,part=2": {
+      "model": "encroach:block/electric/electric_street_lamp_top_on",
+      "y": 180
+    },
+    "facing=west,lit=false,part=1": {
+      "model": "encroach:block/electric/empty"
+    },
+    "facing=west,lit=false,part=2": {
+      "model": "encroach:block/electric/electric_street_lamp_top",
+      "y": 270
+    },
+    "facing=west,lit=true,part=1": {
+      "model": "encroach:block/electric/empty"
+    },
+    "facing=west,lit=true,part=2": {
+      "model": "encroach:block/electric/electric_street_lamp_top_on",
+      "y": 270
+    }
+  }
+}

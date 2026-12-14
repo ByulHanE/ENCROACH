@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "encroach:siding_white",
+    "encroach:siding_blue",
+    "encroach:siding_sage",
+    "encroach:siding_yellow",
+    "encroach:hardwood_oak",
+    "encroach:hardwood_walnut"
+  ]
+}

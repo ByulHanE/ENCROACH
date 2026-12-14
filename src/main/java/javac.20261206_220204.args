@@ -1,0 +1,6 @@
+-proc:none
+-d
+/tmp/jc
+com/example/encroach/client/gun/MedAnim.java
+com/example/encroach/client/PlayerJoints.java
+com/example/encroach/client/gun/GunAnim.java

@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "encroach:block/electric/kinetic_generator"
+    },
+    "facing=east": {
+      "model": "encroach:block/electric/kinetic_generator",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "encroach:block/electric/kinetic_generator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "encroach:block/electric/kinetic_generator",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "encroach:block/electric/kinetic_generator",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "encroach:block/electric/kinetic_generator",
+      "x": 90
+    }
+  }
+}

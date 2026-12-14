@@ -1,0 +1,21 @@
+{
+  "type": "encroach:stove",
+  "tool": "pan",
+  "ingredients": [
+    {
+      "item": "encroach:sliced_bread"
+    },
+    {
+      "item": "encroach:garlic"
+    },
+    {
+      "item": "encroach:cooking_oil"
+    }
+  ],
+  "result": {
+    "id": "encroach:garlic_bread",
+    "count": 2
+  },
+  "time": 140,
+  "bowl": false
+}

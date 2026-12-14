@@ -1,0 +1,174 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "encroach:block/biomass_lump",
+    "lump": "encroach:block/biomass_lump"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        4
+      ],
+      "to": [
+        9,
+        5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lump"
+        },
+        "south": {
+          "texture": "#lump"
+        },
+        "east": {
+          "texture": "#lump"
+        },
+        "west": {
+          "texture": "#lump"
+        },
+        "up": {
+          "texture": "#lump"
+        }
+      }
+    },
+    {
+      "from": [
+        8,
+        0,
+        6
+      ],
+      "to": [
+        13,
+        7,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lump"
+        },
+        "south": {
+          "texture": "#lump"
+        },
+        "east": {
+          "texture": "#lump"
+        },
+        "west": {
+          "texture": "#lump"
+        },
+        "up": {
+          "texture": "#lump"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        0,
+        9
+      ],
+      "to": [
+        9,
+        3,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lump"
+        },
+        "south": {
+          "texture": "#lump"
+        },
+        "east": {
+          "texture": "#lump"
+        },
+        "west": {
+          "texture": "#lump"
+        },
+        "up": {
+          "texture": "#lump"
+        }
+      }
+    },
+    {
+      "from": [
+        9,
+        6,
+        7
+      ],
+      "to": [
+        12,
+        9,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lump"
+        },
+        "south": {
+          "texture": "#lump"
+        },
+        "east": {
+          "texture": "#lump"
+        },
+        "west": {
+          "texture": "#lump"
+        },
+        "up": {
+          "texture": "#lump"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        5,
+        5
+      ],
+      "to": [
+        7,
+        7,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lump"
+        },
+        "south": {
+          "texture": "#lump"
+        },
+        "east": {
+          "texture": "#lump"
+        },
+        "west": {
+          "texture": "#lump"
+        },
+        "up": {
+          "texture": "#lump"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ]
+    }
+  }
+}

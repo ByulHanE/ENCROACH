@@ -1,0 +1,33 @@
+{
+  "materials": [
+    {
+      "item": {
+        "tag": "c:ingots/iron"
+      },
+      "count": 5
+    },
+    {
+      "item": {
+        "item": "minecraft:spyglass"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "tag": "minecraft:planks"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "item": "minecraft:string"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "type": "gun",
+    "id": "encroach_gun:pr7"
+  },
+  "type": "tacz:gun_smith_table_crafting"
+}

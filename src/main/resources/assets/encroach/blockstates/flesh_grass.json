@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "encroach:block/flesh_grass"
+      },
+      {
+        "model": "encroach:block/flesh_grass_2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,198 @@
+{
+ "loader": "neoforge:composite",
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/mall_kiosk",
+  "particle": "encroach:block/prop/mall_kiosk"
+ },
+ "children": {
+  "solid": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/mall_kiosk",
+    "particle": "encroach:block/prop/mall_kiosk"
+   },
+   "render_type": "minecraft:cutout",
+   "elements": [
+    {
+     "from": [
+      2,
+      0,
+      4
+     ],
+     "to": [
+      3.4,
+      14,
+      5.4
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        7.0,
+        3.5,
+        7.1875,
+        5.238
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        7.1875,
+        3.5,
+        7.375,
+        5.238
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        7.375,
+        3.5,
+        7.5625,
+        5.238
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        7.5625,
+        3.5,
+        7.75,
+        5.238
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        10.25,
+        9.25,
+        10.4375,
+        9.4375
+       ],
+       "texture": "#t"
+      }
+     }
+    },
+    {
+     "from": [
+      0,
+      14,
+      2
+     ],
+     "to": [
+      16,
+      16,
+      16
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        14.0,
+        8.25,
+        16.0,
+        8.5
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        7.5,
+        9.0,
+        9.25,
+        9.25
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        0.0,
+        0.0,
+        2.0,
+        1.75
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        4.0,
+        1.75,
+        6.0,
+        3.5
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  },
+  "glass": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/mall_kiosk",
+    "particle": "encroach:block/prop/mall_kiosk"
+   },
+   "render_type": "minecraft:translucent",
+   "elements": [
+    {
+     "from": [
+      5,
+      0,
+      8
+     ],
+     "to": [
+      13,
+      3,
+      14
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        5.0,
+        8.25,
+        6.0,
+        8.6146
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        6.0,
+        8.25,
+        7.0,
+        8.6146
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        7.0,
+        8.25,
+        7.75,
+        8.6146
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        7.75,
+        8.25,
+        8.5,
+        8.6146
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        3.0,
+        8.25,
+        4.0,
+        9.0
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

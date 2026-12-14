@@ -1,0 +1,1 @@
+{"parent":"block/block","ambientocclusion":false,"textures":{"t":"encroach:block/ic/ic_cocoon_cluster","particle":"encroach:block/ic/ic_cocoon_cluster"},"elements":[{"from":[0,0.0,0],"to":[16,2.963,16],"faces":{"up":{"uv":[8.3551,0.1795,8.8569,0.6813],"texture":"#t"},"down":{"uv":[9.6051,0.1937,10.1069,0.6955],"texture":"#t"}}}],"render_type":"minecraft:translucent"}

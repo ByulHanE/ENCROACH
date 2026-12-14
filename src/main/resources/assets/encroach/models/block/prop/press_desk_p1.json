@@ -1,0 +1,68 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/press_desk",
+  "particle": "encroach:block/prop/press_desk"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    0,
+    7.2
+   ],
+   "to": [
+    11,
+    2,
+    7.8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      12.0,
+      3.5,
+      12.9783
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      3.5,
+      12.0,
+      7.0,
+      12.9783
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      7.0,
+      12.0,
+      7.25,
+      12.9783
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      7.25,
+      12.0,
+      7.5,
+      12.9783
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      11.5,
+      15.25,
+      15.0,
+      15.5
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

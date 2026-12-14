@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "encroach:block/build/asphalt_slab"
+  },
+  "type=top": {
+   "model": "encroach:block/build/asphalt_slab_top"
+  },
+  "type=double": {
+   "model": "minecraft:block/black_concrete"
+  }
+ }
+}

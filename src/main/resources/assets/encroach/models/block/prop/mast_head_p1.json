@@ -1,0 +1,100 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/mast_head",
+  "particle": "encroach:block/prop/mast_head"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    10,
+    8
+   ],
+   "to": [
+    16,
+    11.5,
+    16
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      1.0,
+      0.0,
+      3.0,
+      1.0
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      5.0,
+      3.0,
+      7.0,
+      4.0
+     ],
+     "texture": "#t"
+    },
+    "north": {
+     "uv": [
+      4.5,
+      7.7812,
+      6.5,
+      7.9688
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    11.5,
+    8
+   ],
+   "to": [
+    16,
+    12,
+    9
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.0,
+      8.6562,
+      3.0,
+      8.7188
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      5.0,
+      8.6562,
+      7.0,
+      8.7188
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      5.0,
+      8.0312,
+      7.0,
+      8.1562
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      9.0,
+      8.0312,
+      11.0,
+      8.1562
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

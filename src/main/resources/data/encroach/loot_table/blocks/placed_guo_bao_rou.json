@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "bonus_rolls": 0,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "encroach:guo_bao_rou"
+    }
+   ],
+   "conditions": [
+    {
+     "condition": "minecraft:block_state_property",
+     "block": "encroach:placed_guo_bao_rou",
+     "properties": {
+      "servings": "4"
+     }
+    }
+   ]
+  }
+ ],
+ "random_sequence": "encroach:blocks/placed_guo_bao_rou"
+}

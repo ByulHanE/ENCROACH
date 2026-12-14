@@ -1,0 +1,6 @@
+-proc:none
+-d
+/tmp/jc
+-sourcepath
+.
+com/example/encroach/entity/npc/PmcEntity.java

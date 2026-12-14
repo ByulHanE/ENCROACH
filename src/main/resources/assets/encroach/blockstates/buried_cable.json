@@ -1,0 +1,833 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "OR": [
+          {
+            "cover": "none",
+            "north": "false",
+            "east": "false",
+            "south": "false",
+            "west": "false",
+            "up": "false",
+            "down": "false"
+          },
+          {
+            "cover": "none",
+            "north": "false",
+            "east": "false",
+            "south": "false",
+            "west": "false",
+            "up": "false",
+            "down": "true"
+          },
+          {
+            "cover": "none",
+            "north": "false",
+            "east": "false",
+            "south": "false",
+            "west": "false",
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "cover": "none",
+            "north": "false",
+            "east": "false",
+            "south": "false",
+            "west": "true",
+            "up": "false",
+            "down": "false"
+          },
+          {
+            "cover": "none",
+            "north": "false",
+            "east": "false",
+            "south": "false",
+            "west": "true",
+            "up": "false",
+            "down": "true"
+          },
+          {
+            "cover": "none",
+            "north": "false",
+            "east": "false",
+            "south": "false",
+            "west": "true",
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "cover": "none",
+            "north": "false",
+            "east": "false",
+            "south": "false",
+            "west": "true",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "cover": "none",
+            "north": "false",
+            "east": "false",
+            "south": "true",
+            "west": "false",
+            "up": "false",
+            "down": "false"
+          },
+          {
+            "cover": "none",
+            "north": "false",
+            "east": "false",
+            "south": "true",
+            "west": "false",
+            "up": "false",
+            "down": "true"
+          },
+          {
+            "cover": "none",
+            "north": "false",
+            "east": "false",
+            "south": "true",
+            "west": "false",
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "cover": "none",
+            "north": "false",
+            "east": "false",
+            "south": "true",
+            "west": "false",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "cover": "none",
+            "north": "false",
+            "east": "false",
+            "south": "true",
+            "west": "true",
+            "up": "false",
+            "down": "false"
+          },
+          {
+            "cover": "none",
+            "north": "false",
+            "east": "false",
+            "south": "true",
+            "west": "true",
+            "up": "false",
+            "down": "true"
+          },
+          {
+            "cover": "none",
+            "north": "false",
+            "east": "false",
+            "south": "true",
+            "west": "true",
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "cover": "none",
+            "north": "false",
+            "east": "false",
+            "south": "true",
+            "west": "true",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "cover": "none",
+            "north": "false",
+            "east": "true",
+            "south": "false",
+            "west": "false",
+            "up": "false",
+            "down": "false"
+          },
+          {
+            "cover": "none",
+            "north": "false",
+            "east": "true",
+            "south": "false",
+            "west": "false",
+            "up": "false",
+            "down": "true"
+          },
+          {
+            "cover": "none",
+            "north": "false",
+            "east": "true",
+            "south": "false",
+            "west": "false",
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "cover": "none",
+            "north": "false",
+            "east": "true",
+            "south": "false",
+            "west": "false",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "cover": "none",
+            "north": "false",
+            "east": "true",
+            "south": "false",
+            "west": "true",
+            "up": "false",
+            "down": "true"
+          },
+          {
+            "cover": "none",
+            "north": "false",
+            "east": "true",
+            "south": "false",
+            "west": "true",
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "cover": "none",
+            "north": "false",
+            "east": "true",
+            "south": "false",
+            "west": "true",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "cover": "none",
+            "north": "false",
+            "east": "true",
+            "south": "true",
+            "west": "false",
+            "up": "false",
+            "down": "false"
+          },
+          {
+            "cover": "none",
+            "north": "false",
+            "east": "true",
+            "south": "true",
+            "west": "false",
+            "up": "false",
+            "down": "true"
+          },
+          {
+            "cover": "none",
+            "north": "false",
+            "east": "true",
+            "south": "true",
+            "west": "false",
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "cover": "none",
+            "north": "false",
+            "east": "true",
+            "south": "true",
+            "west": "false",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "cover": "none",
+            "north": "false",
+            "east": "true",
+            "south": "true",
+            "west": "true",
+            "up": "false",
+            "down": "false"
+          },
+          {
+            "cover": "none",
+            "north": "false",
+            "east": "true",
+            "south": "true",
+            "west": "true",
+            "up": "false",
+            "down": "true"
+          },
+          {
+            "cover": "none",
+            "north": "false",
+            "east": "true",
+            "south": "true",
+            "west": "true",
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "cover": "none",
+            "north": "false",
+            "east": "true",
+            "south": "true",
+            "west": "true",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "cover": "none",
+            "north": "true",
+            "east": "false",
+            "south": "false",
+            "west": "false",
+            "up": "false",
+            "down": "false"
+          },
+          {
+            "cover": "none",
+            "north": "true",
+            "east": "false",
+            "south": "false",
+            "west": "false",
+            "up": "false",
+            "down": "true"
+          },
+          {
+            "cover": "none",
+            "north": "true",
+            "east": "false",
+            "south": "false",
+            "west": "false",
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "cover": "none",
+            "north": "true",
+            "east": "false",
+            "south": "false",
+            "west": "false",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "cover": "none",
+            "north": "true",
+            "east": "false",
+            "south": "false",
+            "west": "true",
+            "up": "false",
+            "down": "false"
+          },
+          {
+            "cover": "none",
+            "north": "true",
+            "east": "false",
+            "south": "false",
+            "west": "true",
+            "up": "false",
+            "down": "true"
+          },
+          {
+            "cover": "none",
+            "north": "true",
+            "east": "false",
+            "south": "false",
+            "west": "true",
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "cover": "none",
+            "north": "true",
+            "east": "false",
+            "south": "false",
+            "west": "true",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "cover": "none",
+            "north": "true",
+            "east": "false",
+            "south": "true",
+            "west": "false",
+            "up": "false",
+            "down": "true"
+          },
+          {
+            "cover": "none",
+            "north": "true",
+            "east": "false",
+            "south": "true",
+            "west": "false",
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "cover": "none",
+            "north": "true",
+            "east": "false",
+            "south": "true",
+            "west": "false",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "cover": "none",
+            "north": "true",
+            "east": "false",
+            "south": "true",
+            "west": "true",
+            "up": "false",
+            "down": "false"
+          },
+          {
+            "cover": "none",
+            "north": "true",
+            "east": "false",
+            "south": "true",
+            "west": "true",
+            "up": "false",
+            "down": "true"
+          },
+          {
+            "cover": "none",
+            "north": "true",
+            "east": "false",
+            "south": "true",
+            "west": "true",
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "cover": "none",
+            "north": "true",
+            "east": "false",
+            "south": "true",
+            "west": "true",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "cover": "none",
+            "north": "true",
+            "east": "true",
+            "south": "false",
+            "west": "false",
+            "up": "false",
+            "down": "false"
+          },
+          {
+            "cover": "none",
+            "north": "true",
+            "east": "true",
+            "south": "false",
+            "west": "false",
+            "up": "false",
+            "down": "true"
+          },
+          {
+            "cover": "none",
+            "north": "true",
+            "east": "true",
+            "south": "false",
+            "west": "false",
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "cover": "none",
+            "north": "true",
+            "east": "true",
+            "south": "false",
+            "west": "false",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "cover": "none",
+            "north": "true",
+            "east": "true",
+            "south": "false",
+            "west": "true",
+            "up": "false",
+            "down": "false"
+          },
+          {
+            "cover": "none",
+            "north": "true",
+            "east": "true",
+            "south": "false",
+            "west": "true",
+            "up": "false",
+            "down": "true"
+          },
+          {
+            "cover": "none",
+            "north": "true",
+            "east": "true",
+            "south": "false",
+            "west": "true",
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "cover": "none",
+            "north": "true",
+            "east": "true",
+            "south": "false",
+            "west": "true",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "cover": "none",
+            "north": "true",
+            "east": "true",
+            "south": "true",
+            "west": "false",
+            "up": "false",
+            "down": "false"
+          },
+          {
+            "cover": "none",
+            "north": "true",
+            "east": "true",
+            "south": "true",
+            "west": "false",
+            "up": "false",
+            "down": "true"
+          },
+          {
+            "cover": "none",
+            "north": "true",
+            "east": "true",
+            "south": "true",
+            "west": "false",
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "cover": "none",
+            "north": "true",
+            "east": "true",
+            "south": "true",
+            "west": "false",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "cover": "none",
+            "north": "true",
+            "east": "true",
+            "south": "true",
+            "west": "true",
+            "up": "false",
+            "down": "false"
+          },
+          {
+            "cover": "none",
+            "north": "true",
+            "east": "true",
+            "south": "true",
+            "west": "true",
+            "up": "false",
+            "down": "true"
+          },
+          {
+            "cover": "none",
+            "north": "true",
+            "east": "true",
+            "south": "true",
+            "west": "true",
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "cover": "none",
+            "north": "true",
+            "east": "true",
+            "south": "true",
+            "west": "true",
+            "up": "true",
+            "down": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "encroach:block/electric/buried_cable_joint"
+      }
+    },
+    {
+      "when": {
+        "cover": "none",
+        "north": "true",
+        "east": "false",
+        "south": "true",
+        "west": "false",
+        "up": "false",
+        "down": "false"
+      },
+      "apply": {
+        "model": "encroach:block/electric/buried_cable_straight"
+      }
+    },
+    {
+      "when": {
+        "cover": "none",
+        "north": "false",
+        "east": "true",
+        "south": "false",
+        "west": "true",
+        "up": "false",
+        "down": "false"
+      },
+      "apply": {
+        "model": "encroach:block/electric/buried_cable_straight",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "cover": "none",
+        "north": "false",
+        "east": "false",
+        "south": "false",
+        "west": "false",
+        "up": "true",
+        "down": "true"
+      },
+      "apply": {
+        "model": "encroach:block/electric/buried_cable_straight",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "cover": "none"
+      },
+      "apply": {
+        "model": "encroach:block/electric/buried_cable_arm"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "cover": "none"
+      },
+      "apply": {
+        "model": "encroach:block/electric/buried_cable_arm",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "true",
+        "cover": "none"
+      },
+      "apply": {
+        "model": "encroach:block/electric/buried_cable_arm",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "true",
+        "cover": "none"
+      },
+      "apply": {
+        "model": "encroach:block/electric/buried_cable_arm",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "cover": "none"
+      },
+      "apply": {
+        "model": "encroach:block/electric/buried_cable_arm",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "cover": "none"
+      },
+      "apply": {
+        "model": "encroach:block/electric/buried_cable_arm",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "cover": "dirt"
+      },
+      "apply": {
+        "model": "encroach:block/electric/buried_cover_dirt"
+      }
+    },
+    {
+      "when": {
+        "cover": "coarse_dirt"
+      },
+      "apply": {
+        "model": "encroach:block/electric/buried_cover_coarse_dirt"
+      }
+    },
+    {
+      "when": {
+        "cover": "rooted_dirt"
+      },
+      "apply": {
+        "model": "encroach:block/electric/buried_cover_rooted_dirt"
+      }
+    },
+    {
+      "when": {
+        "cover": "grass_block"
+      },
+      "apply": {
+        "model": "encroach:block/electric/buried_cover_grass_block"
+      }
+    },
+    {
+      "when": {
+        "cover": "podzol"
+      },
+      "apply": {
+        "model": "encroach:block/electric/buried_cover_podzol"
+      }
+    },
+    {
+      "when": {
+        "cover": "mud"
+      },
+      "apply": {
+        "model": "encroach:block/electric/buried_cover_mud"
+      }
+    },
+    {
+      "when": {
+        "cover": "packed_mud"
+      },
+      "apply": {
+        "model": "encroach:block/electric/buried_cover_packed_mud"
+      }
+    },
+    {
+      "when": {
+        "cover": "clay"
+      },
+      "apply": {
+        "model": "encroach:block/electric/buried_cover_clay"
+      }
+    },
+    {
+      "when": {
+        "cover": "gravel"
+      },
+      "apply": {
+        "model": "encroach:block/electric/buried_cover_gravel"
+      }
+    },
+    {
+      "when": {
+        "cover": "sand"
+      },
+      "apply": {
+        "model": "encroach:block/electric/buried_cover_sand"
+      }
+    },
+    {
+      "when": {
+        "cover": "red_sand"
+      },
+      "apply": {
+        "model": "encroach:block/electric/buried_cover_red_sand"
+      }
+    },
+    {
+      "when": {
+        "cover": "stone"
+      },
+      "apply": {
+        "model": "encroach:block/electric/buried_cover_stone"
+      }
+    },
+    {
+      "when": {
+        "cover": "cobblestone"
+      },
+      "apply": {
+        "model": "encroach:block/electric/buried_cover_cobblestone"
+      }
+    },
+    {
+      "when": {
+        "cover": "deepslate"
+      },
+      "apply": {
+        "model": "encroach:block/electric/buried_cover_deepslate"
+      }
+    },
+    {
+      "when": {
+        "cover": "cobbled_deepslate"
+      },
+      "apply": {
+        "model": "encroach:block/electric/buried_cover_cobbled_deepslate"
+      }
+    },
+    {
+      "when": {
+        "cover": "tuff"
+      },
+      "apply": {
+        "model": "encroach:block/electric/buried_cover_tuff"
+      }
+    },
+    {
+      "when": {
+        "cover": "andesite"
+      },
+      "apply": {
+        "model": "encroach:block/electric/buried_cover_andesite"
+      }
+    },
+    {
+      "when": {
+        "cover": "granite"
+      },
+      "apply": {
+        "model": "encroach:block/electric/buried_cover_granite"
+      }
+    },
+    {
+      "when": {
+        "cover": "diorite"
+      },
+      "apply": {
+        "model": "encroach:block/electric/buried_cover_diorite"
+      }
+    },
+    {
+      "when": {
+        "cover": "netherrack"
+      },
+      "apply": {
+        "model": "encroach:block/electric/buried_cover_netherrack"
+      }
+    },
+    {
+      "when": {
+        "cover": "snow_block"
+      },
+      "apply": {
+        "model": "encroach:block/electric/buried_cover_snow_block"
+      }
+    }
+  ]
+}

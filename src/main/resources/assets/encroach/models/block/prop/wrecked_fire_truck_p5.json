@@ -1,0 +1,73 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/wrecked_fire_truck",
+  "particle": "encroach:block/prop/wrecked_fire_truck"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    2.82
+   ],
+   "to": [
+    16,
+    7.4,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      11.336,
+      4.3906,
+      11.835,
+      4.6225
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      4.0713,
+      0.0,
+      4.5704,
+      0.4124
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    7.4,
+    6.72
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.9922,
+      5.5846,
+      2.4922,
+      5.8516
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      9.0625,
+      0.7651,
+      9.5625,
+      1.0547
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

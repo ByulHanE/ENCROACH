@@ -1,0 +1,43 @@
+{
+  "sort": 30,
+  "name": "encroach_gun.melee.box_cutter.name",
+  "tooltip": "encroach_gun.melee.box_cutter.desc",
+  "type": "lrtactical:normal",
+  "base_item": "lrtactical:melee",
+  "data": {
+    "attributes": {
+      "generic.attack_damage": 3.65
+    },
+    "draw_time": 14,
+    "put_away_time": 10,
+    "max_durability": 80,
+    "enchantment_value": 12,
+    "attack": {
+      "attack_left": {
+        "factor": 1.0,
+        "knockback": 0.1,
+        "cooldown": 8,
+        "delay": 3,
+        "durability_damage": 1,
+        "hitbox": {
+          "type": "cone",
+          "max_range": 2.5,
+          "max_angle": 70,
+          "exclude_self": true
+        }
+      },
+      "attack_right": {
+        "factor": 1.4,
+        "knockback": 0.2,
+        "cooldown": 18,
+        "delay": 6,
+        "durability_damage": 2,
+        "hitbox": {
+          "type": "ray",
+          "max_range": 2.5,
+          "penetration": 0
+        }
+      }
+    }
+  }
+}

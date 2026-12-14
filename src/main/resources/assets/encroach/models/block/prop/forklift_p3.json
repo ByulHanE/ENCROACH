@@ -1,0 +1,59 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/forklift",
+  "particle": "encroach:block/prop/forklift"
+ },
+ "elements": [
+  {
+   "from": [
+    9,
+    0,
+    11
+   ],
+   "to": [
+    11,
+    16,
+    13
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.0,
+      1.5,
+      1.25,
+      3.5
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      1.25,
+      1.5,
+      1.5,
+      3.5
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      1.5,
+      1.5,
+      1.75,
+      3.5
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      1.75,
+      1.5,
+      2.0,
+      3.5
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

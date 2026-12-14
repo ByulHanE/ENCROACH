@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "encroach:block/build/road_line_white_slab"
+  },
+  "type=top": {
+   "model": "encroach:block/build/road_line_white_slab_top"
+  },
+  "type=double": {
+   "model": "minecraft:block/white_concrete"
+  }
+ }
+}

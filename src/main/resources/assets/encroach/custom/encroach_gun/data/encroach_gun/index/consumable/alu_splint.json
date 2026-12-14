@@ -1,0 +1,18 @@
+{
+  "sort": 45,
+  "name": "encroach_gun.consumable.alu_splint.name",
+  "tooltip": "encroach_gun.consumable.alu_splint.desc",
+  "base_item": "lrtactical:consumable",
+  "data": {
+    "use_duration": 80,
+    "cooldown": 40,
+    "cooldown_category": "lrtactical:medical",
+    "stack_size": 1,
+    "max_durability": 3,
+    "durability_damage": 1,
+    "draw_time": 12,
+    "put_away_time": 10,
+    "heal": 0.0,
+    "use_mode": "toggle"
+  }
+}

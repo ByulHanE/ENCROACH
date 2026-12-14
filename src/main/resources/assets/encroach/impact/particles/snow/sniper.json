@@ -1,0 +1,77 @@
+{
+ "type": "block",
+ "target": {
+  "type": "ammo",
+  "values": [
+   "tacz:338",
+   "tacz:45_70",
+   "tacz:30_06",
+   "hamster:long_ammo",
+   "suffuse:.408ct",
+   "suffuse:6.8tvcm"
+  ]
+ },
+ "blocks": [
+  "#encroach:impact/snow"
+ ],
+ "hit": [
+  {
+   "particle": "minecraft:block %s ",
+   "count": 10,
+   "speed": 1.5,
+   "force": true
+  },
+  {
+   "particle": "encroach:ib_dust_snow 1.5 25",
+   "count": 1,
+   "speed": 1.0,
+   "force": true,
+   "duration": 5
+  },
+  {
+   "particle": "encroach:ib_dirt_dust 1.4 25",
+   "count": 1,
+   "speed": 1.0,
+   "duration": 5,
+   "force": true
+  }
+ ],
+ "pierce": [
+  {
+   "particle": "minecraft:block %s",
+   "count": 20,
+   "speed": 2,
+   "force": true
+  },
+  {
+   "particle": "encroach:ib_dust_snow 1.5 25",
+   "count": 1,
+   "speed": 1.0,
+   "force": true,
+   "duration": 5
+  },
+  {
+   "particle": "encroach:ib_dirt_dust 1.4 25",
+   "count": 1,
+   "speed": 1.0,
+   "duration": 5,
+   "force": true
+  }
+ ],
+ "break": [
+  {
+   "particle": "encroach:ib_dust_snow 1.2 25",
+   "count": 1,
+   "speed": 1.0,
+   "force": true,
+   "duration": 5
+  },
+  {
+   "particle": "encroach:ib_dirt_dust 1.4 25",
+   "count": 1,
+   "speed": 1.0,
+   "duration": 5,
+   "force": true
+  }
+ ]
+}

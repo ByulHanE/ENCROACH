@@ -1,0 +1,91 @@
+{
+  "state_machine": "tacz:default_state_machine_v2",
+  "model": "encroach_gun:gun/igla_geo",
+  "texture": "encroach_gun:gun/uv/igla",
+  "hud": "encroach_gun:gun/hud/igla",
+  "lod": {
+    "model": "encroach_gun:gun/lod/igla",
+    "texture": "encroach_gun:gun/lod/igla"
+  },
+  "slot": "encroach_gun:gun/slot/igla",
+  "animation": "encroach_gun:igla",
+  "use_default_animation": "rifle",
+  "third_person_animation": "encroach_javelin",
+  "transform": {
+    "scale": {
+      "thirdperson": [
+        0.7,
+        0.7,
+        0.7
+      ],
+      "ground": [
+        0.7,
+        0.7,
+        0.7
+      ],
+      "fixed": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    }
+  },
+  "muzzle_flash": {
+    "type": "renew",
+    "texture": "tacz:flash/common_muzzle_flash",
+    "scale": 0.5,
+    "smoke_scale": 2,
+    "initial_speed_scale": 1
+  },
+  "iron_zoom": 2.5,
+  "model_fov": 60,
+  "zoom_model_fov": 40,
+  "sounds": {
+    "shoot": "encroach_gun:igla/igla_9k38_fire_1p",
+    "shoot_3p": "encroach_gun:igla/igla_9k38_fire_3p",
+    "reload_empty": "encroach_gun:igla/igla_9k38_reload",
+    "reload_tactical": "encroach_gun:igla/igla_9k38_reload",
+    "inspect": "tacz:rpg7/rpg7_inspect",
+    "inspect_empty": "tacz:rpg7/rpg7_inspect_empty",
+    "draw": "tacz:rpg7/rpg7_draw",
+    "put_away": "tacz:rpg7/rpg7_put_away",
+    "melee_push": "tacz:melee_stock/melee_stock_02",
+    "melee_stock": "tacz:melee_stock/melee_stock_03"
+  },
+  "offhand_show": {
+    "pos": [
+      6,
+      24,
+      4
+    ],
+    "rotate": [
+      0,
+      0,
+      45
+    ],
+    "scale": [
+      0.4,
+      0.4,
+      0.4
+    ]
+  },
+  "hotbar_show": {
+    "0": {
+      "pos": [
+        6,
+        18,
+        -2
+      ],
+      "rotate": [
+        0,
+        0,
+        20
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    }
+  }
+}

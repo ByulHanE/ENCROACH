@@ -1,0 +1,56 @@
+{
+ "texture": "encroach:textures/cosmetic/qipao.png",
+ "w": 64,
+ "h": 64,
+ "cubes": [
+  {
+   "bone": "body",
+   "from": [
+    -2.5,
+    -0.8,
+    -2.5
+   ],
+   "size": [
+    5,
+    1,
+    5
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "grow": [
+    0.0,
+    0.0,
+    -0.1
+   ]
+  },
+  {
+   "bone": "body",
+   "from": [
+    1.5,
+    1.5,
+    -2.5
+   ],
+   "size": [
+    2,
+    2,
+    0
+   ],
+   "uv": [
+    20,
+    0
+   ],
+   "glow": {
+    "base": 0.0,
+    "flash": [
+     3.8,
+     0.5,
+     0.0,
+     1.0
+    ]
+   }
+  }
+ ],
+ "outfit": "encroach:textures/cosmetic/qipao_outfit.png"
+}

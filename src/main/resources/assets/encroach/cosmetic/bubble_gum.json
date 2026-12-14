@@ -1,0 +1,119 @@
+{
+ "texture": "encroach:textures/cosmetic/bubble_gum.png",
+ "w": 64,
+ "h": 64,
+ "cubes": [
+  {
+   "bone": "head",
+   "from": [
+    -1.5,
+    -3.2,
+    -6.6
+   ],
+   "size": [
+    3,
+    3,
+    2
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "group": "gum"
+  },
+  {
+   "bone": "head",
+   "from": [
+    -1,
+    -3.7,
+    -6.6
+   ],
+   "size": [
+    2,
+    4,
+    2
+   ],
+   "uv": [
+    10,
+    0
+   ],
+   "grow": [
+    0.0,
+    0.0,
+    -0.2
+   ],
+   "group": "gum"
+  },
+  {
+   "bone": "head",
+   "from": [
+    -2,
+    -2.7,
+    -6.6
+   ],
+   "size": [
+    4,
+    2,
+    2
+   ],
+   "uv": [
+    18,
+    0
+   ],
+   "grow": [
+    0.0,
+    0.0,
+    -0.2
+   ],
+   "group": "gum"
+  },
+  {
+   "bone": "head",
+   "from": [
+    -1.0,
+    -3.0,
+    -6.65
+   ],
+   "size": [
+    1,
+    1,
+    0
+   ],
+   "uv": [
+    30,
+    0
+   ],
+   "group": "gum",
+   "glow": {
+    "base": 0.4,
+    "pulse": [
+     0.3,
+     0.12
+    ]
+   }
+  }
+ ],
+ "translucent": true,
+ "groups": [
+  {
+   "name": "gum",
+   "bone": "head",
+   "pivot": [
+    0,
+    -1.6,
+    -4.2
+   ],
+   "anim": {
+    "breathe": [
+     0.35,
+     0.12
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   }
+  }
+ ]
+}

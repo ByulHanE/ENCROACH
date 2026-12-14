@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "encroach:brood_maggot",
+    "encroach:brood_carrier",
+    "encroach:bristle_larva",
+    "encroach:head_crawler"
+  ]
+}

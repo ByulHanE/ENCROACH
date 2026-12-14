@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "encroach:acr_rifleman",
+    "encroach:acr_shotgunner",
+    "encroach:acr_sniper",
+    "encroach:acr_purifier",
+    "encroach:state_police",
+    "encroach:state_police_riot",
+    "encroach:state_soldier",
+    "encroach:state_soldier_mg",
+    "encroach:citizen",
+    "encroach:trader"
+  ]
+}

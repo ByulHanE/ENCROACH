@@ -1,0 +1,51 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "encroach:block/infested_dirt"
+      },
+      {
+        "model": "encroach:block/infested_dirt",
+        "y": 90
+      },
+      {
+        "model": "encroach:block/infested_dirt",
+        "y": 180
+      },
+      {
+        "model": "encroach:block/infested_dirt",
+        "y": 270
+      },
+      {
+        "model": "encroach:block/infested_dirt_2"
+      },
+      {
+        "model": "encroach:block/infested_dirt_2",
+        "y": 90
+      },
+      {
+        "model": "encroach:block/infested_dirt_2",
+        "y": 180
+      },
+      {
+        "model": "encroach:block/infested_dirt_2",
+        "y": 270
+      },
+      {
+        "model": "encroach:block/infested_dirt_3"
+      },
+      {
+        "model": "encroach:block/infested_dirt_3",
+        "y": 90
+      },
+      {
+        "model": "encroach:block/infested_dirt_3",
+        "y": 180
+      },
+      {
+        "model": "encroach:block/infested_dirt_3",
+        "y": 270
+      }
+    ]
+  }
+}

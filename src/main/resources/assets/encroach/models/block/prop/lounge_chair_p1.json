@@ -1,0 +1,68 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/lounge_chair",
+  "particle": "encroach:block/prop/lounge_chair"
+ },
+ "elements": [
+  {
+   "from": [
+    1.5,
+    0,
+    11.5
+   ],
+   "to": [
+    14.5,
+    2,
+    14.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.5,
+      0.0,
+      9.75,
+      0.5
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      9.75,
+      0.0,
+      13.0,
+      0.5
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      13.0,
+      0.0,
+      13.75,
+      0.5
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      13.75,
+      0.0,
+      14.5,
+      0.5
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      5.0,
+      6.75,
+      8.25,
+      7.5
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

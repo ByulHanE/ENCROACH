@@ -1,0 +1,30 @@
+{
+  "values": [
+    "encroach:rice_bag",
+    "encroach:flour_bag",
+    "encroach:cooking_oil",
+    "minecraft:egg",
+    "minecraft:sugar",
+    "minecraft:wheat",
+    "minecraft:brown_mushroom",
+    "minecraft:red_mushroom",
+    "minecraft:milk_bucket",
+    "encroach:mala_sauce",
+    "encroach:chunjang",
+    "encroach:glass_noodles",
+    "encroach:dry_pasta",
+    "encroach:potato_starch",
+    "encroach:soy_sauce",
+    "encroach:vinegar",
+    "encroach:dough",
+    "encroach:batter",
+    "encroach:fresh_noodles",
+    "encroach:raw_patty",
+    "encroach:coated_chicken",
+    "encroach:coated_pork",
+    "encroach:mala_broth",
+    "encroach:fried_chunjang",
+    "encroach:jjajang_sauce",
+    "encroach:tomato_sauce"
+  ]
+}

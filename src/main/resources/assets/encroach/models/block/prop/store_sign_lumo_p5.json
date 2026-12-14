@@ -1,0 +1,68 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/store_sign_lumo",
+  "particle": "encroach:block/prop/store_sign_lumo"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0.5,
+    13.6
+   ],
+   "to": [
+    16,
+    15.5,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      1.875
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      10.0,
+      1.875,
+      12.0,
+      3.75
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      12.0,
+      1.875,
+      12.3125,
+      3.75
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      10.0,
+      3.75,
+      12.0,
+      4.0625
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      10.0,
+      4.0625,
+      12.0,
+      4.375
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

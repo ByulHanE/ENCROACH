@@ -1,0 +1,100 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/xray_scanner",
+  "particle": "encroach:block/prop/xray_scanner"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    0
+   ],
+   "to": [
+    15,
+    8,
+    16
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      3.75,
+      0.0,
+      5.75,
+      1.0
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      6.25,
+      0.0,
+      8.25,
+      1.0
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      12.1875,
+      0.25,
+      13.9375,
+      2.25
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    0.6,
+    8,
+    0
+   ],
+   "to": [
+    15.4,
+    9,
+    16
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      0.2993,
+      5.8125,
+      2.2945,
+      5.9375
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      2.8931,
+      5.8125,
+      4.8882,
+      5.9375
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      8.5,
+      0.2993,
+      10.3438,
+      2.2945
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      10.3438,
+      0.2993,
+      12.1875,
+      2.2945
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,233 @@
+{
+ "texture": "encroach:textures/cosmetic/chick_hat.png",
+ "w": 64,
+ "h": 64,
+ "cubes": [
+  {
+   "bone": "head",
+   "from": [
+    -4,
+    -8,
+    -4
+   ],
+   "size": [
+    8,
+    3,
+    8
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "inflate": 0.55,
+   "group": "hat"
+  },
+  {
+   "bone": "head",
+   "from": [
+    -1,
+    -6.9,
+    -5.0
+   ],
+   "size": [
+    2,
+    1,
+    1
+   ],
+   "uv": [
+    32,
+    0
+   ],
+   "group": "hat"
+  },
+  {
+   "bone": "head",
+   "from": [
+    -1.5,
+    -10.6,
+    -0.5
+   ],
+   "size": [
+    1,
+    2,
+    1
+   ],
+   "uv": [
+    38,
+    0
+   ],
+   "group": "tuft0"
+  },
+  {
+   "bone": "head",
+   "from": [
+    -0.5,
+    -10.6,
+    -0.5
+   ],
+   "size": [
+    1,
+    2,
+    1
+   ],
+   "uv": [
+    42,
+    0
+   ],
+   "group": "tuft1"
+  },
+  {
+   "bone": "head",
+   "from": [
+    0.5,
+    -10.6,
+    -0.5
+   ],
+   "size": [
+    1,
+    2,
+    1
+   ],
+   "uv": [
+    46,
+    0
+   ],
+   "group": "tuft2"
+  },
+  {
+   "bone": "head",
+   "from": [
+    -4,
+    -6,
+    -4
+   ],
+   "size": [
+    8,
+    2,
+    8
+   ],
+   "uv": [
+    0,
+    11
+   ],
+   "inflate": 0.75,
+   "group": "hat"
+  }
+ ],
+ "groups": [
+  {
+   "name": "hat",
+   "bone": "head",
+   "pivot": [
+    0,
+    -4.6,
+    0
+   ],
+   "anim": {
+    "spring": {
+     "walk": 3,
+     "up": 40,
+     "max": 5,
+     "k": 0.34,
+     "d": 0.14
+    }
+   }
+  },
+  {
+   "name": "tuft0",
+   "bone": "head",
+   "pivot": [
+    -1,
+    -8.6,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    -22
+   ],
+   "parent": "hat",
+   "anim": {
+    "spring": {
+     "walk": 18,
+     "fwd": -90,
+     "up": 120,
+     "max": 36,
+     "k": 0.28,
+     "d": 0.11
+    },
+    "wiggle": [
+     4,
+     0,
+     6,
+     0.16,
+     0
+    ]
+   }
+  },
+  {
+   "name": "tuft1",
+   "bone": "head",
+   "pivot": [
+    0,
+    -8.6,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "parent": "hat",
+   "anim": {
+    "spring": {
+     "walk": 18,
+     "fwd": -90,
+     "up": 120,
+     "max": 36,
+     "k": 0.28,
+     "d": 0.11
+    },
+    "wiggle": [
+     4,
+     0,
+     6,
+     0.16,
+     1
+    ]
+   }
+  },
+  {
+   "name": "tuft2",
+   "bone": "head",
+   "pivot": [
+    1,
+    -8.6,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    22
+   ],
+   "parent": "hat",
+   "anim": {
+    "spring": {
+     "walk": 18,
+     "fwd": -90,
+     "up": 120,
+     "max": 36,
+     "k": 0.28,
+     "d": 0.11
+    },
+    "wiggle": [
+     4,
+     0,
+     6,
+     0.16,
+     2
+    ]
+   }
+  }
+ ]
+}

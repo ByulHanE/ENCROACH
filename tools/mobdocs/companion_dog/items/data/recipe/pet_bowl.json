@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [ "N N", "INI" ],
+  "key": { "I": { "item": "minecraft:iron_ingot" }, "N": { "item": "minecraft:iron_nugget" } },
+  "result": { "id": "encroach:pet_bowl", "count": 1 }
+}

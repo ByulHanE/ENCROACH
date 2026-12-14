@@ -1,0 +1,24 @@
+{
+ "loader": "neoforge:obj",
+ "model": "encroach:models/obj/mother/rim.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "flesh": "encroach:block/mother/flesh",
+  "shell": "encroach:block/mother/shell",
+  "throat": "encroach:block/mother/throat",
+  "eye": "encroach:block/mother/eye",
+  "iris": "encroach:block/mother/iris",
+  "lid": "encroach:block/mother/lid",
+  "boil": "encroach:block/mother/boil",
+  "leg": "encroach:block/mother/leg",
+  "knot": "encroach:block/mother/knot",
+  "bone": "encroach:block/mother/bone",
+  "tent": "encroach:block/mother/tent",
+  "sac": "encroach:block/mother/sac",
+  "egg": "encroach:block/mother/egg",
+  "mound": "encroach:block/mother/mound",
+  "particle": "encroach:block/mother/flesh"
+ }
+}

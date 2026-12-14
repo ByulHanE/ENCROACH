@@ -1,0 +1,15 @@
+{
+ "type": "block",
+ "blocks": [
+  "#encroach:impact/metal_thick"
+ ],
+ "hit": [
+  {
+   "particle": "encroach:ib_dust_cloud minecraft:white_wool 0.8 25",
+   "count": 1,
+   "speed": 0.4,
+   "duration": 5,
+   "force": true
+  }
+ ]
+}

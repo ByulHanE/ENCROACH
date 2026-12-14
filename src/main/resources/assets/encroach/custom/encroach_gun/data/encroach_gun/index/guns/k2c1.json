@@ -1,0 +1,8 @@
+{
+  "name": "encroach_gun.gun.k2c1.name",
+  "display": "encroach_gun:k2c1_display",
+  "data": "encroach_gun:k2c1_data",
+  "tooltip": "encroach_gun.gun.k2c1.desc",
+  "type": "rifle",
+  "sort": 52
+}

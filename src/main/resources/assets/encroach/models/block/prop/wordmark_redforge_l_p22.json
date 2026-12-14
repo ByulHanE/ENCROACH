@@ -1,0 +1,152 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/wordmark_redforge_l",
+  "particle": "encroach:block/prop/wordmark_redforge_l"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    12.6
+   ],
+   "to": [
+    16,
+    16,
+    13.3
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.5,
+      0.5,
+      7.0,
+      1.0
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    13.76,
+    15.4
+   ],
+   "to": [
+    16,
+    14.96,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.1409,
+      6.0781,
+      6.641,
+      6.1172
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      1.6402,
+      6.1172,
+      2.1403,
+      6.1562
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      1.6402,
+      6.1875,
+      2.1403,
+      6.2031
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      1.6402,
+      6.2031,
+      2.1403,
+      6.2188
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    13.3
+   ],
+   "to": [
+    16,
+    16,
+    14.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.5,
+      2.0,
+      7.0,
+      2.5
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    14.0
+   ],
+   "to": [
+    16,
+    16,
+    14.7
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.5,
+      3.5,
+      7.0,
+      4.0
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    14.7
+   ],
+   "to": [
+    16,
+    16,
+    15.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.5,
+      5.0,
+      7.0,
+      5.5
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout"
+}

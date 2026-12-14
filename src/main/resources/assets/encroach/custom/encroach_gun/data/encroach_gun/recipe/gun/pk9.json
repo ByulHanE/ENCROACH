@@ -1,0 +1,11 @@
+{
+  "materials": [
+    {"item": {"tag": "c:ingots/iron"}, "count": 24},
+    {"item": {"item": "minecraft:iron_bars"}, "count": 3},
+    {"item": {"tag": "minecraft:planks"}, "count": 2},
+    {"item": {"item": "minecraft:string"}, "count": 2},
+    {"item": {"item": "minecraft:dried_kelp"}, "count": 2}
+  ],
+  "result": {"type": "gun", "id": "encroach_gun:pk9"},
+  "type": "tacz:gun_smith_table_crafting"
+}

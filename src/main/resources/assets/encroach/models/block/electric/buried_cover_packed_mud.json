@@ -1,0 +1,4 @@
+{
+  "parent": "minecraft:block/packed_mud",
+  "render_type": "minecraft:cutout_mipped"
+}

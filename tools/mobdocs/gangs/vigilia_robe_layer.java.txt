@@ -1,0 +1,136 @@
+package com.example.encroach.client.npc;
+
+import com.example.encroach.EncroachMod;
+import com.example.encroach.entity.npc.PmcEntity;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.model.geom.EntityModelSet;
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+
+/**
+ * 갱단 '비질리아' 전용 로브 치장 (12/12 · 3판) — 장식 없는 부드러운 검은 실크 로브. 단면이 둥근 통을 0.5px 띠로 쌓아 네모가 안 보이게.
+ * 보스는 깊게 쓴 둥근 후드 · 더 긴 자락, 신도는 등에 내린 후드.
+ * + 신도 3D 가면 6가지 (머리 뼈, 반 픽셀, 따로 된 텍스처 mask.png): 역병 의사 부리 · 검은 그림자 해골 · 방독면 · 자루 · 철망 · 천 유령.
+ * 반 픽셀 모델 (상자 · 텍스처 2배 → 그릴 때 0.5배). 뼈: 머리(보스 후드) · 몸통 · 위팔 · 아래팔(종 소매).
+ * 움직임: 아래 자락 다섯 장이 다리 걸음에 맞춰 윗변을 축으로 흔들리고, 멈춰 있어도 숨 쉬듯 살짝 흔들림 ·
+ *         실크 윤기가 이따금(약 8초마다) 위에서 아래로 천천히 흐름 (텍스처 robe_0 = 윤기 없음, robe_1~7 = 흐르는 윤기).
+ * 상자 목록 · UV 는 tools/mobdocs/gangs/vigilia_robe.py --game 이 만듦 — 손으로 고치지 말고 스크립트를 고칠 것.
+ */
+public class VigiliaRobeLayer extends RenderLayer<PmcEntity, PmcRenderer.PmcModel> {
+    public static final ModelLayerLocation LAYER = new ModelLayerLocation(EncroachMod.id("vigilia_robe"), "main");
+    public static final ModelLayerLocation MASK_LAYER = new ModelLayerLocation(EncroachMod.id("vigilia_robe"), "mask");
+    private static final ResourceLocation MASK_TEX = EncroachMod.id("textures/entity/gang/vigilia/mask.png");
+    private static final int FRAMES = %FRAMES%;
+    private static final ResourceLocation[] TEX = new ResourceLocation[FRAMES];
+    static { for (int i = 0; i < FRAMES; i++) TEX[i] = EncroachMod.id("textures/entity/gang/vigilia/robe_" + i + ".png"); }
+
+    public static LayerDefinition createLayer() { return make(false); }
+    public static LayerDefinition createMaskLayer() { return make(true); }
+    private static LayerDefinition make(boolean masks) {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition r = mesh.getRoot();
+        PartDefinition head = r.addOrReplaceChild("head", CubeListBuilder.create(), PartPose.ZERO);
+        PartDefinition body = r.addOrReplaceChild("body", CubeListBuilder.create(), PartPose.ZERO);
+        PartDefinition rarm = r.addOrReplaceChild("rarm", CubeListBuilder.create(), PartPose.ZERO);
+        PartDefinition larm = r.addOrReplaceChild("larm", CubeListBuilder.create(), PartPose.ZERO);
+        PartDefinition rlo = r.addOrReplaceChild("rlo", CubeListBuilder.create(), PartPose.ZERO);
+        PartDefinition llo = r.addOrReplaceChild("llo", CubeListBuilder.create(), PartPose.ZERO);
+        PartDefinition flo = r.addOrReplaceChild("flo", CubeListBuilder.create(), PartPose.ZERO);      // 바닥 (뼈 없이 몸 기준)
+        if (masks) {
+%MDEFS%
+            return LayerDefinition.create(mesh, %MW%, %MH%);
+        }
+%RDEFS%
+        return LayerDefinition.create(mesh, %AW%, %AH%);
+    }
+%METHODS%
+
+    /** {뼈, 이름, b(보스 로브) · f(신도 로브) · m0~m5(신도 3D 가면 — 가면 번호 = variant), 흔들림 fr·fl·r·l·b 또는 ""} */
+    private static final String[][] INDEX = parse(
+            %IDX%);
+    private static final int ROBE_N = %RN%;                                               // 앞 ROBE_N 개 = 로브 (로브 텍스처) · 나머지 = 가면 (mask.png)
+    private static String[][] parse(String s) {
+        String[] rows = s.split(";");
+        String[][] out = new String[rows.length][];
+        for (int i = 0; i < rows.length; i++) out[i] = rows[i].split(",", -1);
+        return out;
+    }
+    private final ModelPart head, body, rarm, larm, rlo, llo, flo, mhead;
+    private final ModelPart[] parts = new ModelPart[INDEX.length];
+    private final int[] owner = new int[INDEX.length];                                   // -2 = 보스 로브 · -1 = 신도 로브 · 0~ = 가면 번호
+    private final String[] sway = new String[INDEX.length];
+
+    public VigiliaRobeLayer(RenderLayerParent<PmcEntity, PmcRenderer.PmcModel> parent, EntityModelSet models) {
+        super(parent);
+        ModelPart root = models.bakeLayer(LAYER);
+        ModelPart mroot = models.bakeLayer(MASK_LAYER);
+        head = root.getChild("head"); body = root.getChild("body"); rarm = root.getChild("rarm"); larm = root.getChild("larm");
+        rlo = root.getChild("rlo"); llo = root.getChild("llo"); flo = root.getChild("flo"); mhead = mroot.getChild("head");
+        for (int i = 0; i < INDEX.length; i++) {
+            parts[i] = (i < ROBE_N ? root : mroot).getChild(INDEX[i][0]).getChild(INDEX[i][1]);
+            String o = INDEX[i][2];
+            owner[i] = o.equals("b") ? -2 : o.equals("f") ? -1 : o.equals("c") ? -3 : o.equals("g") ? -4 : Integer.parseInt(o.substring(1)); sway[i] = INDEX[i][3];
+        }
+    }
+
+    @Override
+    public void render(PoseStack pose, MultiBufferSource buf, int light, PmcEntity e, float ls, float la, float pt, float age, float hy, float hp) {
+        if (e.isInvisible() || !e.vigil()) return;
+        PmcRenderer.PmcModel m = this.getParentModel();
+        boolean isBoss = e.role == PmcEntity.Role.VIGIL_PRIEST;
+        int mask = isBoss ? -9 : Math.floorMod(e.variant(), e.role.variants);
+        float rl = m.rightLeg.xRot, ll = m.leftLeg.xRot;
+        float idle = Mth.sin(age * 0.06F + e.getId()) * 0.025F;                       // 숨 쉬듯 살짝
+        // 보스 자폭: 폭약을 왼손에 쥔 구간 · 발밑에 놓인 구간 (gang_anim.py VIGIL_CHARGE_HAND · VIGIL_CHARGE_FLOOR)
+        float at = e.action() == com.example.encroach.entity.npc.PmcAction.GANG_VIGIL_SELFDESTRUCT ? e.actionTime(pt) : -1;
+        boolean inHand = isBoss && at >= %CH0% && at < %CH1%, onFloor = isBoss && at >= %CF0% && at < %CF1%;
+        for (int i = 0; i < parts.length; i++) {
+            ModelPart p = parts[i];
+            p.visible = owner[i] == -2 ? isBoss : owner[i] == -1 ? !isBoss : owner[i] == -3 ? inHand : owner[i] == -4 ? onFloor : owner[i] == mask;
+            p.xRot = 0; p.zRot = 0;
+            switch (sway[i]) {
+                case "fr" -> p.xRot = Math.min(0.08F, rl * 0.55F) + idle;                 // 다리가 앞으로 나가면 앞자락이 밀려 나감
+                case "fl" -> p.xRot = Math.min(0.08F, ll * 0.55F) + idle;
+                case "b" -> p.xRot = Math.max(0.0F, Math.max(rl, ll)) * 0.45F + 0.02F - idle; // 뒤로 차는 다리에 뒷자락이 들림
+                case "r" -> p.zRot = Math.abs(rl) * 0.12F + idle;
+                case "l" -> p.zRot = -Math.abs(ll) * 0.12F - idle;
+                default -> { }
+            }
+        }
+        // 윤기: 약 8초(160틱)마다 28틱 동안 robe_1 → robe_7 (사람마다 때가 다름)
+        int t = (int) ((age + e.getId() * 37) % 160.0F);
+        int frame = t < 28 ? 1 + t / 4 : 0;
+        VertexConsumer vc = buf.getBuffer(RenderType.entityCutoutNoCull(TEX[Math.min(FRAMES - 1, frame)]));
+        int ov = LivingEntityRenderer.getOverlayCoords(e, 0.0F);
+        draw(pose, vc, light, ov, head, m.head, null);
+        draw(pose, vc, light, ov, body, m.body, null);
+        draw(pose, vc, light, ov, rarm, m.rightArm, null);
+        draw(pose, vc, light, ov, larm, m.leftArm, null);
+        draw(pose, vc, light, ov, rlo, m.rightArm, m.rArmLo);
+        draw(pose, vc, light, ov, llo, m.leftArm, m.lArmLo);
+        if (onFloor) { pose.pushPose(); pose.scale(0.5F, 0.5F, 0.5F); flo.render(pose, vc, light, ov); pose.popPose(); }
+        if (!isBoss) draw(pose, buf.getBuffer(RenderType.entityCutoutNoCull(MASK_TEX)), light, ov, mhead, m.head, null);   // 신도 3D 가면
+    }
+    private static void draw(PoseStack pose, VertexConsumer vc, int light, int ov, ModelPart mine, ModelPart bone, ModelPart lower) {
+        if (!bone.visible) return;
+        pose.pushPose();
+        bone.translateAndRotate(pose);
+        if (lower != null) lower.translateAndRotate(pose);
+        pose.scale(0.5F, 0.5F, 0.5F);                                                    // 반 픽셀 모델 → 실제 크기
+        mine.render(pose, vc, light, ov);
+        pose.popPose();
+    }
+}

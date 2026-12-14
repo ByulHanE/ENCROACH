@@ -1,0 +1,8 @@
+{
+  "name": "encroach_gun.gun.pr7.name",
+  "display": "encroach_gun:pr7_display",
+  "data": "encroach_gun:pr7_data",
+  "tooltip": "encroach_gun.gun.pr7.desc",
+  "type": "sniper",
+  "sort": 50
+}

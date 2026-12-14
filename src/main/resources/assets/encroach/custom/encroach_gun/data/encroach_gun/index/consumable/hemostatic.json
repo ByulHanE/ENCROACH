@@ -1,0 +1,18 @@
+{
+  "sort": 43,
+  "name": "encroach_gun.consumable.hemostatic.name",
+  "tooltip": "encroach_gun.consumable.hemostatic.desc",
+  "base_item": "lrtactical:consumable",
+  "data": {
+    "use_duration": 60,
+    "cooldown": 30,
+    "cooldown_category": "lrtactical:medical",
+    "stack_size": 1,
+    "max_durability": 3,
+    "durability_damage": 1,
+    "draw_time": 10,
+    "put_away_time": 8,
+    "heal": 0.0,
+    "use_mode": "hold"
+  }
+}

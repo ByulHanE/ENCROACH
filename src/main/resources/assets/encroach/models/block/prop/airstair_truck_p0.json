@@ -1,0 +1,289 @@
+{
+ "loader": "neoforge:composite",
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/airstair_truck",
+  "particle": "encroach:block/prop/airstair_truck"
+ },
+ "children": {
+  "solid": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/airstair_truck",
+    "particle": "encroach:block/prop/airstair_truck"
+   },
+   "render_type": "minecraft:cutout",
+   "elements": [
+    {
+     "from": [
+      3,
+      4,
+      0.8
+     ],
+     "to": [
+      16,
+      16,
+      16
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        13.9375,
+        4.875,
+        14.75,
+        5.625
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        3.0781,
+        8.25,
+        4.0301,
+        9.0
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        11.5,
+        4.7511,
+        12.3125,
+        5.7031
+       ],
+       "texture": "#t"
+      }
+     }
+    },
+    {
+     "from": [
+      1,
+      0,
+      8
+     ],
+     "to": [
+      3.6,
+      8,
+      16
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        1.5,
+        9.0,
+        1.6562,
+        9.5
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        1.6562,
+        9.0,
+        1.8125,
+        9.5
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        1.8125,
+        9.0,
+        2.3125,
+        9.5
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        2.3125,
+        9.0,
+        2.8125,
+        9.5
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        2.8125,
+        9.0,
+        2.9688,
+        9.5
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        2.9688,
+        9.0,
+        3.125,
+        9.5
+       ],
+       "texture": "#t"
+      }
+     }
+    },
+    {
+     "from": [
+      0.9,
+      3,
+      11
+     ],
+     "to": [
+      3.7,
+      5,
+      13
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        1.9375,
+        10.7344,
+        2.1094,
+        10.8594
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        2.1094,
+        10.7344,
+        2.2812,
+        10.8594
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        2.2812,
+        10.7344,
+        2.4062,
+        10.8594
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        2.4062,
+        10.7344,
+        2.5312,
+        10.8594
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        2.5312,
+        10.7344,
+        2.7031,
+        10.8594
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        2.7031,
+        10.7344,
+        2.875,
+        10.8594
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  },
+  "glass": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/airstair_truck",
+    "particle": "encroach:block/prop/airstair_truck"
+   },
+   "render_type": "minecraft:translucent",
+   "elements": [
+    {
+     "from": [
+      4,
+      15,
+      0.2
+     ],
+     "to": [
+      16,
+      16,
+      0.8
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        0.75,
+        9.5,
+        1.5,
+        9.5625
+       ],
+       "texture": "#t"
+      }
+     }
+    },
+    {
+     "from": [
+      2,
+      2,
+      0
+     ],
+     "to": [
+      16,
+      4,
+      1.6
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        14.125,
+        10.4688,
+        15.0,
+        10.5938
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        0.0,
+        10.7344,
+        0.875,
+        10.8594
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        1.8438,
+        10.7344,
+        1.9375,
+        10.8594
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        5.6875,
+        10.7344,
+        6.5625,
+        10.8281
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        7.4375,
+        10.7344,
+        8.3125,
+        10.8281
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

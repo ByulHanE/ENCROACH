@@ -1,0 +1,110 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/saesolbit_emblem",
+  "particle": "encroach:block/prop/saesolbit_emblem"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    14.2
+   ],
+   "to": [
+    16,
+    16,
+    15.6
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.0,
+      2.0,
+      6.0,
+      4.0
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      6.0,
+      2.0,
+      8.0,
+      4.0
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    2.8,
+    6.8,
+    15.6
+   ],
+   "to": [
+    5.2,
+    9.2,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      13.5,
+      0.0,
+      13.8125,
+      0.3125
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      13.8125,
+      0.0,
+      14.125,
+      0.3125
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      14.125,
+      0.0,
+      14.1875,
+      0.3125
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      14.1875,
+      0.0,
+      14.25,
+      0.3125
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      0.3125,
+      6.0,
+      0.625,
+      6.0625
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      0.625,
+      6.0,
+      0.9375,
+      6.0625
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout"
+}

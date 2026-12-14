@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [" W ", "IRI", "PGP"],
+  "key": {
+    "W": { "item": "minecraft:white_dye" },
+    "I": { "item": "minecraft:iron_ingot" },
+    "R": { "item": "minecraft:redstone" },
+    "G": { "item": "minecraft:glass_pane" },
+    "P": { "item": "minecraft:paper" }
+  },
+  "result": { "id": "encroach:med_terminal", "count": 1 }
+}

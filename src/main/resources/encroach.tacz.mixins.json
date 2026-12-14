@@ -1,0 +1,19 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.example.encroach.mixin.tacz",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "LocalPlayerBoltMixin",
+    "LocalPlayerShootMixin",
+    "LocalPlayerReloadMixin",
+    "ReloadKeyHoldMixin",
+    "AmmoIconMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  },
+  "mixins": [
+    "KineticBulletAccess"
+  ]
+}

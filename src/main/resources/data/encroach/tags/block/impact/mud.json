@@ -1,0 +1,61 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "minecraft:mud",
+   "required": false
+  },
+  {
+   "id": "minecraft:muddy_mangrove_roots",
+   "required": false
+  },
+  {
+   "id": "minecraft:clay",
+   "required": false
+  },
+  {
+   "id": "minecraft:honeycomb_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:honey_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:slime_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:sculk",
+   "required": false
+  },
+  {
+   "id": "minecraft:sculk_catalyst",
+   "required": false
+  },
+  {
+   "id": "minecraft:sculk_shrieker",
+   "required": false
+  },
+  {
+   "id": "minecraft:calibrated_sculk_sensor",
+   "required": false
+  },
+  {
+   "id": "minecraft:pearlescent_froglight",
+   "required": false
+  },
+  {
+   "id": "minecraft:ochre_froglight",
+   "required": false
+  },
+  {
+   "id": "minecraft:verdant_froglight",
+   "required": false
+  },
+  {
+   "id": "minecraft:shroomlight",
+   "required": false
+  }
+ ]
+}

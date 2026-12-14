@@ -1,0 +1,30 @@
+{
+  "type": "encroach:stove",
+  "tool": "pot",
+  "ingredients": [
+    {
+      "item": "encroach:cooking_oil"
+    },
+    [
+      {
+        "item": "encroach:green_onion"
+      },
+      {
+        "item": "encroach:garlic"
+      }
+    ],
+    {
+      "item": "encroach:mala_sauce"
+    },
+    {
+      "item": "encroach:bottled_water"
+    }
+  ],
+  "result": {
+    "id": "encroach:mala_broth",
+    "count": 1
+  },
+  "time": 160,
+  "bowl": false,
+  "ordered": true
+}

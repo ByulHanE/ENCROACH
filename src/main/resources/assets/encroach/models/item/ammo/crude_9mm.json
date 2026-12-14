@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "tacz:ammo/slot/9mm",
+    "layer1": "encroach:item/ammo_tag/crude_9mm"
+  }
+}

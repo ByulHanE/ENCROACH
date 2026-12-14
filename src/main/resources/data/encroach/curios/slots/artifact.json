@@ -1,0 +1,8 @@
+{
+  "order": 130,
+  "size": 3,
+  "icon": "encroach:slot/empty_artifact_slot",
+  "validators": [
+    "curios:tag"
+  ]
+}

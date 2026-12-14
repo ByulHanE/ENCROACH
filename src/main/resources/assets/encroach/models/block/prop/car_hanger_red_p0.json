@@ -1,0 +1,266 @@
+{
+ "loader": "neoforge:composite",
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/car_hanger_red",
+  "particle": "encroach:block/prop/car_hanger_red"
+ },
+ "children": {
+  "solid": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/car_hanger_red",
+    "particle": "encroach:block/prop/car_hanger_red"
+   },
+   "render_type": "minecraft:cutout",
+   "elements": [
+    {
+     "from": [
+      0,
+      9,
+      8
+     ],
+     "to": [
+      3,
+      16,
+      12
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        7.9375,
+        1.0625,
+        8.125,
+        1.5
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        8.125,
+        1.0625,
+        8.3125,
+        1.5
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        8.3125,
+        1.0625,
+        8.5625,
+        1.5
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        8.5625,
+        1.0625,
+        8.8125,
+        1.5
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        1.9375,
+        6.0625,
+        2.125,
+        6.3125
+       ],
+       "texture": "#t"
+      }
+     }
+    },
+    {
+     "from": [
+      0,
+      9,
+      8
+     ],
+     "to": [
+      8,
+      11,
+      12
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        4.0,
+        6.3125,
+        4.5,
+        6.4375
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        4.5,
+        6.3125,
+        5.0,
+        6.4375
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        5.0,
+        6.3125,
+        5.25,
+        6.4375
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        5.25,
+        6.3125,
+        5.5,
+        6.4375
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        2.5,
+        6.0625,
+        3.0,
+        6.3125
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        3.0,
+        6.0625,
+        3.5,
+        6.3125
+       ],
+       "texture": "#t"
+      }
+     }
+    },
+    {
+     "from": [
+      3,
+      14,
+      6
+     ],
+     "to": [
+      16,
+      16,
+      16
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        13.3125,
+        6.3125,
+        14.125,
+        6.4375
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        3.25,
+        6.5,
+        3.875,
+        6.625
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        1.25,
+        0.0,
+        2.0625,
+        0.625
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        2.875,
+        2.625,
+        3.6875,
+        3.25
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  },
+  "glass": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/car_hanger_red",
+    "particle": "encroach:block/prop/car_hanger_red"
+   },
+   "render_type": "minecraft:translucent",
+   "elements": [
+    {
+     "from": [
+      2.6,
+      10.6,
+      10
+     ],
+     "to": [
+      5.6,
+      16,
+      16
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        14.8125,
+        5.3187,
+        15.0,
+        5.6562
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        15.0,
+        5.3187,
+        15.1875,
+        5.6562
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        15.1875,
+        5.3187,
+        15.5625,
+        5.6562
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        15.5625,
+        5.3187,
+        15.9375,
+        5.6562
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        0.1875,
+        5.6875,
+        0.375,
+        6.0625
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

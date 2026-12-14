@@ -1,0 +1,581 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "#forge:ores",
+   "required": false
+  },
+  {
+   "id": "#forge:sandstone",
+   "required": false
+  },
+  {
+   "id": "#minecraft:stone_bricks",
+   "required": false
+  },
+  {
+   "id": "#minecraft:walls",
+   "required": false
+  },
+  {
+   "id": "minecraft:andesite",
+   "required": false
+  },
+  {
+   "id": "minecraft:andesite_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:andesite_stairs",
+   "required": false
+  },
+  {
+   "id": "minecraft:basalt",
+   "required": false
+  },
+  {
+   "id": "minecraft:bedrock",
+   "required": false
+  },
+  {
+   "id": "minecraft:blackstone",
+   "required": false
+  },
+  {
+   "id": "minecraft:blackstone_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:blackstone_stairs",
+   "required": false
+  },
+  {
+   "id": "minecraft:brick_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:brick_stairs",
+   "required": false
+  },
+  {
+   "id": "minecraft:bricks",
+   "required": false
+  },
+  {
+   "id": "minecraft:calcite",
+   "required": false
+  },
+  {
+   "id": "minecraft:chiseled_deepslate",
+   "required": false
+  },
+  {
+   "id": "minecraft:chiseled_nether_bricks",
+   "required": false
+  },
+  {
+   "id": "minecraft:chiseled_polished_blackstone",
+   "required": false
+  },
+  {
+   "id": "minecraft:chiseled_quartz_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:chiseled_red_sandstone",
+   "required": false
+  },
+  {
+   "id": "minecraft:chiseled_sandstone",
+   "required": false
+  },
+  {
+   "id": "minecraft:chiseled_stone_bricks",
+   "required": false
+  },
+  {
+   "id": "minecraft:coal_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:cobbled_deepslate",
+   "required": false
+  },
+  {
+   "id": "minecraft:cobbled_deepslate_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:cobbled_deepslate_stairs",
+   "required": false
+  },
+  {
+   "id": "minecraft:cobblestone",
+   "required": false
+  },
+  {
+   "id": "minecraft:cobblestone_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:cobblestone_stairs",
+   "required": false
+  },
+  {
+   "id": "minecraft:cracked_deepslate_bricks",
+   "required": false
+  },
+  {
+   "id": "minecraft:cracked_deepslate_tiles",
+   "required": false
+  },
+  {
+   "id": "minecraft:cracked_nether_bricks",
+   "required": false
+  },
+  {
+   "id": "minecraft:cracked_polished_blackstone_bricks",
+   "required": false
+  },
+  {
+   "id": "minecraft:crying_obsidian",
+   "required": false
+  },
+  {
+   "id": "minecraft:cut_red_sandstone",
+   "required": false
+  },
+  {
+   "id": "minecraft:cut_red_sandstone_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:cut_sandstone",
+   "required": false
+  },
+  {
+   "id": "minecraft:cut_sandstone_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:dark_prismarine",
+   "required": false
+  },
+  {
+   "id": "minecraft:dark_prismarine_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:dark_prismarine_stairs",
+   "required": false
+  },
+  {
+   "id": "minecraft:deepslate",
+   "required": false
+  },
+  {
+   "id": "minecraft:deepslate_bricks",
+   "required": false
+  },
+  {
+   "id": "minecraft:deepslate_tile_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:deepslate_tile_stairs",
+   "required": false
+  },
+  {
+   "id": "minecraft:deepslate_tiles",
+   "required": false
+  },
+  {
+   "id": "minecraft:diorite",
+   "required": false
+  },
+  {
+   "id": "minecraft:diorite_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:diorite_stairs",
+   "required": false
+  },
+  {
+   "id": "minecraft:dripstone_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:emerald_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:enchanting_table",
+   "required": false
+  },
+  {
+   "id": "minecraft:end_portal_frame",
+   "required": false
+  },
+  {
+   "id": "minecraft:end_stone",
+   "required": false
+  },
+  {
+   "id": "minecraft:end_stone_brick_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:end_stone_brick_stairs",
+   "required": false
+  },
+  {
+   "id": "minecraft:end_stone_bricks",
+   "required": false
+  },
+  {
+   "id": "minecraft:ender_chest",
+   "required": false
+  },
+  {
+   "id": "minecraft:gilded_blackstone",
+   "required": false
+  },
+  {
+   "id": "minecraft:granite",
+   "required": false
+  },
+  {
+   "id": "minecraft:granite_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:granite_stairs",
+   "required": false
+  },
+  {
+   "id": "minecraft:lapis_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:magma_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:mossy_cobblestone",
+   "required": false
+  },
+  {
+   "id": "minecraft:mossy_cobblestone_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:mossy_cobblestone_stairs",
+   "required": false
+  },
+  {
+   "id": "minecraft:mossy_stone_brick_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:mossy_stone_brick_stairs",
+   "required": false
+  },
+  {
+   "id": "minecraft:mud_brick_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:mud_brick_stairs",
+   "required": false
+  },
+  {
+   "id": "minecraft:mud_bricks",
+   "required": false
+  },
+  {
+   "id": "minecraft:nether_brick_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:nether_brick_stairs",
+   "required": false
+  },
+  {
+   "id": "minecraft:nether_bricks",
+   "required": false
+  },
+  {
+   "id": "minecraft:obsidian",
+   "required": false
+  },
+  {
+   "id": "minecraft:polished_andesite",
+   "required": false
+  },
+  {
+   "id": "minecraft:polished_andesite_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:polished_andesite_stairs",
+   "required": false
+  },
+  {
+   "id": "minecraft:polished_basalt",
+   "required": false
+  },
+  {
+   "id": "minecraft:polished_blackstone",
+   "required": false
+  },
+  {
+   "id": "minecraft:polished_blackstone_brick_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:polished_blackstone_brick_stairs",
+   "required": false
+  },
+  {
+   "id": "minecraft:polished_blackstone_bricks",
+   "required": false
+  },
+  {
+   "id": "minecraft:polished_blackstone_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:polished_blackstone_stairs",
+   "required": false
+  },
+  {
+   "id": "minecraft:polished_deepslate",
+   "required": false
+  },
+  {
+   "id": "minecraft:polished_deepslate_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:polished_deepslate_stairs",
+   "required": false
+  },
+  {
+   "id": "minecraft:polished_diorite",
+   "required": false
+  },
+  {
+   "id": "minecraft:polished_diorite_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:polished_diorite_stairs",
+   "required": false
+  },
+  {
+   "id": "minecraft:polished_granite",
+   "required": false
+  },
+  {
+   "id": "minecraft:polished_granite_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:polished_granite_stairs",
+   "required": false
+  },
+  {
+   "id": "minecraft:prismarine",
+   "required": false
+  },
+  {
+   "id": "minecraft:prismarine_brick_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:prismarine_brick_stairs",
+   "required": false
+  },
+  {
+   "id": "minecraft:prismarine_bricks",
+   "required": false
+  },
+  {
+   "id": "minecraft:prismarine_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:prismarine_stairs",
+   "required": false
+  },
+  {
+   "id": "minecraft:purpur_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:purpur_pillar",
+   "required": false
+  },
+  {
+   "id": "minecraft:purpur_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:purpur_stairs",
+   "required": false
+  },
+  {
+   "id": "minecraft:quartz_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:quartz_bricks",
+   "required": false
+  },
+  {
+   "id": "minecraft:quartz_pillar",
+   "required": false
+  },
+  {
+   "id": "minecraft:quartz_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:raw_copper_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:raw_gold_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:raw_iron_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:red_nether_brick_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:red_nether_brick_stairs",
+   "required": false
+  },
+  {
+   "id": "minecraft:red_nether_bricks",
+   "required": false
+  },
+  {
+   "id": "minecraft:redstone_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:red_sandstone",
+   "required": false
+  },
+  {
+   "id": "minecraft:red_sandstone_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:red_sandstone_stairs",
+   "required": false
+  },
+  {
+   "id": "minecraft:reinforced_deepslate",
+   "required": false
+  },
+  {
+   "id": "minecraft:respawn_anchor",
+   "required": false
+  },
+  {
+   "id": "minecraft:sandstone",
+   "required": false
+  },
+  {
+   "id": "minecraft:sandstone_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:sandstone_stairs",
+   "required": false
+  },
+  {
+   "id": "minecraft:smooth_basalt",
+   "required": false
+  },
+  {
+   "id": "minecraft:smooth_quartz",
+   "required": false
+  },
+  {
+   "id": "minecraft:smooth_quartz_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:smooth_quartz_stairs",
+   "required": false
+  },
+  {
+   "id": "minecraft:smooth_red_sandstone",
+   "required": false
+  },
+  {
+   "id": "minecraft:smooth_red_sandstone_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:smooth_sandstone",
+   "required": false
+  },
+  {
+   "id": "minecraft:smooth_sandstone_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:smooth_sandstone_stairs",
+   "required": false
+  },
+  {
+   "id": "minecraft:smooth_stone",
+   "required": false
+  },
+  {
+   "id": "minecraft:smooth_stone_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:smoker",
+   "required": false
+  },
+  {
+   "id": "minecraft:stone",
+   "required": false
+  },
+  {
+   "id": "minecraft:stone_brick_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:stone_brick_stairs",
+   "required": false
+  },
+  {
+   "id": "minecraft:stone_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:stone_stairs",
+   "required": false
+  },
+  {
+   "id": "minecraft:tuff",
+   "required": false
+  },
+  {
+   "id": "minecraft:furnace",
+   "required": false
+  }
+ ]
+}

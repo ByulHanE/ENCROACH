@@ -1,0 +1,29 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "tag": "minecraft:planks"
+      },
+      "count": 4
+    },
+    {
+      "item": {
+        "tag": "c:strings"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "type": "custom",
+    "group": "lrtactical:melee",
+    "item": {
+      "id": "lrtactical:melee",
+      "components": {
+        "minecraft:custom_data": {
+          "MeleeWeaponId": "encroach_gun:wood_plank"
+        }
+      }
+    }
+  }
+}

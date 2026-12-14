@@ -1,0 +1,100 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/park_sign",
+  "particle": "encroach:block/prop/park_sign"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    7
+   ],
+   "to": [
+    16,
+    14,
+    9
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      3.75,
+      0.0,
+      5.75,
+      1.75
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      3.75,
+      4.0,
+      5.75,
+      5.75
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      3.75,
+      9.9375,
+      5.75,
+      10.1875
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    14,
+    6.6
+   ],
+   "to": [
+    16,
+    15.5,
+    9.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      3.75,
+      10.4375,
+      5.75,
+      10.625
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      3.75,
+      10.625,
+      5.75,
+      10.8125
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      6.125,
+      8.0,
+      8.125,
+      8.3438
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      3.75,
+      8.9062,
+      5.75,
+      9.25
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/logo_tallis",
+  "particle": "encroach:block/prop/logo_tallis"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0.5,
+    14.4
+   ],
+   "to": [
+    16,
+    15.5,
+    15.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.0,
+      0.0,
+      8.0,
+      1.875
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      2.0,
+      1.875,
+      4.0,
+      3.75
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    3.0,
+    6.0,
+    15.4
+   ],
+   "to": [
+    5.0,
+    10.0,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      10.0,
+      1.875,
+      10.25,
+      2.375
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      10.25,
+      1.875,
+      10.5,
+      2.375
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      10.5,
+      1.875,
+      10.5625,
+      2.375
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      10.5625,
+      1.875,
+      10.625,
+      2.375
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      11.25,
+      1.875,
+      11.5,
+      1.9375
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      11.5,
+      1.875,
+      11.75,
+      1.9375
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout"
+}

@@ -1,0 +1,91 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/airport_sign",
+  "particle": "encroach:block/prop/airport_sign"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    2
+   ],
+   "to": [
+    16,
+    5,
+    14
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.0,
+      11.25,
+      6.0,
+      11.875
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      6.0,
+      11.875,
+      8.0,
+      12.5
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      6.0,
+      6.25,
+      8.0,
+      7.75
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    5,
+    5
+   ],
+   "to": [
+    16,
+    16,
+    11
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      3.625,
+      1.75,
+      5.625,
+      3.125
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      5.625,
+      4.875,
+      7.625,
+      6.25
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      5.625,
+      10.5,
+      7.625,
+      11.25
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

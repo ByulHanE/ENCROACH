@@ -1,0 +1,13 @@
+{
+  "ammo_id": "tacz:68x51fury",
+  "variant": "enc_ap_68x51fury",
+  "life": 70,
+  "friction": 0.0138,
+  "gravity": 0.15,
+  "recoil_multiplier": 1.1,
+  "inaccuracy_multiplier": 1.05,
+  "penetration_class": 12,
+  "armor_damage": 0.12,
+  "flesh_damage": 4.5,
+  "stack_size": 40
+}

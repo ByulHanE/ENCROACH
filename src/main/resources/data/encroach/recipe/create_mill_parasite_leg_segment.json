@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "encroach:parasite_leg_segment"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "minecraft:bone_meal",
+      "count": 2
+    },
+    {
+      "id": "minecraft:gunpowder",
+      "chance": 0.25
+    }
+  ]
+}

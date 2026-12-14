@@ -1,0 +1,277 @@
+{
+  "replace": false,
+  "values": [
+    "encroach:quest_terminal",
+    "encroach:brick_red",
+    "encroach:brick_brown",
+    "encroach:brick_tan",
+    "encroach:brick_painted",
+    "encroach:brownstone",
+    "encroach:limestone",
+    "encroach:limestone_trim",
+    "encroach:granite_dark",
+    "encroach:granite_rose",
+    "encroach:marble_white",
+    "encroach:deco_terracotta",
+    "encroach:precast_light",
+    "encroach:precast_warm",
+    "encroach:concrete_board",
+    "encroach:cmu_block",
+    "encroach:metal_panel_dark",
+    "encroach:metal_panel_silver",
+    "encroach:corrugated_steel",
+    "encroach:corrugated_red",
+    "encroach:stucco_cream",
+    "encroach:vinyl_tile",
+    "encroach:vinyl_tile_green",
+    "encroach:ceramic_tile",
+    "encroach:ceramic_tile_blue",
+    "encroach:terrazzo",
+    "encroach:polished_concrete",
+    "encroach:drywall_white",
+    "encroach:drywall_beige",
+    "encroach:drywall_sage",
+    "encroach:ceiling_tile",
+    "encroach:roof_membrane",
+    "encroach:roof_gravel",
+    "encroach:subway_tile_white",
+    "encroach:subway_tile_red",
+    "encroach:subway_tile_green",
+    "encroach:subway_tile_blue",
+    "encroach:subway_tile_amber",
+    "encroach:tactile_paving",
+    "encroach:tunnel_lining",
+    "encroach:rail_ballast",
+    "encroach:runway_concrete",
+    "encroach:white_stone_smooth",
+    "encroach:white_stone_column",
+    "encroach:steel_plate",
+    "encroach:patina_sheet",
+    "encroach:bronze_sheet",
+    "encroach:white_stone_smooth_slab",
+    "encroach:patina_sheet_slab",
+    "encroach:white_stone_smooth_stairs",
+    "encroach:battery_bank",
+    "encroach:asphalt_slab",
+    "encroach:road_line_yellow_slab",
+    "encroach:road_line_white_slab",
+    {
+      "id": "encroach:gas_generator",
+      "required": false
+    },
+    {
+      "id": "encroach:wind_turbine",
+      "required": false
+    },
+    {
+      "id": "encroach:solar_panel",
+      "required": false
+    },
+    {
+      "id": "encroach:car_battery",
+      "required": false
+    },
+    {
+      "id": "encroach:accumulator",
+      "required": false
+    },
+    {
+      "id": "encroach:combiner",
+      "required": false
+    },
+    {
+      "id": "encroach:splitter",
+      "required": false
+    },
+    {
+      "id": "encroach:power_switch",
+      "required": false
+    },
+    {
+      "id": "encroach:fe_terminal",
+      "required": false
+    },
+    {
+      "id": "encroach:electric_lamp",
+      "required": false
+    },
+    {
+      "id": "encroach:floodlight",
+      "required": false
+    },
+    {
+      "id": "encroach:fence_energizer",
+      "required": false
+    },
+    {
+      "id": "encroach:charger",
+      "required": false
+    },
+    {
+      "id": "encroach:electric_range",
+      "required": false
+    },
+    {
+      "id": "encroach:alarm_siren",
+      "required": false
+    },
+    {
+      "id": "encroach:kinetic_generator",
+      "required": false
+    },
+    {
+      "id": "encroach:electric_fence",
+      "required": false
+    },
+    {
+      "id": "encroach:refrigerator",
+      "required": false
+    },
+    {
+      "id": "encroach:canning_machine",
+      "required": false
+    },
+    {
+      "id": "encroach:sentry_turret",
+      "required": false
+    },
+    {
+      "id": "encroach:searchlight",
+      "required": false
+    },
+    {
+      "id": "encroach:infected_radar",
+      "required": false
+    },
+    {
+      "id": "encroach:scrap_recycler",
+      "required": false
+    },
+    {
+      "id": "encroach:biofuel_refinery",
+      "required": false
+    },
+    {
+      "id": "encroach:centrifuge",
+      "required": false
+    },
+    {
+      "id": "encroach:tissue_analyzer",
+      "required": false
+    },
+    {
+      "id": "encroach:machine_part",
+      "required": false
+    },
+    {
+      "id": "encroach:meat_grinder",
+      "required": false
+    },
+    {
+      "id": "encroach:dough_mixer",
+      "required": false
+    },
+    {
+      "id": "encroach:noodle_maker",
+      "required": false
+    },
+    {
+      "id": "encroach:ice_maker",
+      "required": false
+    },
+    {
+      "id": "encroach:compost_press",
+      "required": false
+    },
+    {
+      "id": "encroach:electric_pump",
+      "required": false
+    },
+    {
+      "id": "encroach:power_meter",
+      "required": false
+    },
+    {
+      "id": "encroach:buried_cable",
+      "required": false
+    },
+    {
+      "id": "encroach:cable_junction",
+      "required": false
+    },
+    {
+      "id": "encroach:transformer",
+      "required": false
+    },
+    {
+      "id": "encroach:utility_pole",
+      "required": false
+    },
+    {
+      "id": "encroach:circuit_breaker",
+      "required": false
+    },
+    {
+      "id": "encroach:transfer_switch",
+      "required": false
+    },
+    {
+      "id": "encroach:pedal_generator",
+      "required": false
+    },
+    {
+      "id": "encroach:street_lamp",
+      "required": false
+    },
+    {
+      "id": "encroach:utility_pole_part",
+      "required": false
+    },
+    {
+      "id": "encroach:battery_rack",
+      "required": false
+    },
+    {
+      "id": "encroach:electric_street_lamp",
+      "required": false
+    },
+    {
+      "id": "encroach:electric_street_lamp_part",
+      "required": false
+    },
+    {
+      "id": "encroach:electric_purifier",
+      "required": false
+    },
+    {
+      "id": "encroach:air_conditioner",
+      "required": false
+    },
+    {
+      "id": "encroach:washing_machine",
+      "required": false
+    },
+    {
+      "id": "encroach:microwave",
+      "required": false
+    },
+    {
+      "id": "encroach:vacuum_sealer",
+      "required": false
+    },
+    {
+      "id": "encroach:electric_kettle",
+      "required": false
+    },
+    {
+      "id": "encroach:shortwave_radio",
+      "required": false
+    },
+    {
+      "id": "encroach:electric_grill",
+      "required": false
+    },
+    "encroach:rolled_shutter_steel",
+    "encroach:steel_trim_dark"
+  ]
+}

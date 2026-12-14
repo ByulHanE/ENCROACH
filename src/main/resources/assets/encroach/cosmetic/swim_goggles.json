@@ -1,0 +1,82 @@
+{
+ "texture": "encroach:textures/cosmetic/swim_goggles.png",
+ "w": 64,
+ "h": 64,
+ "cubes": [
+  {
+   "bone": "head",
+   "from": [
+    -3.6,
+    -5.0,
+    -5.0
+   ],
+   "size": [
+    3,
+    3,
+    1
+   ],
+   "uv": [
+    0,
+    0
+   ]
+  },
+  {
+   "bone": "head",
+   "from": [
+    0.6,
+    -5.0,
+    -5.0
+   ],
+   "size": [
+    3,
+    3,
+    1
+   ],
+   "uv": [
+    8,
+    0
+   ]
+  },
+  {
+   "bone": "head",
+   "from": [
+    -1.0,
+    -4.0,
+    -4.8
+   ],
+   "size": [
+    2,
+    1,
+    1
+   ],
+   "uv": [
+    16,
+    0
+   ],
+   "grow": [
+    -0.4,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "bone": "head",
+   "from": [
+    -4,
+    -4.4,
+    -4
+   ],
+   "size": [
+    8,
+    1,
+    8
+   ],
+   "uv": [
+    22,
+    0
+   ],
+   "inflate": 0.45
+  }
+ ],
+ "translucent": true
+}

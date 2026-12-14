@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "M": {
+      "item": "create:mechanical_mixer"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "B": {
+      "item": "create:basin"
+    },
+    "A": {
+      "item": "create:brass_casing"
+    },
+    "F": {
+      "item": "create:brass_sheet"
+    }
+  },
+  "pattern": [
+    "TPMPT",
+    "BBABB",
+    "TFFFT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "encroach:biofuel_refinery"
+  }
+}

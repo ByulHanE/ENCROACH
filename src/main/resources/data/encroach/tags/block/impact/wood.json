@@ -1,0 +1,13 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "#encroach:impact/woods/wood",
+   "required": false
+  },
+  {
+   "id": "#encroach:impact/woods/wooden_door",
+   "required": false
+  }
+ ]
+}

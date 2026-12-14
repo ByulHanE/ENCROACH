@@ -1,0 +1,25 @@
+{
+ "type": "block",
+ "blocks": [
+  "#encroach:impact/foliage",
+  "#encroach:impact/hay"
+ ],
+ "hit": [
+  {
+   "sound": "encroach:ib.blocks.foliage.impact",
+   "volume": 0.8
+  }
+ ],
+ "pierce": [
+  {
+   "sound": "encroach:ib.blocks.foliage.impact",
+   "volume": 0.8
+  }
+ ],
+ "break": [
+  {
+   "sound": "encroach:ib.blocks.foliage.impact",
+   "volume": 0.8
+  }
+ ]
+}

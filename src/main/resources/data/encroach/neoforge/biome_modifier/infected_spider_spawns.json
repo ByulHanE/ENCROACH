@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#encroach:infected_spider_spawns",
+  "spawners": {
+    "type": "encroach:infected_spider",
+    "weight": 8,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

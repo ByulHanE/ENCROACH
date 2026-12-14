@@ -1,0 +1,18 @@
+{
+  "sort": 42,
+  "name": "encroach_gun.consumable.tourniquet.name",
+  "tooltip": "encroach_gun.consumable.tourniquet.desc",
+  "base_item": "lrtactical:consumable",
+  "data": {
+    "use_duration": 70,
+    "cooldown": 30,
+    "cooldown_category": "lrtactical:medical",
+    "stack_size": 2,
+    "max_durability": 0,
+    "durability_damage": 1,
+    "draw_time": 10,
+    "put_away_time": 8,
+    "heal": 0.0,
+    "use_mode": "hold"
+  }
+}

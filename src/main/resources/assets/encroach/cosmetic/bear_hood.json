@@ -1,0 +1,136 @@
+{
+ "texture": "encroach:textures/cosmetic/bear_hood.png",
+ "w": 64,
+ "h": 64,
+ "cubes": [
+  {
+   "bone": "head",
+   "from": [
+    -4,
+    -8,
+    -4
+   ],
+   "size": [
+    8,
+    8,
+    8
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "inflate": 0.6,
+   "group": "hood"
+  },
+  {
+   "bone": "head",
+   "from": [
+    -4,
+    -10.6,
+    -1
+   ],
+   "size": [
+    2,
+    2,
+    1
+   ],
+   "uv": [
+    32,
+    0
+   ],
+   "group": "ear-1"
+  },
+  {
+   "bone": "head",
+   "from": [
+    2,
+    -10.6,
+    -1
+   ],
+   "size": [
+    2,
+    2,
+    1
+   ],
+   "uv": [
+    38,
+    0
+   ],
+   "group": "ear1"
+  }
+ ],
+ "groups": [
+  {
+   "name": "hood",
+   "bone": "head",
+   "pivot": [
+    0,
+    -4,
+    0
+   ],
+   "anim": {
+    "spring": {
+     "walk": 3,
+     "up": 40,
+     "max": 5,
+     "k": 0.34,
+     "d": 0.14
+    }
+   }
+  },
+  {
+   "name": "ear-1",
+   "bone": "head",
+   "pivot": [
+    -3,
+    -8.6,
+    -0.5
+   ],
+   "parent": "hood",
+   "anim": {
+    "spring": {
+     "walk": 12,
+     "fwd": -40,
+     "up": 70,
+     "max": 18,
+     "k": 0.3,
+     "d": 0.12
+    },
+    "wiggle": [
+     0,
+     0,
+     -4,
+     0.2,
+     -1
+    ]
+   }
+  },
+  {
+   "name": "ear1",
+   "bone": "head",
+   "pivot": [
+    3,
+    -8.6,
+    -0.5
+   ],
+   "parent": "hood",
+   "anim": {
+    "spring": {
+     "walk": 12,
+     "fwd": -40,
+     "up": 70,
+     "max": 18,
+     "k": 0.3,
+     "d": 0.12
+    },
+    "wiggle": [
+     0,
+     0,
+     4,
+     0.2,
+     1
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+  "sort": 16,
+  "name": "encroach_gun.melee.pipe_club.name",
+  "tooltip": "encroach_gun.melee.pipe_club.desc",
+  "type": "lrtactical:normal",
+  "base_item": "lrtactical:melee",
+  "data": {
+    "attributes": {
+      "generic.attack_damage": 4.2,
+      "minecraft:generic.movement_speed": {
+        "amount": -0.03,
+        "operation": "percent"
+      }
+    },
+    "draw_time": 16,
+    "put_away_time": 10,
+    "max_durability": 260,
+    "enchantment_value": 8,
+    "attack": {
+      "attack_left": {
+        "factor": 1.0,
+        "knockback": 0.35,
+        "cooldown": 13,
+        "delay": 5,
+        "durability_damage": 1,
+        "hitbox": {
+          "type": "cone",
+          "max_range": 3.0,
+          "max_angle": 90,
+          "exclude_self": true
+        }
+      },
+      "attack_right": {
+        "factor": 1.5,
+        "knockback": 1.1,
+        "cooldown": 24,
+        "delay": 8,
+        "durability_damage": 1,
+        "hitbox": {
+          "type": "ray",
+          "max_range": 3.0,
+          "penetration": 0
+        }
+      }
+    }
+  }
+}

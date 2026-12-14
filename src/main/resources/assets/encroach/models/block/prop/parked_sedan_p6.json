@@ -1,0 +1,171 @@
+{
+ "loader": "neoforge:composite",
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/parked_sedan",
+  "particle": "encroach:block/prop/parked_sedan"
+ },
+ "children": {
+  "solid": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/parked_sedan",
+    "particle": "encroach:block/prop/parked_sedan"
+   },
+   "render_type": "minecraft:cutout",
+   "elements": [
+    {
+     "from": [
+      4.2,
+      2.4,
+      4
+     ],
+     "to": [
+      16,
+      3.4,
+      16
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        9.4375,
+        5.4688,
+        10.1719,
+        5.5312
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        13.1406,
+        5.4688,
+        13.8906,
+        5.5312
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        10.0312,
+        0.0,
+        10.7656,
+        0.75
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        11.5,
+        0.75,
+        12.2344,
+        1.5
+       ],
+       "texture": "#t"
+      }
+     }
+    },
+    {
+     "from": [
+      3.6,
+      0,
+      1.6
+     ],
+     "to": [
+      4.2,
+      2.6,
+      16
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        13.75,
+        3.75,
+        13.7812,
+        3.9104
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        14.711,
+        3.75,
+        15.6094,
+        3.9104
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        0.0,
+        4.3125,
+        0.8984,
+        4.4728
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        6.9062,
+        0.0,
+        6.9375,
+        0.8984
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  },
+  "glass": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/parked_sedan",
+    "particle": "encroach:block/prop/parked_sedan"
+   },
+   "render_type": "minecraft:translucent",
+   "elements": [
+    {
+     "from": [
+      4,
+      0,
+      2
+     ],
+     "to": [
+      16,
+      2.4,
+      16
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        9.2969,
+        4.3125,
+        10.0469,
+        4.4645
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        13.2969,
+        4.3125,
+        14.1719,
+        4.4645
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        7.0312,
+        0.0,
+        7.7812,
+        0.875
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

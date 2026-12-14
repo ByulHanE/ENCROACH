@@ -1,0 +1,24 @@
+{
+ "type": "block",
+ "blocks": [
+  "#encroach:impact/hay"
+ ],
+ "hit": {
+  "particle": "encroach:ib_wood_log %s 0.25",
+  "count": 20,
+  "speed": 3,
+  "force": true
+ },
+ "pierce": {
+  "particle": "encroach:ib_wood_log %s 0.25",
+  "count": 20,
+  "speed": 3,
+  "force": true
+ },
+ "break": {
+  "particle": "encroach:ib_wood_log %s 0.25",
+  "count": 20,
+  "speed": 3,
+  "force": true
+ }
+}
