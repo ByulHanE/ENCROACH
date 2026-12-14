@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Management;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
@@ -10,50 +9,6 @@ using System.Threading.Tasks;
 
 namespace Encroach.Launcher
 {
-    /// <summary>잠식 게임(java, --gameDir = .encroach\game)이 켜지고 꺼지는 것을 지켜봄.</summary>
-    class GameWatcher
-    {
-        public event Action Started;
-        public event Action<DateTime> Exited;   // 켜진 시각
-        public bool Running { get; private set; }
-        DateTime startedAt;
-        Timer timer;
-        int busy;
-
-        public void Start() => timer = new Timer(_ => Tick(), null, 1000, 3000);
-
-        void Tick()
-        {
-            if (Interlocked.Exchange(ref busy, 1) == 1) return;
-            try
-            {
-                bool now = IsGameRunning();
-                if (now && !Running) { Running = true; startedAt = DateTime.Now.AddSeconds(-5); Log.Info("게임 켜짐"); Started?.Invoke(); }
-                else if (!now && Running) { Running = false; Log.Info("게임 꺼짐"); Exited?.Invoke(startedAt); }
-            }
-            catch (Exception e) { Log.Error("게임 확인 실패", e); }
-            finally { Interlocked.Exchange(ref busy, 0); }
-        }
-
-        static bool IsGameRunning()
-        {
-            var key = Paths.Game.ToLowerInvariant();
-            using (var s = new ManagementObjectSearcher("SELECT CommandLine FROM Win32_Process WHERE Name='javaw.exe' OR Name='java.exe'"))
-            using (var res = s.Get())
-            {
-                foreach (ManagementObject o in res)
-                {
-                    using (o)
-                    {
-                        var cmd = (o["CommandLine"] as string ?? "").ToLowerInvariant().Replace("/", "\\");
-                        if (cmd.Contains(key) && cmd.Contains("neoforge")) return true;
-                    }
-                }
-            }
-            return false;
-        }
-    }
-
     /// <summary>오류 기록을 중계 서버로 보내 GitHub 이슈로 받음. 개인 정보는 가림.</summary>
     static class Reporter
     {
@@ -84,7 +39,6 @@ namespace Encroach.Launcher
                 { "version", State.Load().Version ?? "-" },
                 { "launcher", Program.Version },
                 { "os", Environment.OSVersion.ToString() + (Environment.Is64BitOperatingSystem ? " 64bit" : " 32bit") },
-                { "ram", SysInfo.TotalRamGb() + "GB" },
                 { "time", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") },
             };
             var json = Json.Write(payload);
@@ -135,14 +89,15 @@ namespace Encroach.Launcher
         }
 
         /// <summary>게임이 꺼진 뒤 충돌 기록이 새로 생겼으면 그 내용을 돌려줌.</summary>
-        public static string FindCrash(DateTime since)
+        public static string FindCrash(string instancePath, DateTime since)
         {
+            if (string.IsNullOrEmpty(instancePath)) return null;
             var found = new List<FileInfo>();
             try
             {
-                var cr = Path.Combine(Paths.Game, "crash-reports");
+                var cr = Path.Combine(instancePath, "crash-reports");
                 if (Directory.Exists(cr)) found.AddRange(new DirectoryInfo(cr).GetFiles("*.txt").Where(f => f.LastWriteTime >= since));
-                found.AddRange(new DirectoryInfo(Paths.Game).GetFiles("hs_err_pid*.log").Where(f => f.LastWriteTime >= since));
+                found.AddRange(new DirectoryInfo(instancePath).GetFiles("hs_err_pid*.log").Where(f => f.LastWriteTime >= since));
             }
             catch { }
             if (found.Count == 0) return null;
@@ -156,7 +111,7 @@ namespace Encroach.Launcher
             }
             try
             {
-                var latest = Path.Combine(Paths.Game, "logs", "latest.log");
+                var latest = Path.Combine(instancePath, "logs", "latest.log");
                 if (File.Exists(latest))
                 {
                     string[] lines;

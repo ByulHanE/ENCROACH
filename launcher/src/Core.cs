@@ -41,23 +41,21 @@ namespace Encroach.Launcher
 
         static readonly string AppData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
         public static readonly string LocalAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        public static readonly string UserProfile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         public static readonly string Base = Path.Combine(AppData, ".encroach");
-        public static readonly string Game = Path.Combine(Base, "game");
-        public static readonly string Mods = Path.Combine(Game, "mods");
-        public static readonly string ModsKept = Path.Combine(Game, "mods_보관");
-        public static readonly string Runtime = Path.Combine(Base, "runtime");
         public static readonly string Data = Path.Combine(Base, "launcher");
-        public static readonly string Temp = Path.Combine(Data, "download");   // java 에 넘기는 경로라 영문만
+        public static readonly string Temp = Path.Combine(Data, "download");
         public static readonly string Reports = Path.Combine(Data, "오류_기록");
         public static readonly string State = Path.Combine(Data, "state.json");
         public static readonly string LastManifest = Path.Combine(Data, "manifest.json");
         public static readonly string LastHistory = Path.Combine(Data, "history.txt");
         public static readonly string LogFile = Path.Combine(Data, "launcher.log");
-        public static readonly string Minecraft = Path.Combine(AppData, ".minecraft");
+        // 커스포지 인스턴스 폴더 기본 위치 (%USERPROFILE%\curseforge\minecraft\Instances)
+        public static readonly string CurseforgeDefault = Path.Combine(UserProfile, "curseforge", "minecraft", "Instances");
 
         public static void Ensure()
         {
-            foreach (var d in new[] { Base, Game, Mods, Runtime, Data, Temp, Reports })
+            foreach (var d in new[] { Base, Data, Temp, Reports })
                 Directory.CreateDirectory(d);
         }
     }
@@ -258,38 +256,31 @@ namespace Encroach.Launcher
         }
     }
 
-    /// <summary>이 PC 에 설치된 상태.</summary>
+    /// <summary>이 PC 에 설치된 상태 — 고른 커스포지 인스턴스와 설치된 잠식 버전.</summary>
     class State
     {
-        public string Version;
+        public string Version;        // 인스턴스에 설치된 잠식 버전
+        public string InstancePath;   // 고른 커스포지 인스턴스 폴더
+        public string InstanceName;   // 그 인스턴스 이름 (보여주기용)
+
+        public string Mods => string.IsNullOrEmpty(InstancePath) ? null : Path.Combine(InstancePath, "mods");
+        public bool HasInstance => !string.IsNullOrEmpty(InstancePath) && Directory.Exists(InstancePath);
+
         public static State Load()
         {
-            try { var d = Json.Obj(File.ReadAllText(Paths.State, Encoding.UTF8)); return new State { Version = d.Str("version") }; }
+            try
+            {
+                var d = Json.Obj(File.ReadAllText(Paths.State, Encoding.UTF8));
+                return new State { Version = d.Str("version"), InstancePath = d.Str("instancePath"), InstanceName = d.Str("instanceName") };
+            }
             catch { return new State(); }
         }
         public void Save()
         {
-            File.WriteAllText(Paths.State, Json.Write(new Dictionary<string, object> { { "version", Version } }), new UTF8Encoding(false));
+            File.WriteAllText(Paths.State, Json.Write(new Dictionary<string, object>
+            {
+                { "version", Version }, { "instancePath", InstancePath }, { "instanceName", InstanceName },
+            }), new UTF8Encoding(false));
         }
-    }
-
-    static class SysInfo
-    {
-        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Auto)]
-        class MEMORYSTATUSEX
-        {
-            public uint dwLength = (uint)Marshal.SizeOf(typeof(MEMORYSTATUSEX));
-            public uint dwMemoryLoad; public ulong ullTotalPhys, ullAvailPhys, ullTotalPageFile, ullAvailPageFile, ullTotalVirtual, ullAvailVirtual, ullAvailExtendedVirtual;
-        }
-        [DllImport("kernel32.dll", CharSet = CharSet.Auto, SetLastError = true)]
-        static extern bool GlobalMemoryStatusEx([In, Out] MEMORYSTATUSEX lpBuffer);
-
-        public static int TotalRamGb()
-        {
-            try { var m = new MEMORYSTATUSEX(); if (GlobalMemoryStatusEx(m)) return (int)(m.ullTotalPhys / (1024UL * 1024 * 1024)); } catch { }
-            return 8;
-        }
-        /// <summary>게임에 줄 메모리: 전체의 절반, 4~10GB.</summary>
-        public static int GameRamGb() => Math.Max(4, Math.Min(10, TotalRamGb() / 2));
     }
 }

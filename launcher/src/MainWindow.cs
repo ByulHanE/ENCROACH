@@ -11,30 +11,35 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 using WinForms = System.Windows.Forms;
 
 namespace Encroach.Launcher
 {
     class MainWindow : Window
     {
-        enum Mode { Checking, Offline, FirstInstall, Update, Working, Ready, Error, NoMcLauncher }
+        enum Mode { Checking, CfSetup, CfNotFound, Offline, InstallNeeded, Update, Working, Ready, Error }
 
-        // 바뀌는 부분
+        // 바뀌는 부분 (일반 화면)
         Rectangle statusDot; TextBlock statusText, h1;
         StackPanel versionRow; TextBlock verInstalled, verNew; UIElement verArrow, verNewWrap;
-        Grid barTrack; Border barFill; TextBlock barLeft, barRight; StackPanel barWrap;
+        StackPanel barWrap; Grid barTrack; Border barFill; TextBlock barLeft, barRight;
         StackPanel steps; Border[] stepBox = new Border[3];
         Border errorBox; TextBlock errorTitle, errorSub;
         Border reportBox; TextBlock reportText;
+        Border warnBox; TextBlock warnText;
         FlatButton primary, secondary; Grid buttonRow;
         TextBlock hint;
-        StackPanel noticesPanel, notesPanel;
+        StackPanel normalPanel, setupPanel, noticesPanel, notesPanel;
+        // 설정(커스포지) 화면
+        TextBlock setupFolder; StackPanel instanceList; FlatButton setupConfirm;
+        List<CfInstance> instances = new List<CfInstance>();
+        CfInstance picked;
+        string cfDir;
 
         WinForms.NotifyIcon tray; WinForms.ToolStripMenuItem trayVersion;
-        readonly GameWatcher watcher = new GameWatcher();
 
         Mode mode;
+        State state = State.Load();
         CheckResult check;
         Manifest manifest;
         List<NoteEntry> notes = new List<NoteEntry>();
@@ -54,14 +59,10 @@ namespace Encroach.Launcher
             TextOptions.SetTextFormattingMode(this, TextFormattingMode.Display);
             try { Icon = BitmapFrame.Create(new Uri("pack://application:,,,/assets/icon.ico")); } catch { }
 
-            McProfile.LoadIcon();
             Content = Build();
             if (demo) return;
             SetupTray();
-            watcher.Started += () => Dispatcher.BeginInvoke(new Action(OnGameStarted));
-            watcher.Exited += t => Dispatcher.BeginInvoke(new Action(() => OnGameExited(t)));
-            watcher.Start();
-            Loaded += async (s, e) => await Refresh();
+            Loaded += async (s, e) => await Start();
         }
 
         // ───────────────────────── 화면 만들기
@@ -69,7 +70,6 @@ namespace Encroach.Launcher
         {
             var root = new DockPanel();
 
-            // 머리줄
             var header = new Border { Background = Ui.HeaderBg, BorderBrush = Ui.HeaderLine, BorderThickness = new Thickness(0, 0, 0, 2), Padding = new Thickness(24, 16, 24, 16) };
             var hg = new Grid();
             hg.ColumnDefinitions.Add(new ColumnDefinition());
@@ -90,7 +90,6 @@ namespace Encroach.Launcher
             DockPanel.SetDock(header, Dock.Top);
             root.Children.Add(header);
 
-            // 본문: 왼쪽(상태 · 공지) + 오른쪽(업데이트 내역)
             var main = new Grid();
             main.ColumnDefinitions.Add(new ColumnDefinition());
             main.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(360) });
@@ -115,32 +114,30 @@ namespace Encroach.Launcher
             var g = new Grid();
             border.Child = g;
 
-            // 촉수 장식
             var deco = new Canvas { Width = 520, Height = 320, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, -30, -40, 0), Opacity = 0.35, IsHitTestVisible = false };
             foreach (var d in new[] { "M520 40C430 60 400 120 330 130S220 110 170 170", "M520 120C460 130 430 180 380 200S300 230 250 290", "M500 0C470 40 480 90 440 120", "M330 130c-10 30 0 60-20 90" })
                 deco.Children.Add(Ui.P(d, Ui.Deco, 3));
-            foreach (var (x, y, r) in new[] { (330.0, 130.0, 7.0), (170.0, 170.0, 5.0), (380.0, 200.0, 6.0), (250.0, 290.0, 4.0), (440.0, 120.0, 5.0) })
+            foreach (var pt in new[] { new[] { 330.0, 130, 7 }, new[] { 170.0, 170, 5 }, new[] { 380.0, 200, 6 }, new[] { 250.0, 290, 4 }, new[] { 440.0, 120, 5 } })
             {
-                var e = new Ellipse { Width = r * 2, Height = r * 2, Fill = Ui.HeaderLine };
-                Canvas.SetLeft(e, x - r); Canvas.SetTop(e, y - r);
+                var e = new Ellipse { Width = pt[2] * 2, Height = pt[2] * 2, Fill = Ui.HeaderLine };
+                Canvas.SetLeft(e, pt[0] - pt[2]); Canvas.SetTop(e, pt[1] - pt[2]);
                 deco.Children.Add(e);
             }
             g.Children.Add(deco);
 
-            var sp = new StackPanel { Margin = new Thickness(40, 40, 40, 34) };
-            g.Children.Add(sp);
+            normalPanel = new StackPanel { Margin = new Thickness(40, 40, 40, 34) };
+            g.Children.Add(normalPanel);
 
             var status = new StackPanel { Orientation = Orientation.Horizontal };
             statusDot = Ui.Square(Ui.Accent);
             statusText = Ui.T("", 13, Ui.StatusRed, FontWeights.Black);
             status.Children.Add(statusDot); status.Children.Add(statusText);
-            sp.Children.Add(status);
+            normalPanel.Children.Add(status);
 
             h1 = Ui.T("", 46, Ui.Title, FontWeights.Normal, Ui.Display);
             h1.Margin = new Thickness(0, 18, 0, 0); h1.LineHeight = 54;
-            sp.Children.Add(h1);
+            normalPanel.Children.Add(h1);
 
-            // 설치된 버전 → 새 버전
             versionRow = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 20, 0, 0) };
             var vi = Ui.T("설치된 버전 ", 15, Ui.Muted); vi.VerticalAlignment = VerticalAlignment.Center;
             verInstalled = Ui.T("", 20, Ui.Text, FontWeights.Bold); verInstalled.VerticalAlignment = VerticalAlignment.Center;
@@ -153,9 +150,12 @@ namespace Encroach.Launcher
             verNew = Ui.T("", 20, Ui.Link, FontWeights.Bold); verNew.VerticalAlignment = VerticalAlignment.Center;
             nw.Children.Add(vn); nw.Children.Add(verNew);
             verNewWrap = nw; versionRow.Children.Add(nw);
-            sp.Children.Add(versionRow);
+            normalPanel.Children.Add(versionRow);
 
-            // 오류 상자
+            // 모드팩 이름 줄
+            packRow = Ui.T("", 14, Ui.Muted); packRow.Margin = new Thickness(0, 10, 0, 0);
+            normalPanel.Children.Add(packRow);
+
             errorBox = new Border { Background = Ui.ErrBg, BorderBrush = Ui.HeaderLine, BorderThickness = new Thickness(1), Padding = new Thickness(16, 14, 16, 14), Margin = new Thickness(0, 20, 0, 0) };
             var eg = new DockPanel();
             var warn = new Canvas { Width = 20, Height = 20, Margin = new Thickness(0, 2, 12, 0), VerticalAlignment = VerticalAlignment.Top };
@@ -167,9 +167,8 @@ namespace Encroach.Launcher
             errorSub = Ui.T("", 13, Ui.Muted); errorSub.Margin = new Thickness(0, 4, 0, 0); errorSub.LineHeight = 21;
             et.Children.Add(errorTitle); et.Children.Add(errorSub); eg.Children.Add(et);
             errorBox.Child = eg;
-            sp.Children.Add(errorBox);
+            normalPanel.Children.Add(errorBox);
 
-            // 1 받기 · 2 설치 · 3 완료
             steps = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 20, 0, 0) };
             string[] names = { "1 받기", "2 설치", "3 완료" };
             for (int i = 0; i < 3; i++)
@@ -177,9 +176,8 @@ namespace Encroach.Launcher
                 stepBox[i] = new Border { Padding = new Thickness(12, 6, 12, 6), Margin = new Thickness(0, 0, 8, 0), BorderThickness = new Thickness(1), Child = Ui.T(names[i], 13, Ui.Dim, FontWeights.Bold) };
                 steps.Children.Add(stepBox[i]);
             }
-            sp.Children.Add(steps);
+            normalPanel.Children.Add(steps);
 
-            // 진행 막대
             barWrap = new StackPanel { Margin = new Thickness(0, 20, 0, 0) };
             barTrack = new Grid { Height = 10 };
             barTrack.Children.Add(new Border { Background = Ui.BarBg, BorderBrush = Ui.Frame, BorderThickness = new Thickness(1) });
@@ -191,19 +189,22 @@ namespace Encroach.Launcher
             barLeft = Ui.T("", 13, Ui.Muted); barRight = Ui.T("", 13, Ui.Muted); barRight.HorizontalAlignment = HorizontalAlignment.Right;
             bl.Children.Add(barLeft); bl.Children.Add(barRight);
             barWrap.Children.Add(bl);
-            sp.Children.Add(barWrap);
+            normalPanel.Children.Add(barWrap);
 
-            // 오류 보고 알림 줄
-            reportBox = new Border { Background = Ui.RepBg, BorderBrush = Ui.DisLine, BorderThickness = new Thickness(1), Padding = new Thickness(16, 12, 16, 12), Margin = new Thickness(0, 20, 0, 0) };
+            warnBox = new Border { Background = Ui.RepBg, BorderBrush = Ui.HeaderLine, BorderThickness = new Thickness(1), Padding = new Thickness(16, 12, 16, 12), Margin = new Thickness(0, 16, 0, 0) };
+            warnText = Ui.T("", 13, Ui.StatusRed); warnText.LineHeight = 20;
+            warnBox.Child = warnText;
+            normalPanel.Children.Add(warnBox);
+
+            reportBox = new Border { Background = Ui.RepBg, BorderBrush = Ui.DisLine, BorderThickness = new Thickness(1), Padding = new Thickness(16, 12, 16, 12), Margin = new Thickness(0, 16, 0, 0) };
             var rp = new DockPanel();
             var tick = new Canvas { Width = 16, Height = 16, Margin = new Thickness(0, 1, 10, 0), VerticalAlignment = VerticalAlignment.Top };
             tick.Children.Add(Ui.P("M3 8.5l3 3 7-7", Ui.Text, 1.8));
             DockPanel.SetDock(tick, Dock.Left); rp.Children.Add(tick);
             reportText = Ui.T("", 13, Ui.RepText); rp.Children.Add(reportText);
             reportBox.Child = rp;
-            sp.Children.Add(reportBox);
+            normalPanel.Children.Add(reportBox);
 
-            // 버튼
             buttonRow = new Grid { Margin = new Thickness(0, 22, 0, 0) };
             buttonRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(2, GridUnitType.Star) });
             buttonRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(12) });
@@ -213,11 +214,124 @@ namespace Encroach.Launcher
             buttonRow.Children.Add(primary); buttonRow.Children.Add(secondary);
             primary.Click += () => OnPrimary();
             secondary.Click += () => OnSecondary();
-            sp.Children.Add(buttonRow);
+            normalPanel.Children.Add(buttonRow);
 
-            hint = Ui.T("", 13, Ui.Muted); hint.Margin = new Thickness(0, 16, 0, 0);
-            sp.Children.Add(hint);
+            hint = Ui.T("", 13, Ui.Muted); hint.Margin = new Thickness(0, 16, 0, 0); hint.LineHeight = 20;
+            normalPanel.Children.Add(hint);
+
+            // ── 커스포지 설정 화면
+            setupPanel = BuildSetup();
+            setupPanel.Visibility = Visibility.Collapsed;
+            g.Children.Add(setupPanel);
             return border;
+        }
+
+        TextBlock packRow;
+
+        StackPanel BuildSetup()
+        {
+            var sp = new StackPanel { Margin = new Thickness(40, 40, 40, 34) };
+            var status = new StackPanel { Orientation = Orientation.Horizontal };
+            status.Children.Add(Ui.Square(Ui.Accent));
+            status.Children.Add(Ui.T("커스포지 연동 설정", 13, Ui.StatusRed, FontWeights.Black));
+            sp.Children.Add(status);
+            var t = Ui.T("어느 모드팩에 설치할까요?", 40, Ui.Title, FontWeights.Normal, Ui.Display);
+            t.Margin = new Thickness(0, 16, 0, 0); t.LineHeight = 48;
+            sp.Children.Add(t);
+
+            var fr = new DockPanel { Margin = new Thickness(0, 18, 0, 0) };
+            var fl = Ui.T("커스포지 폴더 ", 13, Ui.Muted); DockPanel.SetDock(fl, Dock.Left); fr.Children.Add(fl);
+            var ch = Ui.T("폴더 바꾸기", 13, Ui.Link, FontWeights.Bold); ch.Cursor = Cursors.Hand; DockPanel.SetDock(ch, Dock.Right);
+            ch.HorizontalAlignment = HorizontalAlignment.Right; ch.MouseLeftButtonUp += (s, e) => BrowseFolder();
+            fr.Children.Add(ch);
+            setupFolder = Ui.T("", 13, Ui.Text); setupFolder.TextTrimming = TextTrimming.CharacterEllipsis;
+            fr.Children.Add(setupFolder);
+            sp.Children.Add(fr);
+
+            var box = new Border { Background = Ui.HeaderBg, BorderBrush = Ui.Frame, BorderThickness = new Thickness(1), Margin = new Thickness(0, 12, 0, 0), Height = 232 };
+            instanceList = new StackPanel();
+            box.Child = new ScrollViewer { Content = instanceList, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Padding = new Thickness(6) };
+            sp.Children.Add(box);
+
+            setupConfirm = new FlatButton("확인", true);
+            setupConfirm.Height = 56; setupConfirm.Margin = new Thickness(0, 18, 0, 0); setupConfirm.IsEnabled = false;
+            setupConfirm.Click += () => ConfirmInstance();
+            sp.Children.Add(setupConfirm);
+
+            var h = Ui.T("커스포지에서 NeoForge 1.21.1 모드팩을 하나 만든 뒤 여기서 고르세요. 그 모드팩에 잠식과 필요한 모드가 설치돼요. (한 번만 고르면 돼요)", 13, Ui.Muted);
+            h.Margin = new Thickness(0, 14, 0, 0); h.LineHeight = 20;
+            sp.Children.Add(h);
+            return sp;
+        }
+
+        void FillInstanceList()
+        {
+            instanceList.Children.Clear();
+            picked = null; setupConfirm.IsEnabled = false;
+            if (instances.Count == 0)
+            {
+                instanceList.Children.Add(new Border { Padding = new Thickness(14), Child = Ui.T("이 폴더에서 모드팩을 찾지 못했어요. 커스포지에서 NeoForge 1.21.1 모드팩을 만든 뒤 '폴더 바꾸기'로 다시 찾거나 새로고침하세요.", 13, Ui.Dim) });
+                return;
+            }
+            foreach (var inst in instances)
+            {
+                var it = inst;
+                var row = new Border { Padding = new Thickness(14, 10, 14, 10), Margin = new Thickness(2), BorderThickness = new Thickness(1), BorderBrush = Brushes.Transparent, Cursor = Cursors.Hand };
+                var sp = new StackPanel();
+                var top = new DockPanel();
+                var nm = Ui.T(it.Name, 15, it.IsNeoForge121 ? Ui.Text : Ui.Dim, FontWeights.Bold);
+                top.Children.Add(nm);
+                sp.Children.Add(top);
+                var sub = Ui.T((it.GameVersion ?? "?") + " · " + (it.Loader ?? "로더 모름") + (it.IsNeoForge121 ? "" : "  (NeoForge 1.21.1 아님)"), 12, it.IsNeoForge121 ? Ui.Muted : Ui.StatusRed);
+                sub.Margin = new Thickness(0, 3, 0, 0);
+                sp.Children.Add(sub);
+                row.Child = sp;
+                row.MouseLeftButtonUp += (s, e) =>
+                {
+                    picked = it;
+                    foreach (Border b in instanceList.Children.OfType<Border>()) { b.BorderBrush = Brushes.Transparent; b.Background = Brushes.Transparent; }
+                    row.BorderBrush = Ui.Accent; row.Background = Ui.HeroBg;
+                    setupConfirm.IsEnabled = true;
+                };
+                instanceList.Children.Add(row);
+            }
+        }
+
+        void LoadInstances(string dir)
+        {
+            cfDir = dir;
+            setupFolder.Text = dir ?? "커스포지를 찾지 못했어요";
+            instances = string.IsNullOrEmpty(dir) ? new List<CfInstance>() : Curseforge.List(dir);
+            FillInstanceList();
+        }
+
+        void BrowseFolder()
+        {
+            using (var dlg = new WinForms.FolderBrowserDialog { Description = "커스포지 Instances 폴더 (…\\curseforge\\minecraft\\Instances)", ShowNewFolderButton = false })
+            {
+                if (!string.IsNullOrEmpty(cfDir) && Directory.Exists(cfDir)) dlg.SelectedPath = cfDir;
+                if (dlg.ShowDialog() == WinForms.DialogResult.OK)
+                {
+                    var p = dlg.SelectedPath;
+                    // Instances 폴더가 아니라 그 위를 골랐으면 맞춰 줌
+                    if (Directory.Exists(Path.Combine(p, "minecraft", "Instances"))) p = Path.Combine(p, "minecraft", "Instances");
+                    else if (Directory.Exists(Path.Combine(p, "Instances"))) p = Path.Combine(p, "Instances");
+                    LoadInstances(p);
+                }
+            }
+        }
+
+        async void ConfirmInstance()
+        {
+            if (picked == null) return;
+            if (!picked.IsNeoForge121)
+            {
+                var r = WinForms.MessageBox.Show("이 모드팩은 NeoForge 1.21.1 이 아니에요. 그래도 설치할까요? (잠식은 NeoForge 1.21.1 에서만 켜져요)", "잠식 런처", WinForms.MessageBoxButtons.OKCancel);
+                if (r != WinForms.DialogResult.OK) return;
+            }
+            state.InstancePath = picked.Path; state.InstanceName = picked.Name; state.Version = null; state.Save();
+            Log.Info("커스포지 모드팩 선택: " + picked.Name + " · " + picked.Path);
+            await Refresh();
         }
 
         UIElement BuildNotices()
@@ -290,8 +404,8 @@ namespace Encroach.Launcher
         void ShowNotes()
         {
             notesPanel.Children.Clear();
-            var installed = check?.InstalledVersion;
-            var latest = manifest?.Version;
+            var installed = state != null ? state.Version : null;
+            var latest = manifest != null ? manifest.Version : null;
             bool hasNew = check != null && !check.UpToDate;
             if (notes.Count == 0) { notesPanel.Children.Add(Ui.T("내역을 불러오지 못했어요", 13, Ui.Dim)); return; }
             foreach (var n in notes.Take(30))
@@ -300,20 +414,16 @@ namespace Encroach.Launcher
 
         void ShowAllNotes()
         {
-            var w = new Window
-            {
-                Title = "업데이트 내역 — 잠식", Width = 640, Height = 720, Owner = this, WindowStartupLocation = WindowStartupLocation.CenterOwner,
-                Background = Ui.AsideBg, FontFamily = Ui.Body, ResizeMode = ResizeMode.CanResize, Icon = Icon,
-            };
+            var w = new Window { Title = "업데이트 내역 — 잠식", Width = 640, Height = 720, Owner = this, WindowStartupLocation = WindowStartupLocation.CenterOwner, Background = Ui.AsideBg, FontFamily = Ui.Body, ResizeMode = ResizeMode.CanResize, Icon = Icon };
             var sp = new StackPanel { Margin = new Thickness(28, 24, 28, 24) };
             foreach (var n in notes)
             {
                 var h = Ui.T(n.Title, 17, Ui.Title, FontWeights.Bold); h.Margin = new Thickness(0, 14, 0, 6);
                 sp.Children.Add(h);
-                foreach (var (head, lines) in n.Items)
+                foreach (var item in n.Items)
                 {
-                    if (!string.IsNullOrEmpty(head)) { var t = Ui.T(head, 14, Ui.Text, FontWeights.Bold); t.Margin = new Thickness(0, 4, 0, 2); sp.Children.Add(t); }
-                    foreach (var l in lines) { var t = Ui.T("- " + l, 13, Ui.Muted); t.Margin = new Thickness(14, 1, 0, 1); sp.Children.Add(t); }
+                    if (!string.IsNullOrEmpty(item.Item1)) { var t = Ui.T(item.Item1, 14, Ui.Text, FontWeights.Bold); t.Margin = new Thickness(0, 4, 0, 2); sp.Children.Add(t); }
+                    foreach (var l in item.Item2) { var t = Ui.T("- " + l, 13, Ui.Muted); t.Margin = new Thickness(14, 1, 0, 1); sp.Children.Add(t); }
                 }
             }
             w.Content = new ScrollViewer { Content = sp, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
@@ -348,20 +458,29 @@ namespace Encroach.Launcher
         void Render(Mode m, string errTitle = null, string errSub = null)
         {
             mode = m;
-            string inst = check?.InstalledVersion ?? State.Load().Version;
-            string latest = manifest?.Version;
-            errorBox.Visibility = V(m == Mode.Error || m == Mode.NoMcLauncher);
+            bool setup = m == Mode.CfSetup;
+            setupPanel.Visibility = V(setup);
+            normalPanel.Visibility = V(!setup);
+            if (setup) return;
+
+            string inst = state != null ? state.Version : null;
+            string latest = manifest != null ? manifest.Version : null;
+            errorBox.Visibility = V(m == Mode.Error || m == Mode.CfNotFound);
             steps.Visibility = V(m == Mode.Working || m == Mode.Error);
             reportBox.Visibility = V(m == Mode.Error && !string.IsNullOrEmpty(reportText.Text));
-            versionRow.Visibility = V(m != Mode.Working && m != Mode.Error && m != Mode.Checking);
+            warnBox.Visibility = V((m == Mode.Ready || m == Mode.Update || m == Mode.InstallNeeded) && check != null && !string.IsNullOrEmpty(check.LoaderWarning));
+            if (warnBox.Visibility == Visibility.Visible) warnText.Text = check.LoaderWarning;
+            versionRow.Visibility = V(m != Mode.Working && m != Mode.Error && m != Mode.Checking && m != Mode.CfNotFound);
+            packRow.Visibility = V(state != null && !string.IsNullOrEmpty(state.InstanceName) && m != Mode.CfNotFound);
+            packRow.Text = state != null && !string.IsNullOrEmpty(state.InstanceName) ? "모드팩: " + state.InstanceName : "";
             secondary.Visibility = V(m != Mode.Ready);
             Grid.SetColumnSpan(primary, m == Mode.Ready ? 3 : 1);
             primary.IsEnabled = true; secondary.IsEnabled = true; secondary.Primary = false;
-            barWrap.Visibility = V(m != Mode.NoMcLauncher && m != Mode.Offline && m != Mode.Error);
+            barWrap.Visibility = V(m == Mode.Working || m == Mode.InstallNeeded || m == Mode.Update || m == Mode.Ready);
             hint.Text = "";
             statusDot.Fill = Ui.Accent; statusText.Foreground = Ui.StatusRed;
             verInstalled.Text = string.IsNullOrEmpty(inst) ? "없음" : inst;
-            bool showNew = (m == Mode.Update || m == Mode.FirstInstall) && latest != null;
+            bool showNew = (m == Mode.Update || m == Mode.InstallNeeded) && latest != null;
             verArrow.Visibility = V(showNew); verNewWrap.Visibility = V(showNew);
             verNew.Text = latest ?? "";
             if (errTitle != null) errorTitle.Text = errTitle;
@@ -373,58 +492,74 @@ namespace Encroach.Launcher
                     statusText.Text = "업데이트 확인 중"; h1.Text = "잠시만요";
                     SetBar(0, "확인 중", "");
                     primary.Text = "확인 중…"; primary.IsEnabled = false;
-                    secondary.Text = "게임 시작"; secondary.IsEnabled = false;
+                    secondary.Text = "커스포지 열기"; secondary.IsEnabled = false;
+                    break;
+                case Mode.CfNotFound:
+                    statusText.Text = "커스포지 못 찾음"; h1.Text = "커스포지를 찾지 못했어요";
+                    primary.Text = "폴더 직접 고르기";
+                    secondary.Text = "다시 찾기";
+                    hint.Text = "커스포지를 설치하고 NeoForge 1.21.1 모드팩을 하나 만든 뒤 다시 찾아 주세요.";
                     break;
                 case Mode.Offline:
                     statusText.Text = "연결 안 됨"; h1.Text = "업데이트를 확인하지 못했어요";
                     primary.Text = "다시 확인";
-                    secondary.Text = "게임 시작"; secondary.IsEnabled = !string.IsNullOrEmpty(inst);
+                    secondary.Text = "커스포지 열기"; secondary.IsEnabled = !string.IsNullOrEmpty(inst);
                     hint.Text = "인터넷 연결을 확인해 주세요.";
                     break;
-                case Mode.FirstInstall:
-                    statusText.Text = "설치 필요"; h1.Text = "잠식을 설치해야 해요";
-                    SetBar(0, "받기 전");
+                case Mode.InstallNeeded:
+                    statusText.Text = "설치 필요"; h1.Text = "모드팩에 설치해야 해요";
+                    SetBar(0, "설치 전");
                     primary.Text = "설치하기";
-                    secondary.Text = "게임 시작"; secondary.IsEnabled = false;
+                    secondary.Text = "모드팩 바꾸기";
                     break;
                 case Mode.Update:
                     statusText.Text = "새 업데이트 감지"; h1.Text = "업데이트를 받아야 해요";
                     SetBar(0, "받기 전");
                     primary.Text = "업데이트 받기";
-                    secondary.Text = "게임 시작"; secondary.IsEnabled = false;
-                    hint.Text = "업데이트를 받은 뒤에 게임을 시작할 수 있어요.";
+                    secondary.Text = "모드팩 바꾸기";
                     break;
                 case Mode.Working:
-                    statusText.Text = "업데이트 받는 중"; h1.Text = (latest ?? "") + " 버전을 받고 있어요";
-                    primary.Text = "받는 중…"; primary.IsEnabled = false;
-                    secondary.Text = "게임 시작"; secondary.IsEnabled = false;
-                    hint.Text = "받고 설치하는 동안에는 게임을 켤 수 없어요. 창을 닫지 말아 주세요.";
+                    statusText.Text = "설치하는 중"; h1.Text = (latest ?? "") + " 버전을 넣는 중이에요";
+                    primary.Text = "진행 중…"; primary.IsEnabled = false;
+                    secondary.Text = "커스포지 열기"; secondary.IsEnabled = false;
+                    hint.Text = "설치하는 동안 커스포지에서 이 모드팩을 실행하지 말아 주세요.";
                     break;
                 case Mode.Ready:
                     statusDot.Fill = Ui.Outline; statusText.Foreground = Ui.Text;
                     statusText.Text = "최신 버전"; h1.Text = "준비됐어요";
                     SetBar(1, "설치 완료", "100%", Ui.BarDone);
-                    primary.Text = "게임 시작";
-                    hint.Text = "게임 시작을 누르면 마인크래프트 런처가 열려요. '잠식'을 골라 플레이를 눌러 주세요.";
+                    primary.Text = "커스포지 열기";
+                    hint.Text = "커스포지에서 '" + (state != null ? state.InstanceName : "") + "' 모드팩을 실행하면 돼요.";
                     break;
                 case Mode.Error:
-                    statusText.Text = "업데이트 실패"; h1.Text = "업데이트를 받지 못했어요";
+                    statusText.Text = "설치 실패"; h1.Text = "설치하지 못했어요";
                     primary.Text = "다시 시도";
                     secondary.Text = "오류 기록 보기";
-                    break;
-                case Mode.NoMcLauncher:
-                    statusText.Text = "마인크래프트 런처 없음"; h1.Text = "마인크래프트 런처가 필요해요";
-                    primary.Text = "설치 페이지 열기";
-                    secondary.Text = "다시 확인";
                     break;
             }
             UpdateTrayText();
         }
 
         // ───────────────────────── 동작
+        async Task Start()
+        {
+            // 모드팩이 정해져 있으면 바로 확인, 아니면 커스포지 설정부터
+            if (state.HasInstance) await Refresh();
+            else StartSetup();
+        }
+
+        void StartSetup()
+        {
+            var dir = Curseforge.FindInstancesDir();
+            LoadInstances(dir);
+            if (string.IsNullOrEmpty(dir)) { Render(Mode.CfNotFound); return; }
+            Render(Mode.CfSetup);
+        }
+
         async Task Refresh()
         {
             if (working) return;
+            if (!state.HasInstance) { StartSetup(); return; }
             working = true;
             Render(Mode.Checking);
             try
@@ -437,21 +572,24 @@ namespace Encroach.Launcher
 
                 var notesTask = LoadNotes();
                 var noticeTask = LoadNotices();
-                if (m == null) { check = null; await notesTask; Render(Mode.Offline); return; }
+                if (m == null) { check = null; await notesTask; working = false; Render(Mode.Offline); return; }
 
-                check = await Task.Run(() => Updater.Check(m));
+                check = await Task.Run(() => Updater.Check(m, state));
                 await notesTask;
+                working = false;
                 if (check.UpToDate) Render(Mode.Ready);
-                else Render(check.Installed ? Mode.Update : Mode.FirstInstall);
+                else Render(check.Installed ? Mode.Update : Mode.InstallNeeded);
                 _ = Reporter.FlushPending();
+                _ = ScanCrash();
                 await noticeTask;
             }
             catch (Exception e)
             {
+                working = false;
                 Log.Error("확인 중 오류", e);
                 await ShowError("업데이트를 확인하지 못했어요", e);
             }
-            finally { working = false; ShowNotes(); }
+            finally { ShowNotes(); }
         }
 
         async Task LoadNotes()
@@ -469,38 +607,55 @@ namespace Encroach.Launcher
             catch (Exception e) { Log.Error("공지를 받지 못함", e); ShowNotices(null); }
         }
 
+        async Task ScanCrash()
+        {
+            try
+            {
+                var since = DateTime.Now.AddHours(-6);
+                var crash = await Task.Run(() => Reporter.FindCrash(state.InstancePath, since));
+                if (crash != null)
+                {
+                    Log.Info("게임 충돌 기록 발견 — 보냄");
+                    var first = crash.Split('\n').FirstOrDefault(l => l.StartsWith("Description:")) ?? "게임 비정상 종료";
+                    _ = Reporter.Send("게임 충돌", "게임 충돌: " + first.Replace("Description:", "").Trim(), crash);
+                }
+            }
+            catch (Exception e) { Log.Error("충돌 기록 확인 실패", e); }
+        }
+
         async void OnPrimary()
         {
             switch (mode)
             {
+                case Mode.CfNotFound: BrowseFolderFromError(); break;
                 case Mode.Offline: await Refresh(); break;
-                case Mode.FirstInstall:
+                case Mode.InstallNeeded:
                 case Mode.Update:
                 case Mode.Error: await RunInstall(); break;
-                case Mode.Ready: StartGame(); break;
-                case Mode.NoMcLauncher:
-                    Process.Start(new ProcessStartInfo("https://www.minecraft.net/download") { UseShellExecute = true });
+                case Mode.Ready: OpenCurseforge(); break;
+            }
+        }
+
+        void OnSecondary()
+        {
+            switch (mode)
+            {
+                case Mode.CfNotFound: StartSetup(); break;
+                case Mode.Offline: OpenCurseforge(); break;
+                case Mode.InstallNeeded:
+                case Mode.Update: state.InstancePath = null; state.InstanceName = null; state.Save(); StartSetup(); break;
+                case Mode.Error:
+                    try { Process.Start(new ProcessStartInfo("notepad.exe", "\"" + Paths.LogFile + "\"") { UseShellExecute = true }); } catch { }
                     break;
             }
         }
 
-        async void OnSecondary()
-        {
-            switch (mode)
-            {
-                case Mode.Offline: StartGame(); break;
-                case Mode.Error:
-                    try { Process.Start(new ProcessStartInfo("notepad.exe", "\"" + Paths.LogFile + "\"") { UseShellExecute = true }); } catch { }
-                    break;
-                case Mode.NoMcLauncher: await Refresh(); break;
-            }
-        }
+        void BrowseFolderFromError() { StartSetup(); BrowseFolder(); if (instances.Count > 0) Render(Mode.CfSetup); }
 
         async Task RunInstall()
         {
             if (working) return;
             if (check == null || manifest == null) { await Refresh(); if (check == null) return; }
-            if (watcher.Running) { await ShowError("게임이 켜져 있어요", new LauncherException("게임을 끈 뒤에 업데이트를 받아 주세요"), report: false); return; }
             working = true;
             reportText.Text = "";
             Render(Mode.Working);
@@ -510,12 +665,12 @@ namespace Encroach.Launcher
             {
                 await Updater.Install(check, (stage, v, label) => Dispatcher.BeginInvoke(new Action(() =>
                 {
-                    if (stage == Stage.Download) { SetSteps(0); SetBar(v * 0.8, "받는 중 · " + label); }
-                    else if (stage == Stage.Install) { SetSteps(1); SetBar(0.8 + v * 0.2, label); }
+                    if (stage == Stage.Download) { SetSteps(0); SetBar(v * 0.75, "받는 중 · " + label); }
+                    else if (stage == Stage.Install) { SetSteps(1); SetBar(0.75 + v * 0.25, label); }
                     else { SetSteps(2); SetBar(1, "설치 완료", "100%"); }
                 })), installCts.Token);
                 working = false;
-                check = await Task.Run(() => Updater.Check(manifest));
+                check = await Task.Run(() => Updater.Check(manifest, state));
                 Render(check.UpToDate ? Mode.Ready : Mode.Update);
                 ShowNotes();
             }
@@ -529,7 +684,7 @@ namespace Encroach.Launcher
 
         async Task ShowError(string title, Exception e, bool report = true)
         {
-            var inst = State.Load().Version;
+            var inst = state != null ? state.Version : null;
             var msg = title ?? (e is LauncherException ? e.Message : "알 수 없는 오류가 났어요");
             var sub = string.IsNullOrEmpty(inst) ? "다시 시도해 주세요." : "설치된 버전 " + inst + "은 그대로 남아 있어요. 다시 시도해 주세요.";
             reportText.Text = "";
@@ -538,87 +693,63 @@ namespace Encroach.Launcher
             if (!report) return;
             reportText.Text = "오류 기록을 보내는 중…";
             reportBox.Visibility = Visibility.Visible;
-            var n = await Reporter.Send("업데이트 실패", "업데이트 실패: " + msg, Reporter.Describe(e));
+            var n = await Reporter.Send("설치 실패", "설치 실패: " + msg, Reporter.Describe(e));
             reportText.Text = n.HasValue
                 ? "오류 기록을 개발자에게 자동으로 보냈어요 · 접수 번호 #" + n.Value + " · 개인 정보(PC 사용자 이름 등)는 가리고 보냄"
                 : "오류 기록을 저장해 두었어요 — 연결되면 개발자에게 자동으로 보내요 · 개인 정보(PC 사용자 이름 등)는 가리고 보냄";
         }
 
-        void StartGame()
+        void OpenCurseforge()
         {
-            if (check != null && !check.UpToDate && mode != Mode.Offline) return;   // 업데이트 전에는 시작 막기
-            if (watcher.Running) { HideToTray(); return; }
-            if (!MinecraftLauncherReady()) return;
+            var exe = Curseforge.FindExe();
             try
             {
-                if (!McProfile.OpenLauncher(manifest)) { Render(Mode.NoMcLauncher, "마인크래프트 공식 런처를 찾지 못했어요", "마인크래프트 런처를 설치하고 한 번 켠 뒤 다시 확인을 눌러 주세요."); return; }
-                Log.Info("마인크래프트 런처 열기");
-                HideToTray();
+                if (exe != null) Process.Start(new ProcessStartInfo(exe) { UseShellExecute = true });
+                else Process.Start(new ProcessStartInfo("curseforge://") { UseShellExecute = true });
             }
             catch (Exception e)
             {
-                Log.Error("마인크래프트 런처를 열지 못함", e);
-                Render(Mode.NoMcLauncher, "마인크래프트 런처를 열지 못했어요", e.Message);
+                Log.Error("커스포지를 열지 못함", e);
+                try { Process.Start(new ProcessStartInfo("https://www.curseforge.com/download/app") { UseShellExecute = true }); } catch { }
             }
-        }
-
-        bool MinecraftLauncherReady()
-        {
-            if (McProfile.LauncherInstalled()) return true;
-            Render(Mode.NoMcLauncher, "마인크래프트 공식 런처를 찾지 못했어요", "마인크래프트 런처를 설치하고 한 번 켠 뒤 다시 확인을 눌러 주세요.");
-            return false;
-        }
-
-        void OnGameStarted()
-        {
-            if (IsVisible) HideToTray();
-        }
-
-        async void OnGameExited(DateTime startedAt)
-        {
-            ShowFromTray();
-            var crash = await Task.Run(() => Reporter.FindCrash(startedAt));
-            if (crash != null)
-            {
-                Log.Info("게임 충돌 기록 발견 — 보냄");
-                var first = crash.Split('\n').FirstOrDefault(l => l.StartsWith("Description:")) ?? "게임이 비정상 종료됨";
-                _ = Reporter.Send("게임 충돌", "게임 충돌: " + first.Replace("Description:", "").Trim(), crash);
-            }
+            HideToTray();
         }
 
         // ───────────────────────── 화면 확인용 (자동 빌드가 상태별 그림을 찍음)
-        public IEnumerable<(string name, Action setup)> DemoStates(List<NoteEntry> list)
+        public IEnumerable<Tuple<string, Action>> DemoStates(List<NoteEntry> list)
         {
             notes = list;
             var latest = list.Count > 0 ? list[0].Version : "0.067";
             var prev = list.Count > 1 ? list[1].Version : "0.066";
-            var fake = new Manifest { Version = latest, NeoForge = "21.1.219", Mod = new FileEntry { File = "encroach-" + latest + ".jar" } };
+            var fake = new Manifest { Version = latest, NeoForge = "21.1.268", Mod = new FileEntry { File = "encroach-" + latest + ".jar" } };
             Action common = () => { manifest = fake; ShowNotices(null); ShowNotes(); reportText.Text = ""; };
-            yield return ("1_준비됨", () => { check = new CheckResult { Manifest = fake, InstalledVersion = latest }; common(); Render(Mode.Ready); });
-            yield return ("2_업데이트", () => { check = new CheckResult { Manifest = fake, InstalledVersion = prev }; check.NeedFiles.Add(fake.Mod); common(); Render(Mode.Update); });
-            yield return ("3_처음_설치", () => { check = new CheckResult { Manifest = fake }; check.NeedNeoForge = true; common(); Render(Mode.FirstInstall); });
-            yield return ("4_받는_중", () => { check = new CheckResult { Manifest = fake, InstalledVersion = prev }; check.NeedFiles.Add(fake.Mod); common(); Render(Mode.Working); SetSteps(0); SetBar(0.47 * 0.8, "받는 중 · 잠식"); });
-            yield return ("5_오류", () => { check = new CheckResult { Manifest = fake, InstalledVersion = prev }; check.NeedFiles.Add(fake.Mod); common();
+            var fakeState = new State { InstancePath = "X", InstanceName = "포식", Version = latest };
+            yield return Tuple.Create<string, Action>("1_준비됨", () => { state = fakeState; check = new CheckResult { Manifest = fake, State = fakeState }; common(); Render(Mode.Ready); });
+            yield return Tuple.Create<string, Action>("2_업데이트", () => { var s = new State { InstancePath = "X", InstanceName = "포식", Version = prev }; state = s; check = new CheckResult { Manifest = fake, State = s }; check.NeedFiles.Add(fake.Mod); common(); Render(Mode.Update); });
+            yield return Tuple.Create<string, Action>("3_설치_필요", () => { var s = new State { InstancePath = "X", InstanceName = "포식" }; state = s; check = new CheckResult { Manifest = fake, State = s }; check.NeedFiles.Add(fake.Mod); common(); Render(Mode.InstallNeeded); });
+            yield return Tuple.Create<string, Action>("4_받는_중", () => { var s = new State { InstancePath = "X", InstanceName = "포식", Version = prev }; state = s; check = new CheckResult { Manifest = fake, State = s }; common(); Render(Mode.Working); SetSteps(0); SetBar(0.47 * 0.75, "받는 중 · 잠식"); });
+            yield return Tuple.Create<string, Action>("5_오류", () => { var s = new State { InstancePath = "X", InstanceName = "포식", Version = prev }; state = s; check = new CheckResult { Manifest = fake, State = s }; common();
                 reportText.Text = "오류 기록을 개발자에게 자동으로 보냈어요 · 접수 번호 #12 · 개인 정보(PC 사용자 이름 등)는 가리고 보냄";
-                Render(Mode.Error, "파일을 받지 못했어요 (404) — encroach-" + latest + ".jar", "설치된 버전 " + prev + "은 그대로 남아 있어요. 다시 시도해 주세요."); SetSteps(0); });
-            yield return ("6_공식런처_없음", () => { check = new CheckResult { Manifest = fake, InstalledVersion = latest }; common(); Render(Mode.NoMcLauncher, "마인크래프트 공식 런처를 찾지 못했어요", "마인크래프트 런처를 설치하고 한 번 켠 뒤 다시 확인을 눌러 주세요."); });
-            yield return ("7_공지_예시", () => { check = new CheckResult { Manifest = fake, InstalledVersion = latest }; common(); ShowNotices(new List<Notice> { new Notice { Title = "(화면 확인용 예시 — 실제 공지 아님)", Body = "공지 칸에 글이 있으면 이렇게 보여요." } }); Render(Mode.Ready); });
+                Render(Mode.Error, "모드 파일을 넣지 못했어요 — 게임·커스포지를 끄고 다시 시도해 주세요", "설치된 버전 " + prev + "은 그대로 남아 있어요. 다시 시도해 주세요."); SetSteps(0); });
+            yield return Tuple.Create<string, Action>("6_커스포지_설정", () => {
+                instances = new List<CfInstance> {
+                    new CfInstance { Name = "포식", GameVersion = "1.21.1", Loader = "neoforge-21.1.268", LoaderVersion = "21.1.268", Path = "X" },
+                    new CfInstance { Name = "Escape from MC", GameVersion = "1.20.1", Loader = "forge-47.2.0", LoaderVersion = "47.2.0", Path = "Y" },
+                };
+                cfDir = @"C:\Users\<사용자>\curseforge\minecraft\Instances"; setupFolder.Text = cfDir; FillInstanceList(); Render(Mode.CfSetup); });
+            yield return Tuple.Create<string, Action>("7_공지_예시", () => { state = fakeState; check = new CheckResult { Manifest = fake, State = fakeState }; manifest = fake; ShowNotes(); ShowNotices(new List<Notice> { new Notice { Title = "(화면 확인용 예시 — 실제 공지 아님)", Body = "공지 칸에 글이 있으면 이렇게 보여요." } }); Render(Mode.Ready); });
         }
 
         // ───────────────────────── 알림 영역 · 창
         void SetupTray()
         {
             tray = new WinForms.NotifyIcon();
-            try
-            {
-                var s = Application.GetResourceStream(new Uri("pack://application:,,,/assets/icon.ico")).Stream;
-                tray.Icon = new System.Drawing.Icon(s);
-            }
+            try { tray.Icon = new System.Drawing.Icon(Application.GetResourceStream(new Uri("pack://application:,,,/assets/icon.ico")).Stream); }
             catch { tray.Icon = System.Drawing.SystemIcons.Application; }
             var menu = new WinForms.ContextMenuStrip();
-            var head = new WinForms.ToolStripMenuItem("잠식 런처") { Enabled = false };
+            menu.Items.Add(new WinForms.ToolStripMenuItem("잠식 런처") { Enabled = false });
             trayVersion = new WinForms.ToolStripMenuItem("설치된 버전 -") { Enabled = false };
-            menu.Items.Add(head); menu.Items.Add(trayVersion); menu.Items.Add(new WinForms.ToolStripSeparator());
+            menu.Items.Add(trayVersion); menu.Items.Add(new WinForms.ToolStripSeparator());
             menu.Items.Add("잠식 런처 열기", null, (s, e) => ShowFromTray());
             menu.Items.Add("완전히 종료", null, (s, e) => Program.RequestExit());
             tray.ContextMenuStrip = menu;
@@ -630,7 +761,7 @@ namespace Encroach.Launcher
         void UpdateTrayText()
         {
             if (tray == null) return;
-            var v = check?.InstalledVersion ?? State.Load().Version ?? "-";
+            var v = (state != null ? state.Version : null) ?? "-";
             tray.Text = "잠식 런처 · 설치된 버전 " + v;
             if (trayVersion != null) trayVersion.Text = "설치된 버전 " + v;
         }
@@ -648,7 +779,7 @@ namespace Encroach.Launcher
             Show();
             if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
             Activate(); Topmost = true; Topmost = false;
-            if (!working && !watcher.Running && (mode == Mode.Ready || mode == Mode.Offline || mode == Mode.Update)) await Refresh();
+            if (!working && (mode == Mode.Ready || mode == Mode.Offline || mode == Mode.Update)) await Refresh();
         }
 
         protected override void OnClosing(System.ComponentModel.CancelEventArgs e)
