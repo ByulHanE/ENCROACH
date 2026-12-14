@@ -1,7 +1,7 @@
 {
   "_설명": "외부 모드 고정 목록 — 사용자가 업데이트를 정하기 전에는 이 버전만 공식 배포처에서 받음. 2026-12-14 사용자 mods 폴더 기준 (.disabled 제외).",
   "minecraft": "1.21.1",
-  "neoforge": "21.1.219",
+  "neoforge": "21.1.268",
   "mods": [
     {
       "name": "Architectury API",
