@@ -22,7 +22,10 @@
     {
       "name": "Curios API",
       "file": "curios-neoforge-9.6.0-1.21.1.jar",
-      "version": "9.6.0"
+      "version": "9.6.0",
+      "mr_slugs": [
+        "curios"
+      ]
     },
     {
       "name": "GeckoLib",
@@ -44,6 +47,10 @@
       "file": "LivingWind-NeoForge-1.21.1-v1.4.2.jar",
       "version": "1.4.2",
       "cf_slugs": [
+        "1743716",
+        "living-wind"
+      ],
+      "mr_slugs": [
         "living-wind",
         "livingwind"
       ]
@@ -83,7 +90,13 @@
       "file": "tacz_dynamic_bulletholes-1.21.1-neoforge-1.2.0.jar",
       "version": "1.2.0",
       "cf_slugs": [
-        "tacz-dynamic-bulletholes"
+        "tacz-dynamic-bulletholes",
+        "dynamic-bulletholes"
+      ],
+      "mr_slugs": [
+        "tacz-dynamic-bulletholes",
+        "dynamic-bulletholes",
+        "tacz-bulletholes"
       ]
     },
     {
@@ -91,8 +104,11 @@
       "file": "taczaccel-omni-1.3.6.jar",
       "version": "1.3.6",
       "cf_slugs": [
-        "taczaccel",
-        "tacz-accel"
+        "tacza"
+      ],
+      "mr_slugs": [
+        "tacza",
+        "ItBozuE9"
       ]
     },
     {
@@ -109,7 +125,10 @@
     {
       "name": "YetAnotherConfigLib v3",
       "file": "yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar",
-      "version": "3.8.2"
+      "version": "3.8.2",
+      "mr_slugs": [
+        "yacl"
+      ]
     },
     {
       "name": "ZeroContact",

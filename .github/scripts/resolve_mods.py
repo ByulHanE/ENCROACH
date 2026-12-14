@@ -16,6 +16,10 @@ for m in lock['mods']:
         hits = get(f"https://api.modrinth.com/v2/search?query={q}&facets={facets}&limit=8")['hits']
     except Exception as e:
         hits = []; print('search fail', m['name'], e)
+    hits = [{'project_id': x, 'slug': x} for x in m.get('mr_slugs', [])] + hits
+    q2 = urllib.parse.quote(m['file'].split('-')[0].replace('_', ' '))
+    try: hits += get(f"https://api.modrinth.com/v2/search?query={q2}&limit=8")['hits']
+    except Exception: pass
     for h in hits:
         try: vers = get(f"https://api.modrinth.com/v2/project/{h['project_id']}/version")
         except Exception: continue
@@ -28,7 +32,7 @@ for m in lock['mods']:
     if not found:
         slugs = [re.sub(r'[^a-z0-9]+', '-', m['name'].lower()).strip('-')] + m.get('cf_slugs', [])
         for s in slugs:
-            try: d = get(f"https://api.cfwidget.com/minecraft/mc-mods/{s}")
+            try: d = get(f"https://api.cfwidget.com/{s}" if s.isdigit() else f"https://api.cfwidget.com/minecraft/mc-mods/{s}")
             except Exception as e: print('cf fail', s, e); continue
             for f in d.get('files', []):
                 if f.get('name') == m['file']:
