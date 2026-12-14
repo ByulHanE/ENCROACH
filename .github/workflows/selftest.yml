@@ -1,0 +1,20 @@
+# 깨끗한 Windows 에서 지금 공개된 릴리스로 처음부터 설치해 봄 (빌드 없이)
+name: 설치 시험
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/selftest.yml']
+jobs:
+  selftest:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: 공개 릴리스에서 런처 받기
+        shell: pwsh
+        run: Invoke-WebRequest https://github.com/${{ github.repository }}/releases/latest/download/EncroachLauncher.exe -OutFile EncroachLauncher.exe
+      - name: 설치 시험
+        shell: pwsh
+        run: |
+          $p = Start-Process ./EncroachLauncher.exe -ArgumentList '--selftest', "`"$PWD\selftest.txt`"" -Wait -PassThru
+          Get-Content selftest.txt -Encoding utf8
+          exit $p.ExitCode
