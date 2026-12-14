@@ -108,8 +108,8 @@ jobs:
         run: |
           VER=$(python3 .github/scripts/version.py)
           echo "VER=$VER" >> $GITHUB_ENV
-          cp launcher/notices.json dist/release/notices.json 2>/dev/null || echo '[]' > dist/release/notices.json
           python3 .github/scripts/make_release.py "$VER"
+          cp launcher/notices.json dist/release/notices.json 2>/dev/null || echo '[]' > dist/release/notices.json
       - name: manifest 서명 (보험장치)
         env:
           SIGN_KEY: ${{ secrets.ENCROACH_SIGN_KEY }}
