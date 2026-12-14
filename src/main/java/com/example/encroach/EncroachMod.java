@@ -32,7 +32,6 @@ public class EncroachMod {
         container.registerConfig(ModConfig.Type.COMMON, EncroachConfig.SPEC);
         container.registerConfig(ModConfig.Type.COMMON, ContaminationConfig.SPEC, "encroach-contamination.toml");
         container.registerConfig(ModConfig.Type.COMMON, SeaConfig.SPEC, "encroach-sea.toml");
-        container.registerConfig(ModConfig.Type.COMMON, com.example.encroach.water.WaterConfig.SPEC, "encroach-water.toml");   // 유한한 물 (12/10 · 70)
         container.registerConfig(ModConfig.Type.COMMON, BossConfig.SPEC, "encroach-boss.toml");
         container.registerConfig(ModConfig.Type.COMMON, com.example.encroach.quarantine.QuarantineConfig.SPEC, "encroach-quarantine.toml");
         container.registerConfig(ModConfig.Type.COMMON, com.example.encroach.entity.npc.NpcConfig.SPEC, "encroach-npc.toml");
@@ -87,7 +86,6 @@ public class EncroachMod {
             catch (ClassNotFoundException ignored) {}
             catch (Exception e) { throw new RuntimeException("[잠식] Create 기계 연동 실패", e); }
         }
-        com.example.encroach.water.FiniteWater.init();                       // 유한한 물: 흘러내림 · 수면 맞춤 · 바다 다시 차오름 · 무한 물 없음 (12/10 · 70)
         com.example.encroach.entity.npc.NpcMind.init();                    // 사람 NPC 사기: 죽음 · 처치 (12/11)
         com.example.encroach.quarantine.Blockade.init();                     // 방역 봉쇄선: 라디오 예보 → 검문소 · 검문 (12/11, 포자 폭풍 대신)
         com.example.encroach.crow.CrowMod.init(modBus);                     // 갱단 2 까마귀 우편: 표식 블록 · 만남 · 거래 대화 (12/11)

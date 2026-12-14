@@ -5,9 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "VillagerHostilesSensorMixin",
-    "MaxHealthCapMixin",
-    "FlowingFluidMixin",
-    "LiquidBlockMixin"
+    "MaxHealthCapMixin"
   ],
   "injectors": {
     "defaultRequire": 1

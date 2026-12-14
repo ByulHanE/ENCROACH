@@ -190,7 +190,6 @@ public final class SurvivalEvents {
         BlockHitResult hit = p.level().clip(new ClipContext(eye, end, ClipContext.Block.OUTLINE, ClipContext.Fluid.SOURCE_ONLY, p));
         if (hit.getType() != HitResult.Type.BLOCK || !p.level().getFluidState(hit.getBlockPos()).is(FluidTags.WATER)) return;
         s.drinkCooldown = SurvivalConfig.HY_SOURCE_COOLDOWN.get();
-        com.example.encroach.water.FiniteWater.take(p.level(), hit.getBlockPos(), 1);   // 유한한 물: 한 모금 = 1칸 (12/10 · 70)
         Survival.addHydration(s, (float) (double) SurvivalConfig.HY_SOURCE_AMOUNT.get());
         ServerLevel sl = p.serverLevel();
         sl.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.GENERIC_DRINK, SoundSource.PLAYERS, 0.6F, 0.9F + sl.random.nextFloat() * 0.2F);

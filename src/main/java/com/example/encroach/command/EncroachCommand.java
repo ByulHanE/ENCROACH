@@ -19,14 +19,6 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
  * /encroach map clear     확보한 지역 지도를 모두 지움
  */
 public final class EncroachCommand {
-    /** /encroach water settle (12/10 · 73) */
-    private static int settle(net.minecraft.commands.CommandSourceStack src, int r) {
-        if (!com.example.encroach.water.FiniteWater.on()) { src.sendFailure(Component.translatable("message.encroach.water.status_off")); return 0; }
-        int n = com.example.encroach.water.FiniteWater.settle(src.getLevel(), net.minecraft.core.BlockPos.containing(src.getPosition()), r);
-        src.sendSuccess(() -> Component.translatable("message.encroach.water.settle", n, r), true);
-        return n;
-    }
-
     public static void register(RegisterCommandsEvent e) {
         e.getDispatcher().register(Commands.literal("encroach").requires(s -> s.hasPermission(2))
                 .then(Commands.literal("contaminate").executes(c -> {                // 시험용: 내 음식 1~3칸을 오염
@@ -58,14 +50,6 @@ public final class EncroachCommand {
                             var ps = net.minecraft.commands.arguments.EntityArgument.getPlayers(c, "targets");
                             for (var pl : ps) com.example.encroach.core.SpawnChoice.open(pl);
                             c.getSource().sendSuccess(() -> Component.literal("Spawn map opened: " + ps.size()), true); return ps.size(); })))
-                .then(Commands.literal("water")                                      // 유한한 물 켜기 · 끄기 · 상태 (12/10 · 72) — encroach-water.toml 에 저장
-                        .executes(c -> { boolean on = com.example.encroach.water.FiniteWater.on();
-                            c.getSource().sendSuccess(() -> Component.translatable(on ? "message.encroach.water.status_on" : "message.encroach.water.status_off"), false); return on ? 1 : 0; })
-                        .then(Commands.literal("on").executes(c -> com.example.encroach.water.FiniteWater.toggle(c.getSource(), true)))
-                        .then(Commands.literal("off").executes(c -> com.example.encroach.water.FiniteWater.toggle(c.getSource(), false)))
-                        .then(Commands.literal("settle")                             // 멈춰 있는 물 깨우기 (12/10 · 73)
-                                .executes(c -> settle(c.getSource(), 32))
-                                .then(Commands.argument("radius", IntegerArgumentType.integer(1, 96)).executes(c -> settle(c.getSource(), IntegerArgumentType.getInteger(c, "radius"))))))
                 .then(Commands.literal("supply")                                     // 보급 이벤트 (12/9 · 63): 바로 부르기 · 취소 (시험용)
                         .then(Commands.literal("now").executes(c -> {
                             var sl = c.getSource().getServer().overworld();

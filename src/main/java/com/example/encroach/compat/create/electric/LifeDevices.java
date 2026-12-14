@@ -80,23 +80,19 @@ public final class LifeDevices {
         };
     }
 
-    /** 옆(여섯 면)에 물 수원 · 아래 물 가마솥이 있나 */
+    /** 옆(여섯 면)에 물 원천 · 아래 물 가마솥이 있나 */
     static boolean waterNear(Level l, BlockPos p) {
-        for (Direction d : Direction.values()) if (com.example.encroach.water.FiniteWater.has(l, p.relative(d), 3)) return true;   // 유한한 물: 3칸 이상 (12/10 · 70)
+        for (Direction d : Direction.values()) {
+            var fs = l.getFluidState(p.relative(d));
+            if (fs.is(FluidTags.WATER) && fs.isSource()) return true;
+        }
         return l.getBlockState(p.below()).is(Blocks.WATER_CAULDRON);
-    }
-    /** 정수 한 번에 쓰는 물: 옆 물에서 2~3칸 덜어 냄, 없으면 아래 물 가마솥 한 단계 (12/10 · 70) */
-    static void drawWater(Level l, BlockPos p) {
-        for (Direction d : Direction.values())
-            if (com.example.encroach.water.FiniteWater.has(l, p.relative(d), 3)) { com.example.encroach.water.FiniteWater.take(l, p.relative(d), l.random.nextInt(3) == 0 ? 2 : 3); return; }
-        BlockState c = l.getBlockState(p.below());
-        if (c.is(Blocks.WATER_CAULDRON)) net.minecraft.world.level.block.LayeredCauldronBlock.lowerFillLevel(c, l, p.below());
     }
 
     private static boolean purifier(DeviceBE be, Level l, boolean lit) {
         if (be.tank >= PURIFIER_MAX || !waterNear(l, be.getBlockPos())) { be.work = 0; return false; }
         if (!be.keep(8, lit)) return false;
-        if (++be.work >= 100) { be.work = 0; be.tank++; drawWater(l, be.getBlockPos()); be.changed(); l.playSound(null, be.getBlockPos(), SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 0.3F, 1.6F); }
+        if (++be.work >= 100) { be.work = 0; be.tank++; be.changed(); l.playSound(null, be.getBlockPos(), SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 0.3F, 1.6F); }
         return true;
     }
 

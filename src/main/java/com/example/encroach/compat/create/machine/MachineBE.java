@@ -252,15 +252,12 @@ public class MachineBE extends KineticBlockEntity implements MenuProvider, com.e
         BlockPos back = worldPosition.relative(f.getOpposite()), front = worldPosition.relative(f);
         IFluidHandler src = level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK, back, f);
         IFluidHandler dst = level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK, front, f.getOpposite());
-        boolean waterSrc = src == null && com.example.encroach.water.FiniteWater.has(level, back, 2) && level.getFluidState(back).getType().isSame(net.minecraft.world.level.material.Fluids.WATER);   // 유한한 물: 2칸(250 mB) 이상 (12/10 · 70)
+        boolean waterSrc = src == null && level.getFluidState(back).isSourceOfType(net.minecraft.world.level.material.Fluids.WATER);
         pumpWork = (tank.getFluidAmount() < kind.fluid && (src != null || waterSrc)) || (dst != null && !tank.isEmpty());
         if (!run) return false;
         boolean moved = false;
         if (src != null) moved |= !FluidUtil.tryFluidTransfer(tank, src, 250, true).isEmpty();
-        else if (waterSrc && tank.fill(new FluidStack(net.minecraft.world.level.material.Fluids.WATER, 250), IFluidHandler.FluidAction.SIMULATE) >= 250) {   // 유한한 물: 250 mB = 2칸을 덜어 냄 (12/10 · 70)
-            com.example.encroach.water.FiniteWater.take(level, back, 2);
-            moved |= tank.fill(new FluidStack(net.minecraft.world.level.material.Fluids.WATER, 250), IFluidHandler.FluidAction.EXECUTE) > 0;
-        }
+        else if (waterSrc) moved |= tank.fill(new FluidStack(net.minecraft.world.level.material.Fluids.WATER, 250), IFluidHandler.FluidAction.EXECUTE) > 0;   // 물은 원천을 안 없앰 (무한)
         if (dst != null) moved |= !FluidUtil.tryFluidTransfer(dst, tank, 250, true).isEmpty();
         return moved;
     }

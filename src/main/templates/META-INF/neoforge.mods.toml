@@ -17,8 +17,6 @@ config="${mod_id}.mixins.json"
 [[mixins]]
 config="${mod_id}.tacz.mixins.json"
 
-[[mixins]]
-config="${mod_id}.create.mixins.json"
 
 [[dependencies.${mod_id}]]
     modId="neoforge"
@@ -50,10 +48,3 @@ config="${mod_id}.create.mixins.json"
     ordering="AFTER"
     side="BOTH"
 
-# Create 보다 뒤에 읽힘 → 잠식의 data/create/tags/fluid/bottomless/allow.json(물 빼기)이 Create 것을 덮어씀 (유한한 물, 12/10 · 70)
-[[dependencies.${mod_id}]]
-    modId="create"
-    type="optional"
-    versionRange="[6.0,)"
-    ordering="AFTER"
-    side="BOTH"

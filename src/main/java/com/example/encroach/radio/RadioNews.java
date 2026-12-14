@@ -2,7 +2,6 @@ package com.example.encroach.radio;
 
 import com.example.encroach.compat.create.electric.DeviceBE;
 import com.example.encroach.core.RedMoon;
-import com.example.encroach.water.FiniteWater;
 import com.example.encroach.world.city.CityPlan;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -86,8 +85,6 @@ public final class RadioNews {
             BlockPos cm = com.example.encroach.crow.CrowMod.freshMark(l.getServer(), c);
             if (cm != null) add(ids, msgs, w, 11, Component.translatable("news.encroach.crow", Component.translatable("dlg.encroach.dir." + com.example.encroach.crow.CrowMod.dir(cm.getX() - c.getX(), cm.getZ() - c.getZ()))).withStyle(ChatFormatting.DARK_GRAY), 4);
         } catch (RuntimeException ignored) { }
-        // ---- 식수
-        if (FiniteWater.on()) add(ids, msgs, w, 10, Component.translatable("news.encroach.water").withStyle(ChatFormatting.AQUA), 1);
         // ---- 사연 · 수칙 · 음악
         for (int i = 1; i <= STORIES; i++) add(ids, msgs, w, 100 + i, Component.translatable("news.encroach.story." + i).withStyle(ChatFormatting.GRAY), 1);
         int total = 0;
