@@ -357,7 +357,7 @@ namespace Encroach.Launcher
             secondary.Visibility = V(m != Mode.Ready);
             Grid.SetColumnSpan(primary, m == Mode.Ready ? 3 : 1);
             primary.IsEnabled = true; secondary.IsEnabled = true; secondary.Primary = false;
-            barWrap.Visibility = V(m != Mode.NoMcLauncher && m != Mode.Offline);
+            barWrap.Visibility = V(m != Mode.NoMcLauncher && m != Mode.Offline && m != Mode.Error);
             hint.Text = "";
             statusDot.Fill = Ui.Accent; statusText.Foreground = Ui.StatusRed;
             verInstalled.Text = string.IsNullOrEmpty(inst) ? "없음" : inst;

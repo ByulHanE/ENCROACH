@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -27,10 +28,25 @@ namespace Encroach.Launcher
 
         public static readonly FontFamily Body = new FontFamily("Malgun Gothic, Segoe UI");
         public static readonly FontFamily Display = LoadDisplay();
+        /// <summary>제목 글꼴(Black Han Sans)을 런처 안에서 꺼내 씀. 없으면 맑은 고딕.</summary>
         static FontFamily LoadDisplay()
         {
-            try { return new FontFamily(new Uri("pack://application:,,,/"), "./assets/fonts/#Black Han Sans, Malgun Gothic"); }
-            catch { return new FontFamily("Malgun Gothic"); }
+            try
+            {
+                var asm = typeof(Ui).Assembly;
+                var dir = System.IO.Path.Combine(Paths.Data, "fonts");
+                System.IO.Directory.CreateDirectory(dir);
+                var file = System.IO.Path.Combine(dir, "BlackHanSans-Regular.ttf");
+                if (!System.IO.File.Exists(file))
+                {
+                    var info = Application.GetResourceStream(new Uri("/EncroachLauncher;component/assets/fonts/BlackHanSans-Regular.ttf", UriKind.Relative));
+                    using (var f = System.IO.File.Create(file)) info.Stream.CopyTo(f);
+                }
+                var fam = new FontFamily(new Uri(dir.TrimEnd('\\') + "\\"), "./#Black Han Sans, Malgun Gothic");
+                Log.Info("제목 글꼴: " + string.Join(",", Fonts.GetFontFamilies(new Uri(dir.TrimEnd('\\') + "\\")).Select(x => x.Source)));
+                return fam;
+            }
+            catch (Exception e) { Log.Error("제목 글꼴을 불러오지 못함", e); return new FontFamily("Malgun Gothic"); }
         }
 
         public static TextBlock T(string text, double size, Brush fg, FontWeight? w = null, FontFamily font = null)

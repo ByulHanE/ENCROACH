@@ -69,6 +69,7 @@ jobs:
         run: |
           $p = Start-Process launcher/out/EncroachLauncher.exe -ArgumentList '--shots', "`"$PWD\shots`"", "`"$PWD\tools\deliver\history.txt`"" -Wait -PassThru
           Get-ChildItem shots
+          if (Test-Path shots/ok.txt) { Get-Content shots/ok.txt -Encoding utf8 }
           if (Test-Path shots/error.txt) { Get-Content shots/error.txt; exit 1 }
           # 그림을 기록에도 남김 (작업 결과를 바로 못 받는 환경에서 확인용)
           foreach ($f in Get-ChildItem shots/*.png) {

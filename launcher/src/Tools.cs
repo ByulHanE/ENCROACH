@@ -41,7 +41,7 @@ namespace Encroach.Launcher
                     enc.Frames.Add(BitmapFrame.Create(bmp));
                     using (var f = File.Create(Path.Combine(outDir, name + ".png"))) enc.Save(f);
                 }
-                File.WriteAllText(Path.Combine(outDir, "ok.txt"), "ok");
+                File.WriteAllText(Path.Combine(outDir, "ok.txt"), "ok\n" + Log.Tail(20));
                 return 0;
             }
             catch (Exception e)
