@@ -29,7 +29,7 @@ namespace Encroach.Launcher
         public static readonly string ModsKept = Path.Combine(Game, "mods_보관");
         public static readonly string Runtime = Path.Combine(Base, "runtime");
         public static readonly string Data = Path.Combine(Base, "launcher");
-        public static readonly string Temp = Path.Combine(Data, "받는중");
+        public static readonly string Temp = Path.Combine(Data, "download");   // java 에 넘기는 경로라 영문만
         public static readonly string Reports = Path.Combine(Data, "오류_기록");
         public static readonly string State = Path.Combine(Data, "state.json");
         public static readonly string LastManifest = Path.Combine(Data, "manifest.json");

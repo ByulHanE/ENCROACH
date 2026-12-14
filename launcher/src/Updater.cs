@@ -86,6 +86,17 @@ namespace Encroach.Launcher
             var m = c.Manifest;
             Directory.CreateDirectory(Paths.Temp);
 
+            // 런처 새 버전이 있으면 그것부터 바꾸고 다시 켬 (나머지는 새 런처가 이어서)
+            if (c.NeedLauncher)
+            {
+                var exe = Path.Combine(Paths.Temp, "EncroachLauncher.new.exe");
+                Log.Info("런처 새 버전 받기 " + m.LauncherVersion);
+                await Net.Download(m.Launcher.Url, exe, m.Launcher.Sha1, (d, t) => progress(Stage.Download, t > 0 ? (double)d / t : 0, "잠식 런처 " + m.LauncherVersion), ct).ConfigureAwait(false);
+                progress(Stage.Done, 1, "런처를 새 버전으로 바꾸는 중");
+                SelfUpdate.Apply(exe);
+                return;
+            }
+
             // ── 1 받기
             var jobs = new List<(string url, string dest, string sha1, string label)>();
             foreach (var f in c.NeedFiles) jobs.Add((f.Url, Path.Combine(Paths.Temp, f.File), f.Sha1, f.Name));
@@ -102,11 +113,6 @@ namespace Encroach.Launcher
                     jre = Path.Combine(Paths.Temp, "jre21.zip");
                     jobs.Add(("https://api.adoptium.net/v3/binary/latest/21/ga/windows/x64/jre/hotspot/normal/eclipse?project=jdk", jre, null, "Java 21"));
                 }
-            }
-            if (c.NeedLauncher)
-            {
-                newExe = Path.Combine(Paths.Temp, "EncroachLauncher.new.exe");
-                jobs.Add((m.Launcher.Url, newExe, m.Launcher.Sha1, "잠식 런처 " + m.LauncherVersion));
             }
 
             for (int i = 0; i < jobs.Count; i++)
@@ -176,10 +182,12 @@ namespace Encroach.Launcher
 
         static async Task RunInstaller(string java, string installer)
         {
-            var psi = new ProcessStartInfo(java, "-jar \"" + installer + "\" --installClient \"" + Paths.Minecraft + "\"")
+            // 경로에 한글이 있으면 java 가 못 읽을 수 있어서: 설치 파일은 이름만, 대상 폴더는 짧은(8.3) 경로로
+            var target = ShortPath(Paths.Minecraft);
+            var psi = new ProcessStartInfo(ShortPath(java), "-jar \"" + Path.GetFileName(installer) + "\" --installClient \"" + target + "\"")
             {
                 UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true,
-                WorkingDirectory = Paths.Temp, StandardOutputEncoding = Encoding.UTF8, StandardErrorEncoding = Encoding.UTF8,
+                WorkingDirectory = Path.GetDirectoryName(installer), StandardOutputEncoding = Encoding.UTF8, StandardErrorEncoding = Encoding.UTF8,
             };
             var output = new StringBuilder();
             using (var p = new Process { StartInfo = psi })
@@ -192,6 +200,14 @@ namespace Encroach.Launcher
                 Log.Info("NeoForge 설치 출력:" + Environment.NewLine + (text.Length > 6000 ? text.Substring(text.Length - 6000) : text));
                 if (p.ExitCode != 0) throw new LauncherException("NeoForge 설치가 실패했어요 (코드 " + p.ExitCode + ")");
             }
+        }
+
+        [System.Runtime.InteropServices.DllImport("kernel32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+        static extern uint GetShortPathName(string longPath, StringBuilder shortPath, uint size);
+        static string ShortPath(string p)
+        {
+            try { var sb = new StringBuilder(1024); var n = GetShortPathName(p, sb, (uint)sb.Capacity); if (n > 0 && n < sb.Capacity) return sb.ToString(); } catch { }
+            return p;
         }
 
         public static string FindJava()

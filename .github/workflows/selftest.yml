@@ -2,6 +2,9 @@
 name: 설치 시험
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: ['빌드']
+    types: [completed]
   push:
     paths: ['.github/workflows/selftest.yml']
 jobs:
