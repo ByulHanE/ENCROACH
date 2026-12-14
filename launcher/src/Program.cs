@@ -13,11 +13,13 @@ namespace Encroach.Launcher
         public static bool Exiting;
 
         [STAThread]
-        static void Main()
+        static int Main(string[] args)
         {
+            if (args.Length >= 1 && args[0] == "--shots") { Paths.Ensure(); return Tools.Shots(args[1], args[2]); }
+            if (args.Length >= 1 && args[0] == "--selftest") { Paths.Ensure(); return Tools.SelfTest(args[1]); }
             mutex = new Mutex(true, "Encroach.Launcher.Single", out bool first);
             var showEvt = new EventWaitHandle(false, EventResetMode.AutoReset, "Encroach.Launcher.Show");
-            if (!first) { showEvt.Set(); return; }   // 이미 켜져 있으면 그 창을 띄움
+            if (!first) { showEvt.Set(); return 0; }   // 이미 켜져 있으면 그 창을 띄움
 
             System.Net.ServicePointManager.SecurityProtocol = System.Net.SecurityProtocolType.Tls12 | (System.Net.SecurityProtocolType)12288;
             Paths.Ensure();
@@ -46,6 +48,7 @@ namespace Encroach.Launcher
             window.Show();
             app.Run();
             GC.KeepAlive(mutex);
+            return 0;
         }
 
         /// <summary>런처를 완전히 끔 (알림 영역 메뉴 '완전히 종료' · 런처 교체).</summary>

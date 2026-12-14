@@ -41,8 +41,10 @@ namespace Encroach.Launcher
         bool working;
         CancellationTokenSource installCts;
 
-        public MainWindow()
+        readonly bool demo;
+        public MainWindow(bool demo = false)
         {
+            this.demo = demo;
             Title = "잠식 런처";
             Width = 1180; Height = 740; MinWidth = 1000; MinHeight = 660;
             WindowStyle = WindowStyle.None; ResizeMode = ResizeMode.CanMinimize;
@@ -54,6 +56,7 @@ namespace Encroach.Launcher
 
             McProfile.LoadIcon();
             Content = Build();
+            if (demo) return;
             SetupTray();
             watcher.Started += () => Dispatcher.BeginInvoke(new Action(OnGameStarted));
             watcher.Exited += t => Dispatcher.BeginInvoke(new Action(() => OnGameExited(t)));
@@ -581,6 +584,25 @@ namespace Encroach.Launcher
                 var first = crash.Split('\n').FirstOrDefault(l => l.StartsWith("Description:")) ?? "게임이 비정상 종료됨";
                 _ = Reporter.Send("게임 충돌", "게임 충돌: " + first.Replace("Description:", "").Trim(), crash);
             }
+        }
+
+        // ───────────────────────── 화면 확인용 (자동 빌드가 상태별 그림을 찍음)
+        public IEnumerable<(string name, Action setup)> DemoStates(List<NoteEntry> list)
+        {
+            notes = list;
+            var latest = list.Count > 0 ? list[0].Version : "0.067";
+            var prev = list.Count > 1 ? list[1].Version : "0.066";
+            var fake = new Manifest { Version = latest, NeoForge = "21.1.219", Mod = new FileEntry { File = "encroach-" + latest + ".jar" } };
+            Action common = () => { manifest = fake; ShowNotices(null); ShowNotes(); reportText.Text = ""; };
+            yield return ("1_준비됨", () => { check = new CheckResult { Manifest = fake, InstalledVersion = latest }; common(); Render(Mode.Ready); });
+            yield return ("2_업데이트", () => { check = new CheckResult { Manifest = fake, InstalledVersion = prev }; check.NeedFiles.Add(fake.Mod); common(); Render(Mode.Update); });
+            yield return ("3_처음_설치", () => { check = new CheckResult { Manifest = fake }; check.NeedNeoForge = true; common(); Render(Mode.FirstInstall); });
+            yield return ("4_받는_중", () => { check = new CheckResult { Manifest = fake, InstalledVersion = prev }; check.NeedFiles.Add(fake.Mod); common(); Render(Mode.Working); SetSteps(0); SetBar(0.47 * 0.8, "받는 중 · 잠식"); });
+            yield return ("5_오류", () => { check = new CheckResult { Manifest = fake, InstalledVersion = prev }; check.NeedFiles.Add(fake.Mod); common();
+                reportText.Text = "오류 기록을 개발자에게 자동으로 보냈어요 · 접수 번호 #12 · 개인 정보(PC 사용자 이름 등)는 가리고 보냄";
+                Render(Mode.Error, "파일을 받지 못했어요 (404) — encroach-" + latest + ".jar", "설치된 버전 " + prev + "은 그대로 남아 있어요. 다시 시도해 주세요."); SetSteps(0); });
+            yield return ("6_공식런처_없음", () => { check = new CheckResult { Manifest = fake, InstalledVersion = latest }; common(); Render(Mode.NoMcLauncher, "마인크래프트 공식 런처를 찾지 못했어요", "마인크래프트 런처를 설치하고 한 번 켠 뒤 다시 확인을 눌러 주세요."); });
+            yield return ("7_공지_예시", () => { check = new CheckResult { Manifest = fake, InstalledVersion = latest }; common(); ShowNotices(new List<Notice> { new Notice { Title = "(화면 확인용 예시 — 실제 공지 아님)", Body = "공지 칸에 글이 있으면 이렇게 보여요." } }); Render(Mode.Ready); });
         }
 
         // ───────────────────────── 알림 영역 · 창

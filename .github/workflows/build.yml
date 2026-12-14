@@ -64,6 +64,17 @@ jobs:
           name: launcher
           path: launcher/out/EncroachLauncher.exe
           retention-days: 30
+      - name: 화면 그림 찍기 (상태별)
+        shell: pwsh
+        run: |
+          $p = Start-Process launcher/out/EncroachLauncher.exe -ArgumentList '--shots', "`"$PWD\shots`"", "`"$PWD\tools\deliver\history.txt`"" -Wait -PassThru
+          Get-ChildItem shots
+          if (Test-Path shots/error.txt) { Get-Content shots/error.txt; exit 1 }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: launcher-shots
+          path: shots/*.png
+          retention-days: 14
 
   release:
     needs: [mod, launcher]
@@ -97,3 +108,21 @@ jobs:
             gh release create "$TAG" --target "$GITHUB_SHA" --title "버전 $VER 업데이트" --notes-file dist/notes.md --latest
           fi
           gh release upload "$TAG" dist/release/* --clobber
+
+  # 깨끗한 Windows 에서 실제 배포 파일로 설치해 봄 (저장소가 공개여야 받을 수 있음)
+  selftest:
+    needs: release
+    runs-on: windows-latest
+    continue-on-error: true
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: launcher
+          path: dist
+      - name: 설치 시험
+        shell: pwsh
+        run: |
+          $p = Start-Process dist/EncroachLauncher.exe -ArgumentList '--selftest', "`"$PWD\selftest.txt`"" -Wait -PassThru
+          Get-Content selftest.txt -Encoding utf8
+          exit $p.ExitCode
