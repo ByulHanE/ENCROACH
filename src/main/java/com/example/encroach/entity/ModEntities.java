@@ -90,6 +90,7 @@ public final class ModEntities {
     /** [예정 — 프롬프트 · 모델 미제작] 2-4 H 가축 감염 재탄생 — 감염 양 · 소 · 돼지 · 닭 (자리만: 임시 큐브 모델) */
     public static final DeferredHolder<EntityType<?>, EntityType<com.example.encroach.entity.infected.land.InfectedLivestockEntity>> INFECTED_SHEEP = livestock("infected_sheep", 0.9f, 1.47f);
     public static final DeferredHolder<EntityType<?>, EntityType<com.example.encroach.entity.infected.land.InfectedLivestockEntity>> INFECTED_COW = livestock("infected_cow", 0.9f, 1.6f);
+    public static final DeferredHolder<EntityType<?>, EntityType<com.example.encroach.entity.infected.land.InfectedLivestockEntity>> INFECTED_HOG = livestock("infected_hog", 0.9f, 1.15f);
     /** 토르크 트리아스: 진흙 갑옷을 두른 거대한 감염 멧돼지 (중급 엘리트 돌격병) — 가축 재탄생으로도 생김 */
     public static final DeferredHolder<EntityType<?>, EntityType<com.example.encroach.entity.infected.land.InfectedPigEntity>> INFECTED_PIG = ENTITIES.register("infected_pig",
             () -> EntityType.Builder.of(com.example.encroach.entity.infected.land.InfectedPigEntity::new, MobCategory.MONSTER).sized(1.8f, 1.7f).eyeHeight(1.0f).clientTrackingRange(10).build("infected_pig"));
@@ -304,7 +305,7 @@ public final class ModEntities {
         e.put(INFECTED_SPIDER.get(), com.example.encroach.entity.infected.land.InfectedSpiderEntity.createAttributes().build());
         e.put(INFECTED_PIG.get(), com.example.encroach.entity.infected.land.InfectedPigEntity.createAttributes().build());
         e.put(SPORE_DRIFTER.get(), com.example.encroach.entity.infected.SporeDrifterEntity.createAttributes().build());
-        for (var lv : java.util.List.of(INFECTED_SHEEP, INFECTED_COW))
+        for (var lv : java.util.List.of(INFECTED_SHEEP, INFECTED_COW, INFECTED_HOG))
             e.put(lv.get(), com.example.encroach.entity.infected.land.InfectedLivestockEntity.createAttributes().build());
         e.put(BILE_PORTER.get(), com.example.encroach.entity.infected.land.BilePorterEntity.createAttributes().build());
         e.put(CORPSE_GLUTTON.get(), com.example.encroach.entity.infected.land.CorpseGluttonEntity.createAttributes().build());

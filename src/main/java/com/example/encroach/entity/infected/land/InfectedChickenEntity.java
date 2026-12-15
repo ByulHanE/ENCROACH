@@ -367,7 +367,7 @@ public class InfectedChickenEntity extends LandInfected implements InfectedChick
         this.playSound(SoundEvents.CHICKEN_HURT, 1.6F, 0.4F);
         double R = CockatriceConfig.ALARM_R.get();
         for (Mob m : this.level().getEntitiesOfClass(Mob.class, this.getBoundingBox().inflate(R), m -> m != this && m.isAlive()
-                && (m instanceof InfectedChickenEntity || m.getType() == ModEntities.INFECTED_SHEEP.get() || m.getType() == ModEntities.INFECTED_COW.get() || m.getType() == ModEntities.INFECTED_PIG.get()))) {
+                && (m instanceof InfectedChickenEntity || m.getType() == ModEntities.INFECTED_SHEEP.get() || m.getType() == ModEntities.INFECTED_COW.get() || m.getType() == ModEntities.INFECTED_PIG.get() || m.getType() == ModEntities.INFECTED_HOG.get()))) {
             if (m.getTarget() == null && t != null) m.setTarget(t);
             m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 200, 0));
         }

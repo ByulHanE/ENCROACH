@@ -13,8 +13,8 @@ import net.minecraft.world.level.Level;
  * 2-4 H '가축 감염 재탄생' 이 이 몹으로 되살림. 몹별 수치 · 공격 · 모델은 그 몹 작업 때 정함 —
  * 지금은 자리만: 임시 큐브 모델 · 빈 텍스처, 기본 물기(LandInfected 공통 공격 동작) 하나.
  */
-public class InfectedLivestockEntity extends LandInfected implements InfectedCowAnimated, InfectedSheepAnimated {
-    // 감염 소 · 양 공용 애니메이션 상태 (두 인터페이스 메서드명이 같아 한 벌로 둘 다 충족)
+public class InfectedLivestockEntity extends LandInfected implements InfectedCowAnimated, InfectedSheepAnimated, InfectedHogAnimated {
+    // 감염 소 · 양 · 돼지 공용 애니메이션 상태 (세 인터페이스 메서드명이 같아 한 벌로 모두 충족)
     private final AnimationState idleState = new AnimationState();
     private final AnimationState aggroState = new AnimationState();
     private final AnimationState attackState = new AnimationState();

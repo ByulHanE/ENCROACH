@@ -219,7 +219,7 @@ public final class AiReact {
             it.remove();
             EntityType<? extends Mob> type = switch (r.kind()) {
                 case 0 -> ModEntities.INFECTED_SHEEP.get(); case 1 -> ModEntities.INFECTED_COW.get();
-                case 2 -> ModEntities.INFECTED_PIG.get(); default -> ModEntities.INFECTED_CHICKEN.get();
+                case 2 -> ModEntities.INFECTED_HOG.get(); default -> ModEntities.INFECTED_CHICKEN.get();
             };
             Mob m = type.create(l);
             if (m == null) continue;

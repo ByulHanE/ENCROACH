@@ -105,6 +105,7 @@ public final class EncroachClient {
         event.registerLayerDefinition(com.example.encroach.client.model.InfectedPigModel.LAYER_LOCATION, MobLod.split(com.example.encroach.client.model.InfectedPigModel::createBodyLayer));
         event.registerLayerDefinition(com.example.encroach.client.model.InfectedCowModel.LAYER_LOCATION, MobLod.split(com.example.encroach.client.model.InfectedCowModel::createBodyLayer));
         event.registerLayerDefinition(com.example.encroach.client.model.InfectedSheepModel.LAYER_LOCATION, MobLod.split(com.example.encroach.client.model.InfectedSheepModel::createBodyLayer));
+        event.registerLayerDefinition(com.example.encroach.client.model.InfectedHogModel.LAYER_LOCATION, MobLod.split(com.example.encroach.client.model.InfectedHogModel::createBodyLayer));
         event.registerLayerDefinition(com.example.encroach.client.model.InfectedChickenModel.LAYER_LOCATION, MobLod.split(com.example.encroach.client.model.InfectedChickenModel::createBodyLayer));
         event.registerLayerDefinition(com.example.encroach.client.model.CockatriceEggModel.LAYER_LOCATION, MobLod.split(com.example.encroach.client.model.CockatriceEggModel::createBodyLayer));
         event.registerLayerDefinition(com.example.encroach.client.model.TsuchikorobiModel.LAYER_LOCATION, MobLod.split(com.example.encroach.client.model.TsuchikorobiModel::createBodyLayer));
@@ -164,6 +165,7 @@ public final class EncroachClient {
         // [자리만] 감염 양 · 소 · 돼지 · 닭 — 임시 큐브 (모델 · 그림 미제작)
         event.registerEntityRenderer(ModEntities.INFECTED_SHEEP.get(), com.example.encroach.client.render.InfectedSheepRenderer::new);
         event.registerEntityRenderer(ModEntities.INFECTED_COW.get(), com.example.encroach.client.render.InfectedCowRenderer::new);
+        event.registerEntityRenderer(ModEntities.INFECTED_HOG.get(), com.example.encroach.client.render.InfectedHogRenderer::new);
         event.registerEntityRenderer(ModEntities.INFECTED_PIG.get(), com.example.encroach.client.render.InfectedPigRenderer::new);
         event.registerEntityRenderer(ModEntities.SPORE_DRIFTER.get(), com.example.encroach.client.render.SporeDrifterRenderer::new);
         event.registerEntityRenderer(ModEntities.MUD_CLOD.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);

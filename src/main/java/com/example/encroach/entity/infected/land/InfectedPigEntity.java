@@ -599,7 +599,7 @@ public class InfectedPigEntity extends LandInfected implements InfectedPigModel.
         this.playSound(SoundEvents.PIG_DEATH, 2.5F, 0.4F); this.playSound(SoundEvents.HOGLIN_ANGRY, 2.0F, 0.5F);
         double R = PigConfig.SQUEAL_R.get();
         for (Mob m : sl.getEntitiesOfClass(Mob.class, this.getBoundingBox().inflate(R), m -> m != this && m.isAlive()
-                && (m instanceof InfectedPigEntity || m instanceof InfectedChickenEntity || m.getType() == ModEntities.INFECTED_SHEEP.get() || m.getType() == ModEntities.INFECTED_COW.get()))) {
+                && (m instanceof InfectedPigEntity || m instanceof InfectedChickenEntity || m.getType() == ModEntities.INFECTED_SHEEP.get() || m.getType() == ModEntities.INFECTED_COW.get() || m.getType() == ModEntities.INFECTED_HOG.get()))) {
             if (m.getTarget() == null) m.setTarget(t);
             m.getNavigation().moveTo(this, 1.2);
         }
