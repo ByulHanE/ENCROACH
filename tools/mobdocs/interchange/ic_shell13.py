@@ -17,6 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 V13 = os.path.join(HERE, '도면_v13')
 import ic_shell
 from ic_shell import B, PAL, Y0, yi
+SINK = 4                                   # 12/14: 몰 로컬 y − 4 = 월드 높이 (1층 바닥 = 땅)
 NY = 45                                   # y −16 .. 28 (유리 탑 24 + 로고 3)
 ic_shell.NY = NY
 W7, H7 = 225, 359                          # v7 로컬 x · z
@@ -109,6 +110,49 @@ def real_wall_under(wall, obj):
             if n >= 2: out[z, x] = True; break
     return out
 
+def park_link(L, FP, CP, OBJP, min_sz=120):
+    import heapq
+    from scipy import ndimage
+    H, W = FP.shape
+    rm = np.zeros((H, W), bool)
+    for r in L:
+        if r['구분'] == '방·구역(벽 포함)' and r['층'] == 'B1' and r['가로']:
+            x0, z0, w, d = int(r['x']), int(r['z']), int(r['가로']), int(r['세로'])
+            if w * d >= H * W // 2: continue                                   # 주차장 전체 칸
+            rm[max(z0 - 1, 0):z0 + d + 1, max(x0 - 1, 0):x0 + w + 1] = True
+    ob = ndimage.binary_dilation(OBJP, iterations=1)
+    ag = FP & ~rm & ~ob
+    links = []
+    for _ in range(60):
+        free = ag & (CP == 'floor')
+        lab, n = ndimage.label(free); sz = np.bincount(lab.ravel()); sz[0] = 0
+        big = [i for i in range(1, n + 1) if sz[i] >= min_sz]
+        if len(big) <= 1: break
+        main = max(big, key=lambda i: sz[i]); oth = set(big) - {main}
+        dist = np.full((H, W), 1 << 30); prev = {}; pq = []
+        for z, x in zip(*np.nonzero(lab == main)): dist[z, x] = 0; pq.append((0, z, x))
+        heapq.heapify(pq); hit = None
+        while pq:
+            d_, z, x = heapq.heappop(pq)
+            if d_ > dist[z, x]: continue
+            if lab[z, x] in oth: hit = (z, x); break
+            for dz, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                zz, xx = z + dz, x + dx
+                if 0 <= zz < H and 0 <= xx < W and ag[zz, xx]:
+                    nd = d_ + (0 if CP[zz, xx] == 'floor' else 1)
+                    if nd < dist[zz, xx]: dist[zz, xx] = nd; prev[(zz, xx)] = (z, x); heapq.heappush(pq, (nd, zz, xx))
+        if not hit: links.append(('연결 못 함', [int(sz[i]) for i in oth])); break
+        path = [hit]
+        while path[-1] in prev: path.append(prev[path[-1]])
+        cut = 0
+        for z, x in path:
+            for dz in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    zz, xx = z + dz, x + dx
+                    if 0 <= zz < H and 0 <= xx < W and ag[zz, xx] and CP[zz, xx] != 'floor': CP[zz, xx] = 'floor'; cut += 1
+        links.append((int(min(p[1] for p in path)), int(min(p[0] for p in path)), cut))
+    return links
+
 def build(log=print):
     L = rows()
     F1, F2, FP = floor_mask('1층'), floor_mask('2층(지붕 외곽)'), floor_mask('주차장(지상)')
@@ -128,6 +172,8 @@ def build(log=print):
     for C, k in ((C1, '1층'), (C2, '2층'), (CP, '주차장(지상)')):
         WALL_OVER[k] = real_wall_under(C == 'wall', OBJ[k])
         C[OBJ[k] & np.isin(C, ['wall', 'closed'])] = 'floor'
+    # 12/15 사용자 결정: 지하 주차장은 실제 타르코프처럼 한 공간 — 물건(표 칸 + 둘레 1칸)으로 끊긴 구역끼리 벽을 3칸 폭으로 터서 이음 (방 칸은 건드리지 않음)
+    PARK_LINKS = park_link(L, FP, CP, OBJ['주차장(지상)'])
     band = F1 & ~F2f                                                      # 1층 외곽 > 2층 외곽 띠 = 지붕 없는 바깥 포장면 (00_필독 23줄)
     C1[band & np.isin(C1, ['wall', 'closed'])] = 'floor'
     V = np.zeros((NY, H7, W7), np.int16)                                    # [y, z, x] v7
@@ -179,10 +225,10 @@ def build(log=print):
     for z, x in zip(*np.nonzero(b2)): col(z, x, 0, 20, WALLB); col(z, x, 21, 21, PAR)
     # 1층 외곽이 더 넓은 띠: 바깥 가장자리 y0..4
     b1 = boundary(F1) & ~F2f
-    for z, x in zip(*np.nonzero(b1)): col(z, x, 0, 4, WALLB)
+    for z, x in zip(*np.nonzero(b1)): col(z, x, 0, 3, WALLB)          # 12/14: 1층 높이 턱 없앰 (지하 주차장 · 바깥 땅과 평평)
     # 주차장 외곽 둘레 (1층 · 2층 밖): y0..4
     bp = boundary(FP) & ~F1 & ~F2f
-    for z, x in zip(*np.nonzero(bp)): col(z, x, 0, 4, WALLB)
+    for z, x in zip(*np.nonzero(bp)): col(z, x, 0, 3, WALLB)          # 12/14: 주차장 지붕 = 바깥 땅 높이, 턱 없음
     stats['외벽 칸'] = int(b2.sum()); stats['띠 가장자리 칸'] = int(b1.sum()); stats['주차장 둘레 칸'] = int(bp.sum())
 
     # 외관 F (외벽 바깥 면 색 · 유리 탑 · 로고 · 현수막)
@@ -272,7 +318,7 @@ def build(log=print):
                 if not (0 <= x < W7 and 0 <= z < H7): continue
                 if kind == 'open': col(z, x, fy, fy + 3, AIR)
                 elif kind == 'glass': col(z, x, fy, fy + 1, AIR); col(z, x, fy + 2, fy + 3, B('glass_pane'))
-                elif kind == 'shutter': col(z, x, fy, fy + 2, B('encroach:rolled_shutter_steel'))
+                elif kind == 'shutter': col(z, x, fy, fy + 2, AIR); col(z, x, fy + 3, fy + 3, B('encroach:rolled_shutter_steel'))   # 12/14 사진 기준: 셔터 말아 올림 (입구 3칸 열림 · 위 1칸 셔터)
                 elif kind == 'door': col(z, x, fy, fy + 1, AIR)
                 elif kind == 'barricade': col(z, x, fy, fy + 2, B('smooth_stone'))
                 else: col(z, x, fy, fy + 1, AIR)
@@ -329,6 +375,10 @@ def build(log=print):
                 if V[yi(y), z, x] == AIR and V[yi(y + 1), z, x] not in (AIR, B('glass'), B('glass_pane')) and V[yi(y - 1), z, x] == AIR:
                     V[yi(y), z, x] = LAMP; nl += 1
     stats['조명'] = nl
+    # 12/14 사진 기준: 건물 전체를 SINK칸 내림 → 1층 바닥 = 바깥 땅 높이, 주차장 = 지하 (출입은 6번 에스컬레이터뿐 그대로)
+    for cz, cx in tower_cells:                                              # 유리 탑 밑: 땅으로 채움 (내린 뒤 구멍 안 생기게)
+        if not foot[cz, cx]: V[yi(-16):yi(2) + 1, cz, cx] = B('stone'); V[yi(3), cz, cx] = SMS
+    Vs = np.zeros_like(V); Vs[:NY - SINK] = V[SINK:]; V = Vs
     log('v13 뼈대', dict(stats), '외관', len(facade_done), '문', len(door_done), '계단 구멍', len(stair_done), '난간', len(rail_done))
     # v6 배열로 (V6[y, z6, x6] = V7[y, x6, 224 − z6])
     V6 = np.zeros((NY, 226, 360), np.int16)
@@ -338,7 +388,7 @@ def build(log=print):
     foot6 = np.zeros((226, 360), bool)
     for z6 in range(225): foot6[z6, :H7] = foot[:, 224 - z6]
     np.savez_compressed(os.path.join(HERE, 'baked', 'shell.npz'), V=V6, pal=np.array(PAL))
-    info = dict(logos=logo_cells, facade=facade_done, doors=door_done, stairs=stair_done, rails=rail_done, mark=floor_mark, F1=F1, F2=F2, F2f=F2f, FP=FP, C1=C1, C2=C2, CP=CP, V7=V)
+    info = dict(park_links=PARK_LINKS, logos=logo_cells, facade=facade_done, doors=door_done, stairs=stair_done, rails=rail_done, mark=floor_mark, F1=F1, F2=F2, F2f=F2f, FP=FP, C1=C1, C2=C2, CP=CP, V7=V)
     return V6, foot6, info
 
 if __name__ == '__main__':

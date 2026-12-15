@@ -88,8 +88,8 @@ public final class ModEntities {
             () -> EntityType.Builder.<com.example.encroach.entity.infected.boss.WormProjectile>of(com.example.encroach.entity.infected.boss.WormProjectile::new, MobCategory.MISC).sized(0.25f, 0.25f).clientTrackingRange(8).updateInterval(1).build("worm_projectile"));
     /** 가시털 유충: 보스의 털이 땅에서 깨어난 작은 기생충 */
     /** [예정 — 프롬프트 · 모델 미제작] 2-4 H 가축 감염 재탄생 — 감염 양 · 소 · 돼지 · 닭 (자리만: 임시 큐브 모델) */
-    public static final DeferredHolder<EntityType<?>, EntityType<com.example.encroach.entity.infected.land.InfectedLivestockEntity>> INFECTED_SHEEP = livestock("infected_sheep", 0.9f, 1.3f);
-    public static final DeferredHolder<EntityType<?>, EntityType<com.example.encroach.entity.infected.land.InfectedLivestockEntity>> INFECTED_COW = livestock("infected_cow", 0.9f, 1.4f);
+    public static final DeferredHolder<EntityType<?>, EntityType<com.example.encroach.entity.infected.land.InfectedLivestockEntity>> INFECTED_SHEEP = livestock("infected_sheep", 0.9f, 1.47f);
+    public static final DeferredHolder<EntityType<?>, EntityType<com.example.encroach.entity.infected.land.InfectedLivestockEntity>> INFECTED_COW = livestock("infected_cow", 0.9f, 1.6f);
     /** 토르크 트리아스: 진흙 갑옷을 두른 거대한 감염 멧돼지 (중급 엘리트 돌격병) — 가축 재탄생으로도 생김 */
     public static final DeferredHolder<EntityType<?>, EntityType<com.example.encroach.entity.infected.land.InfectedPigEntity>> INFECTED_PIG = ENTITIES.register("infected_pig",
             () -> EntityType.Builder.of(com.example.encroach.entity.infected.land.InfectedPigEntity::new, MobCategory.MONSTER).sized(1.8f, 1.7f).eyeHeight(1.0f).clientTrackingRange(10).build("infected_pig"));

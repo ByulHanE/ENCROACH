@@ -23,3 +23,6 @@ tools/caravan/out/
 /launcher/bin/
 /launcher/obj/
 /launcher/out/
+
+# 로컬 원본 백업 (리포에 넣지 않음)
+backups/

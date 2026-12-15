@@ -546,15 +546,79 @@ class Site:
         with gzip.open(path, 'wb', 9) as f: f.write(bytes(data))
         return len(data)
 
+def park_link_final(s, mall, min_sz=120):
+    """지하 주차장(월드 y−4·−3)에서 실제 물건 상자 때문에 끊긴 구역(120칸 이상)끼리, 주차장 벽(회색 콘크리트)만 3칸 폭으로 터서 잇는다. 방(B1 방 줄)은 건드리지 않음."""
+    import heapq
+    from scipy import ndimage
+    SK = ic_shell13.SINK; info = s.shell_info; FP = info['FP']; H, W = FP.shape
+    i0, k0 = OZ - SZ0, OX - SX0
+    rm = np.zeros((H, W), bool)
+    for r in s.LIST:
+        if r['구분'] == '방·구역(벽 포함)' and r['층'] == 'B1' and r['가로']:
+            x0, z0, w, d = int(r['x']), int(r['z']), int(r['가로']), int(r['세로'])
+            if w * d >= H * W // 2: continue
+            rm[max(z0 - 1, 0):z0 + d + 1, max(x0 - 1, 0):x0 + w + 1] = True
+    ob = np.zeros((H, W), bool)
+    for e in mall:
+        if e['y'] != 0 or e['key'].startswith(('ic_escalator', 'ic_stair', 'ic_tunnel')): continue
+        x0, z0, w, d = e['rect']; ob[max(z0, 0):max(z0 + d, 0), max(x0, 0):max(x0 + w, 0)] = True
+    sub = lambda y: s.G[yi(y - SK), i0:i0 + H, k0:k0 + W]
+    CON = B('gray_concrete')
+    ag = FP & ~rm & ~ob
+    links = []
+    for _ in range(80):
+        free = ag & (sub(0) == 0) & (sub(1) == 0)
+        lab, n = ndimage.label(free); sz = np.bincount(lab.ravel()); sz[0] = 0
+        big = [i for i in range(1, n + 1) if sz[i] >= min_sz]
+        if len(big) <= 1: break
+        main = max(big, key=lambda i: sz[i]); oth = set(big) - {main}
+        wallc = ag & ~free & (sub(-1) != 0) & (sub(3) != 0)                       # 주차장 바닥·천장이 있는 칸의 벽·기둥 (몰 외곽 안)
+        dist = np.full((H, W), 1 << 30); prev = {}; pq = []
+        for z, x in zip(*np.nonzero(lab == main)): dist[z, x] = 0; pq.append((0, z, x))
+        heapq.heapify(pq); hit = None
+        while pq:
+            d_, z, x = heapq.heappop(pq)
+            if d_ > dist[z, x]: continue
+            if lab[z, x] in oth: hit = (z, x); break
+            for dz, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                zz, xx = z + dz, x + dx
+                if 0 <= zz < H and 0 <= xx < W and (free[zz, xx] or wallc[zz, xx]):
+                    nd = d_ + (0 if free[zz, xx] else 1)
+                    if nd < dist[zz, xx]: dist[zz, xx] = nd; prev[(zz, xx)] = (z, x); heapq.heappush(pq, (nd, zz, xx))
+        if not hit: links.append(('연결 못 함', sorted(int(sz[i]) for i in oth))); break
+        path = [hit]
+        while path[-1] in prev: path.append(prev[path[-1]])
+        cut = 0
+        for z, x in path:
+            for dz in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    zz, xx = z + dz, x + dx
+                    if 0 <= zz < H and 0 <= xx < W and wallc[zz, xx]:
+                        for y in (0, 1, 2): s.G[yi(y - SK), i0 + zz, k0 + xx] = 0
+                        cut += 1
+        links.append((int(min(p[1] for p in path)), int(min(p[0] for p in path)), int(max(p[1] for p in path)), int(max(p[0] for p in path)), cut))
+    return links
+
 def main():
     s = Site(); s.ground(); s.marks(); s.rail(s.RAIL); s.path([(101, 366), (53, 362), (0, 359)], 3, lambda x, z, d: 'dirt_path' if d < 1.0 else 'coarse_dirt')
     s.exits(); s.plant(); s.zones(); s.site_objects(); s.logos(); s.walls(); s.wrecks(); s.trees_v9()
     res = os.path.abspath(os.path.join(HERE, '../../../src/main/resources/data/encroach/interchange'))
     print('이음 상태', s.bake_shapes())
-    n = s.export(os.path.join(res, 'site.bin'))
     pl = ic_place.Placer().run()
     mall = [ic_rot.rot_obj(e) for e in pl.out]
-    allo = mall + s.objs
+    s.park_links = park_link_final(s, mall)                     # 12/15: 실제 놓인 물건 크기로 지하 주차장 끊긴 곳 마지막 확인 · 잇기
+    n = s.export(os.path.join(res, 'site.bin'))
+    # 12/14: 건물 SINK칸 내림 — 몰 안 물건 · 외벽 로고는 y − SINK. 건물 밖 옥외 하역장(땅 y0, 칸이 건물 외곽 밖에 걸친 것)은 그대로
+    SK = ic_shell13.SINK; ft = s.shell_info['F1'] | s.shell_info['F2f'] | s.shell_info['FP']
+    def _outside(e):
+        x0, z0, w, d = e['rect']
+        return any(not (0 <= zz < ft.shape[0] and 0 <= xx < ft.shape[1] and ft[zz, xx]) for zz in range(z0, z0 + d) for xx in range(x0, x0 + w))
+    s.dock_keep = []
+    for e in mall:
+        if e['y'] == 0 and _outside(e): s.dock_keep.append(e.get('src')); continue
+        e['y'] -= SK
+    sobj = [dict(e, y=e['y'] - SK) if str(e.get('src', '')).startswith('F') else e for e in s.objs]   # 복사본만 내림 (검사용 s.objs = 몰 로컬 그대로)
+    allo = mall + sobj
     with open(os.path.join(res, 'objects.txt'), 'w', encoding='utf-8') as f:
         f.write('# key x y z face length — 몰 로컬 v9 (북 = IDEA · 서 = 갤러리 · 사이트 = 몰 로컬 + 256,91) · ic_place.py + ic_rot.py + ic_site.py 가 만듦\n')
         for e in allo: f.write('%s %d %d %d %s %d\n' % (e['key'], e['x'], e['y'], e['z'], {'N': 'north', 'E': 'east', 'S': 'south', 'W': 'west'}[e['face']], e['len']))
@@ -562,6 +626,7 @@ def main():
     import pickle; pickle.dump(allo, open(os.path.join(HERE, 'baked', 'site_objs.pkl'), 'wb')); pickle.dump(dict(pl=pl, site=dict(objs=s.objs, trees=s.tree_ids, wrecks=s.wreck_ids, walls=s.wall_n, issues=s.issues, shell=dict(rails=dict(s.shell_info['rails']), mark=s.shell_info['mark'], facade=s.shell_info['facade'], doors=s.shell_info['doors'], stairs=s.shell_info['stairs']), bld_fill=s.bld_fill)), open(os.path.join(HERE, 'baked', 'v9_state.pkl'), 'wb'))
     bad = [p for p in PAL if any(m in p for m in ('iron_block', 'gold_block', 'diamond_block', 'emerald_block', 'copper_block', 'coal_block', 'lapis_block', 'redstone_block', 'netherite_block', 'quartz', 'amethyst_block'))]
     print('site raw', n, 'cols', int(s.touch.sum()), 'palette', len(PAL), 'objects', len(mall), '+', len(s.objs), '광물 블록:', bad or '없음')
+    print('주차장 잇기', s.park_links)
     print('walls', s.wall_n, 'trees', len(s.tree_ids), 'wrecks', len(s.wreck_ids), 'issues', s.issues[:10])
     return s, allo
 
