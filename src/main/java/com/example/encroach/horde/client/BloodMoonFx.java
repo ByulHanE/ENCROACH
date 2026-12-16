@@ -10,7 +10,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
-import net.neoforged.neoforge.event.tick.ClientTickEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 /** 블러드 문 붉은 연출: 화면 가장자리 붉은 비네트 + 안개/하늘색 붉게. */
 @EventBusSubscriber(modid = EncroachMod.MOD_ID, value = Dist.CLIENT)
