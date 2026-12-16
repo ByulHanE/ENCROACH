@@ -65,6 +65,7 @@ public class EncroachMod {
         container.registerConfig(ModConfig.Type.COMMON, AiConfig.SPEC, "encroach-ai.toml");
         container.registerConfig(ModConfig.Type.COMMON, com.example.encroach.caravan.CaravanConfig.SPEC, "encroach-caravan.toml");   // 캐러밴 장터 (12/10 · 76)
         container.registerConfig(ModConfig.Type.COMMON, com.example.encroach.supply.SupplyConfig.SPEC, "encroach-supply.toml");   // 보급 이벤트 (12/9 · 63)                // 몹 데이터 2-4절 AI 공통 규칙 A~L
+        container.registerConfig(ModConfig.Type.COMMON, com.example.encroach.horde.HordeConfig.SPEC, "encroach-horde.toml");   // 호드 이벤트 (12/16)
         com.example.encroach.core.AlpParasite.init(modBus);                  // 알프 기생 (숙주 데이터 · 떼기)
         com.example.encroach.core.Sanity.init(modBus);                       // 정신력 (요구 #179)
         com.example.encroach.core.SpawnChoice.init();                        // 시작 위치 선택 지도 (요구 #186)
@@ -98,6 +99,7 @@ public class EncroachMod {
         com.example.encroach.fang.FangMod.init(modBus);                     // 갱단 4 굶주린 송곳니: 밤 사냥터 · 덫 · '먹을 거 내놔' (12/12 AI 단계)                  // 갱단 4 굶주린 송곳니: 덫 · 미끼 블록 (12/12 모델 단계)
         com.example.encroach.caravan.Caravan.init(modBus);                   // 캐러밴 장터: 라디오 예고 → 캐러밴 상인 캠프 10분 (12/10 · 76)
         com.example.encroach.supply.Supply.init(modBus);                     // 보급 이벤트: 단파 라디오 방송 → 낙하산 보급 상자 (12/9 · 63)
+        com.example.encroach.horde.HordeMod.init(modBus);                    // 호드: 정기(7일째 밤)·블러드 문·플레이어 발동 (12/16)
         com.example.encroach.cosmetic.Cosmetics.init(modBus);                 // 치장 (U 키 치장 창, 12/7)
         com.example.encroach.artifact.Artifacts.init(modBus);                 // 아티팩트 (Curios 아티팩트 칸, 12/7)
         com.example.encroach.gear.Gear.init(modBus);                          // 타르코프식 격자 인벤토리 (요구 #255)

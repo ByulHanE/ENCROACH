@@ -3415,5 +3415,11 @@
   "item.encroach.infected_horse_spawn_egg": "감염 말 생성 알",
   "item.encroach.infected_villager_spawn_egg": "감염 주민 생성 알",
   "item.encroach.soldier_zombie_spawn_egg": "군인 좀비 생성 알",
-  "item.encroach.hazmat_zombie_spawn_egg": "방호복 좀비 생성 알"
+  "item.encroach.hazmat_zombie_spawn_egg": "방호복 좀비 생성 알",
+  "message.encroach.horde_start": "호드가 몰려온다 — 날이 밝을 때까지 버텨라.",
+  "message.encroach.horde_bloodmoon": "붉은 달 아래 대규모 호드가 몰려온다.",
+  "message.encroach.horde_small": "불빛에 이끌린 작은 무리가 다가온다.",
+  "message.encroach.horde_end": "날이 밝았다. 호드가 물러간다.",
+  "message.encroach.horde_no_sleep": "너무 불안해 잠들 수 없다.",
+  "item.encroach.horde_flare": "신호 플레어"
 }

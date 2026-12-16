@@ -15,6 +15,7 @@ public final class EncroachNetwork {
         registrar.playToServer(com.example.encroach.cosmetic.CosmeticPayloads.Open.TYPE, com.example.encroach.cosmetic.CosmeticPayloads.Open.STREAM_CODEC, com.example.encroach.cosmetic.CosmeticPayloads.Open::handle);   // 치장 (12/7)
         registrar.playToClient(BitePayloads.Sync.TYPE, BitePayloads.Sync.STREAM_CODEC, BitePayloads.Sync::handle);   // 물린 상처 (12/11)
         registrar.playToClient(com.example.encroach.supply.SupplyPayloads.Hud.TYPE, com.example.encroach.supply.SupplyPayloads.Hud.STREAM_CODEC, com.example.encroach.supply.SupplyPayloads.Hud::handle);   // 보급 화살표 (12/9 · 63)
+        registrar.playToClient(com.example.encroach.horde.HordePayloads.BloodMoon.TYPE, com.example.encroach.horde.HordePayloads.BloodMoon.STREAM_CODEC, com.example.encroach.horde.HordePayloads.BloodMoon::handle);   // 블러드 문 연출 (12/16)
         registrar.playToClient(com.example.encroach.cosmetic.CosmeticPayloads.Sync.TYPE, com.example.encroach.cosmetic.CosmeticPayloads.Sync.STREAM_CODEC, com.example.encroach.cosmetic.CosmeticPayloads.Sync::handle);
         registrar.playToServer(com.example.encroach.gear.GearPayloads.Open.TYPE, com.example.encroach.gear.GearPayloads.Open.STREAM_CODEC, com.example.encroach.gear.GearPayloads.Open::handle);   // 요구 #255 격자 인벤토리
         registrar.playToServer(com.example.encroach.gear.GearPayloads.Grid.TYPE, com.example.encroach.gear.GearPayloads.Grid.STREAM_CODEC, com.example.encroach.gear.GearPayloads.Grid::handle);
