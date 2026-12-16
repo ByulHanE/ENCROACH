@@ -99,6 +99,16 @@ public final class ModItems {
             () -> new DeferredSpawnEggItem(ModEntities.INFECTED_SHEEP, 0xDAD2C8, 0x7A1A1E, new Item.Properties()));
     public static final DeferredItem<DeferredSpawnEggItem> INFECTED_HOG_EGG = ITEMS.register("infected_hog_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.INFECTED_HOG, 0xC8907E, 0x7A1A1E, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> INFECTED_WOLF_EGG = ITEMS.register("infected_wolf_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.INFECTED_WOLF, 0x6B6258, 0x7A1A1E, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> INFECTED_HORSE_EGG = ITEMS.register("infected_horse_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.INFECTED_HORSE, 0x5A4636, 0x7A1A1E, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> INFECTED_VILLAGER_EGG = ITEMS.register("infected_villager_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.INFECTED_VILLAGER, 0x8A6A4A, 0x7A1A1E, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> SOLDIER_ZOMBIE_EGG = ITEMS.register("soldier_zombie_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.SOLDIER_ZOMBIE, 0x4A5240, 0x7A1A1E, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> HAZMAT_ZOMBIE_EGG = ITEMS.register("hazmat_zombie_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.HAZMAT_ZOMBIE, 0xC8B840, 0x7A1A1E, new Item.Properties()));
     public static final DeferredItem<DeferredSpawnEggItem> SPORE_PUFFER_EGG = ITEMS.register("spore_puffer_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.SPORE_PUFFER, 0x5C5834, 0xC8FF6E, new Item.Properties()));
     public static final DeferredItem<DeferredSpawnEggItem> GIANT_PARASITE_EGG = ITEMS.register("giant_parasite_spawn_egg",
@@ -337,6 +347,11 @@ public final class ModItems {
                 out.accept(INFECTED_COW_EGG.get());
                 out.accept(INFECTED_SHEEP_EGG.get());
                 out.accept(INFECTED_HOG_EGG.get());
+                out.accept(INFECTED_WOLF_EGG.get());
+                out.accept(INFECTED_HORSE_EGG.get());
+                out.accept(INFECTED_VILLAGER_EGG.get());
+                out.accept(SOLDIER_ZOMBIE_EGG.get());
+                out.accept(HAZMAT_ZOMBIE_EGG.get());
                 out.accept(INFECTED_PHANTOM_EGG.get());
                 out.accept(SPORE_PUFFER_EGG.get());
                 out.accept(GIANT_PARASITE_EGG.get());

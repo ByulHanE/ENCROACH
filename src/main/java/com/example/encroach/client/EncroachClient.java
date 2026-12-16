@@ -106,6 +106,11 @@ public final class EncroachClient {
         event.registerLayerDefinition(com.example.encroach.client.model.InfectedCowModel.LAYER_LOCATION, MobLod.split(com.example.encroach.client.model.InfectedCowModel::createBodyLayer));
         event.registerLayerDefinition(com.example.encroach.client.model.InfectedSheepModel.LAYER_LOCATION, MobLod.split(com.example.encroach.client.model.InfectedSheepModel::createBodyLayer));
         event.registerLayerDefinition(com.example.encroach.client.model.InfectedHogModel.LAYER_LOCATION, MobLod.split(com.example.encroach.client.model.InfectedHogModel::createBodyLayer));
+        event.registerLayerDefinition(com.example.encroach.client.model.InfectedWolfModel.LAYER_LOCATION, MobLod.split(com.example.encroach.client.model.InfectedWolfModel::createBodyLayer));
+        event.registerLayerDefinition(com.example.encroach.client.model.InfectedHorseModel.LAYER_LOCATION, MobLod.split(com.example.encroach.client.model.InfectedHorseModel::createBodyLayer));
+        event.registerLayerDefinition(com.example.encroach.client.model.InfectedVillagerModel.LAYER_LOCATION, MobLod.split(com.example.encroach.client.model.InfectedVillagerModel::createBodyLayer));
+        event.registerLayerDefinition(com.example.encroach.client.model.SoldierZombieModel.LAYER_LOCATION, MobLod.split(com.example.encroach.client.model.SoldierZombieModel::createBodyLayer));
+        event.registerLayerDefinition(com.example.encroach.client.model.HazmatZombieModel.LAYER_LOCATION, MobLod.split(com.example.encroach.client.model.HazmatZombieModel::createBodyLayer));
         event.registerLayerDefinition(com.example.encroach.client.model.InfectedChickenModel.LAYER_LOCATION, MobLod.split(com.example.encroach.client.model.InfectedChickenModel::createBodyLayer));
         event.registerLayerDefinition(com.example.encroach.client.model.CockatriceEggModel.LAYER_LOCATION, MobLod.split(com.example.encroach.client.model.CockatriceEggModel::createBodyLayer));
         event.registerLayerDefinition(com.example.encroach.client.model.TsuchikorobiModel.LAYER_LOCATION, MobLod.split(com.example.encroach.client.model.TsuchikorobiModel::createBodyLayer));
@@ -166,6 +171,11 @@ public final class EncroachClient {
         event.registerEntityRenderer(ModEntities.INFECTED_SHEEP.get(), com.example.encroach.client.render.InfectedSheepRenderer::new);
         event.registerEntityRenderer(ModEntities.INFECTED_COW.get(), com.example.encroach.client.render.InfectedCowRenderer::new);
         event.registerEntityRenderer(ModEntities.INFECTED_HOG.get(), com.example.encroach.client.render.InfectedHogRenderer::new);
+        event.registerEntityRenderer(ModEntities.INFECTED_WOLF.get(), com.example.encroach.client.render.InfectedWolfRenderer::new);
+        event.registerEntityRenderer(ModEntities.INFECTED_HORSE.get(), com.example.encroach.client.render.InfectedHorseRenderer::new);
+        event.registerEntityRenderer(ModEntities.INFECTED_VILLAGER.get(), com.example.encroach.client.render.InfectedVillagerRenderer::new);
+        event.registerEntityRenderer(ModEntities.SOLDIER_ZOMBIE.get(), com.example.encroach.client.render.SoldierZombieRenderer::new);
+        event.registerEntityRenderer(ModEntities.HAZMAT_ZOMBIE.get(), com.example.encroach.client.render.HazmatZombieRenderer::new);
         event.registerEntityRenderer(ModEntities.INFECTED_PIG.get(), com.example.encroach.client.render.InfectedPigRenderer::new);
         event.registerEntityRenderer(ModEntities.SPORE_DRIFTER.get(), com.example.encroach.client.render.SporeDrifterRenderer::new);
         event.registerEntityRenderer(ModEntities.MUD_CLOD.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);

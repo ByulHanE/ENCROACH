@@ -91,6 +91,16 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<com.example.encroach.entity.infected.land.InfectedLivestockEntity>> INFECTED_SHEEP = livestock("infected_sheep", 0.9f, 1.47f);
     public static final DeferredHolder<EntityType<?>, EntityType<com.example.encroach.entity.infected.land.InfectedLivestockEntity>> INFECTED_COW = livestock("infected_cow", 0.9f, 1.6f);
     public static final DeferredHolder<EntityType<?>, EntityType<com.example.encroach.entity.infected.land.InfectedLivestockEntity>> INFECTED_HOG = livestock("infected_hog", 0.9f, 1.15f);
+    public static final DeferredHolder<EntityType<?>, EntityType<com.example.encroach.entity.infected.land.InfectedWolfEntity>> INFECTED_WOLF = ENTITIES.register("infected_wolf",
+            () -> EntityType.Builder.of(com.example.encroach.entity.infected.land.InfectedWolfEntity::new, MobCategory.MONSTER).sized(0.7f, 1.06f).eyeHeight(0.9f).clientTrackingRange(8).build("infected_wolf"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.example.encroach.entity.infected.land.InfectedHorseEntity>> INFECTED_HORSE = ENTITIES.register("infected_horse",
+            () -> EntityType.Builder.of(com.example.encroach.entity.infected.land.InfectedHorseEntity::new, MobCategory.MONSTER).sized(1.3f, 2.2f).eyeHeight(1.9f).clientTrackingRange(10).build("infected_horse"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.example.encroach.entity.infected.InfectedVillagerEntity>> INFECTED_VILLAGER = ENTITIES.register("infected_villager",
+            () -> EntityType.Builder.of(com.example.encroach.entity.infected.InfectedVillagerEntity::new, MobCategory.MONSTER).sized(0.6f, 2.09f).eyeHeight(1.78f).clientTrackingRange(8).build("infected_villager"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.example.encroach.entity.infected.SoldierZombieEntity>> SOLDIER_ZOMBIE = ENTITIES.register("soldier_zombie",
+            () -> EntityType.Builder.of(com.example.encroach.entity.infected.SoldierZombieEntity::new, MobCategory.MONSTER).sized(0.6f, 2.21f).eyeHeight(1.9f).clientTrackingRange(8).build("soldier_zombie"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.example.encroach.entity.infected.HazmatZombieEntity>> HAZMAT_ZOMBIE = ENTITIES.register("hazmat_zombie",
+            () -> EntityType.Builder.of(com.example.encroach.entity.infected.HazmatZombieEntity::new, MobCategory.MONSTER).sized(0.6f, 1.89f).eyeHeight(1.6f).clientTrackingRange(8).build("hazmat_zombie"));
     /** 토르크 트리아스: 진흙 갑옷을 두른 거대한 감염 멧돼지 (중급 엘리트 돌격병) — 가축 재탄생으로도 생김 */
     public static final DeferredHolder<EntityType<?>, EntityType<com.example.encroach.entity.infected.land.InfectedPigEntity>> INFECTED_PIG = ENTITIES.register("infected_pig",
             () -> EntityType.Builder.of(com.example.encroach.entity.infected.land.InfectedPigEntity::new, MobCategory.MONSTER).sized(1.8f, 1.7f).eyeHeight(1.0f).clientTrackingRange(10).build("infected_pig"));
@@ -307,6 +317,11 @@ public final class ModEntities {
         e.put(SPORE_DRIFTER.get(), com.example.encroach.entity.infected.SporeDrifterEntity.createAttributes().build());
         for (var lv : java.util.List.of(INFECTED_SHEEP, INFECTED_COW, INFECTED_HOG))
             e.put(lv.get(), com.example.encroach.entity.infected.land.InfectedLivestockEntity.createAttributes().build());
+        e.put(INFECTED_WOLF.get(), com.example.encroach.entity.infected.land.InfectedWolfEntity.createAttributes().build());
+        e.put(INFECTED_HORSE.get(), com.example.encroach.entity.infected.land.InfectedHorseEntity.createAttributes().build());
+        e.put(INFECTED_VILLAGER.get(), com.example.encroach.entity.infected.InfectedVillagerEntity.createAttributes().build());
+        e.put(SOLDIER_ZOMBIE.get(), com.example.encroach.entity.infected.SoldierZombieEntity.createAttributes().build());
+        e.put(HAZMAT_ZOMBIE.get(), com.example.encroach.entity.infected.HazmatZombieEntity.createAttributes().build());
         e.put(BILE_PORTER.get(), com.example.encroach.entity.infected.land.BilePorterEntity.createAttributes().build());
         e.put(CORPSE_GLUTTON.get(), com.example.encroach.entity.infected.land.CorpseGluttonEntity.createAttributes().build());
         e.put(NACHZEHRER.get(), com.example.encroach.entity.infected.land.NachzehrerEntity.createAttributes().build());

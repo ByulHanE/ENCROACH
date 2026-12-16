@@ -3405,5 +3405,15 @@
   "block.encroach.ic_ceiling_light": "천장 조명 (발전소 전력 연동)",
   "item.encroach.infected_cow_spawn_egg": "감염 소 생성 알",
   "item.encroach.infected_sheep_spawn_egg": "감염 양 생성 알",
-  "item.encroach.infected_hog_spawn_egg": "감염 돼지 생성 알"
+  "item.encroach.infected_hog_spawn_egg": "감염 돼지 생성 알",
+  "entity.encroach.infected_wolf": "감염 늑대",
+  "entity.encroach.infected_horse": "감염 말",
+  "entity.encroach.infected_villager": "감염 주민",
+  "entity.encroach.soldier_zombie": "군인 좀비",
+  "entity.encroach.hazmat_zombie": "방호복 좀비",
+  "item.encroach.infected_wolf_spawn_egg": "감염 늑대 생성 알",
+  "item.encroach.infected_horse_spawn_egg": "감염 말 생성 알",
+  "item.encroach.infected_villager_spawn_egg": "감염 주민 생성 알",
+  "item.encroach.soldier_zombie_spawn_egg": "군인 좀비 생성 알",
+  "item.encroach.hazmat_zombie_spawn_egg": "방호복 좀비 생성 알"
 }
