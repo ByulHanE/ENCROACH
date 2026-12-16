@@ -16,6 +16,7 @@ public abstract class PlayerModelSmokeMixin {
         if (com.example.encroach.client.PlayerJoints.active())
             com.example.encroach.client.ParkourClient.pose((PlayerModel<?>) (Object) this, e, age);            // 파쿠르 자세 (요구 #237, 3인칭만)
         com.example.encroach.client.SmokeClient.poseThird((PlayerModel<?>) (Object) this, e, age);
+        com.encroach.tacgear.client.VisorHands.poseThird((PlayerModel<?>) (Object) this, e);   // 바이저 올림·내림 3인칭 팔 (TacGear)
         com.example.encroach.client.PlayerJoints.finish((PlayerModel<?>) (Object) this, e, age, yaw, pitch);   // EF 관절 계층 + 3인칭 총기 동작 (요구 #243 · #244)
     }
 }
