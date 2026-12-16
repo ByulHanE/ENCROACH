@@ -177,7 +177,7 @@ class Placer:
             if o.startswith(('계단', '에스컬레이터')):
                 if h == 0: s.log['바닥 개구부 · 착지 칸 (뼈대에서 뚫음)'] += 1; continue
                 down = '주차장' in o                                    # v13: 1층 → 지상 주차장 (높이 4)
-                key = 'ic_escalator_down4' if down else ('ic_escalator6' if o.startswith('에스컬레이터') else 'ic_stairs6')
+                key = 'ic_escalator6' if (down or o.startswith('에스컬레이터')) else 'ic_stairs6'   # 12/16: 주차장 층 6칸 → 1층↔주차장도 6칸 에스컬레이터 (주차장 바닥에서 앞으로 오름)
                 s.add(key, x, 0 if down else y, z, want or 'N', src=mid); s.log['계단 · 에스컬레이터'] += 1
                 continue
             if o.endswith('유리 난간'): s.log['유리 난간 (뼈대에서 지음)'] += 1; continue

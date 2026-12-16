@@ -3402,5 +3402,8 @@
   "block.encroach.ic_kit_wall_shelf": "Interchange: Kit Wall Shelf",
   "block.encroach.ic_kit_med_shelf": "Interchange: Kit Med Shelf",
   "block.encroach.ic_kit_glass_rail": "Interchange: Kit Glass Rail",
-  "block.encroach.ic_ceiling_light": "Interchange: Ceiling Light"
+  "block.encroach.ic_ceiling_light": "Interchange: Ceiling Light",
+  "item.encroach.infected_cow_spawn_egg": "Infected Cow Spawn Egg",
+  "item.encroach.infected_sheep_spawn_egg": "Infected Sheep Spawn Egg",
+  "item.encroach.infected_hog_spawn_egg": "Infected Hog Spawn Egg"
 }

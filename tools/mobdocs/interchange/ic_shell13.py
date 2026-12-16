@@ -17,7 +17,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 V13 = os.path.join(HERE, '도면_v13')
 import ic_shell
 from ic_shell import B, PAL, Y0, yi
-SINK = 4                                   # 12/14: 몰 로컬 y − 4 = 월드 높이 (1층 바닥 = 땅)
+SINK = 0                                   # 12/16: 지하로 내리던 것 취소 (주차장 = 지상)
+STRETCH = 2                                # 12/16 사용자 결정: 1층 바닥 = 땅에서 6칸(1.5층) — 주차장 층을 2칸 늘림. 월드 y = 몰 로컬 y (y≤1) · 몰 로컬 y + 2 (y≥2)
+def wy(y): return y if y <= 1 else y + STRETCH
 NY = 45                                   # y −16 .. 28 (유리 탑 24 + 로고 3)
 ic_shell.NY = NY
 W7, H7 = 225, 359                          # v7 로컬 x · z
@@ -225,10 +227,10 @@ def build(log=print):
     for z, x in zip(*np.nonzero(b2)): col(z, x, 0, 20, WALLB); col(z, x, 21, 21, PAR)
     # 1층 외곽이 더 넓은 띠: 바깥 가장자리 y0..4
     b1 = boundary(F1) & ~F2f
-    for z, x in zip(*np.nonzero(b1)): col(z, x, 0, 3, WALLB)          # 12/14: 1층 높이 턱 없앰 (지하 주차장 · 바깥 땅과 평평)
+    for z, x in zip(*np.nonzero(b1)): col(z, x, 0, 4, WALLB)          # 1층 높이 띠 가장자리 (12/16 지상 주차장으로 되돌림)
     # 주차장 외곽 둘레 (1층 · 2층 밖): y0..4
     bp = boundary(FP) & ~F1 & ~F2f
-    for z, x in zip(*np.nonzero(bp)): col(z, x, 0, 3, WALLB)          # 12/14: 주차장 지붕 = 바깥 땅 높이, 턱 없음
+    for z, x in zip(*np.nonzero(bp)): col(z, x, 0, 4, WALLB)          # 지상 주차장 둘레 (12/16 되돌림)
     stats['외벽 칸'] = int(b2.sum()); stats['띠 가장자리 칸'] = int(b1.sum()); stats['주차장 둘레 칸'] = int(bp.sum())
 
     # 외관 F (외벽 바깥 면 색 · 유리 탑 · 로고 · 현수막)
@@ -337,7 +339,7 @@ def build(log=print):
         # 난간: 구멍 둘레 중 나가는 쪽 끝만 비움 (계단 = 서쪽 끝 · 오르는 에스컬레이터 = 앞쪽 끝 · 내려가는 것 = 뒤쪽 끝)
         face = {'북': 'N', '동': 'E', '남': 'S', '서': 'W'}.get(r['방향'][:1], 'N')
         if r['이름'].startswith('계단'): exit_ = 'W'
-        elif down: exit_ = {'N': 'S', 'S': 'N', 'E': 'W', 'W': 'E'}[face]
+        elif down: exit_ = face                                          # 12/16: 1층↔주차장도 6칸 에스컬레이터(앞으로 오름) — 위 끝 = 앞쪽
         else: exit_ = face
         ring = {'N': [(xx, z0 - 1) for xx in range(x0, x0 + w)], 'S': [(xx, z0 + d) for xx in range(x0, x0 + w)],
                 'W': [(x0 - 1, zz) for zz in range(z0, z0 + d)], 'E': [(x0 + w, zz) for zz in range(z0, z0 + d)]}
@@ -375,10 +377,12 @@ def build(log=print):
                 if V[yi(y), z, x] == AIR and V[yi(y + 1), z, x] not in (AIR, B('glass'), B('glass_pane')) and V[yi(y - 1), z, x] == AIR:
                     V[yi(y), z, x] = LAMP; nl += 1
     stats['조명'] = nl
-    # 12/14 사진 기준: 건물 전체를 SINK칸 내림 → 1층 바닥 = 바깥 땅 높이, 주차장 = 지하 (출입은 6번 에스컬레이터뿐 그대로)
-    for cz, cx in tower_cells:                                              # 유리 탑 밑: 땅으로 채움 (내린 뒤 구멍 안 생기게)
-        if not foot[cz, cx]: V[yi(-16):yi(2) + 1, cz, cx] = B('stone'); V[yi(3), cz, cx] = SMS
-    Vs = np.zeros_like(V); Vs[:NY - SINK] = V[SINK:]; V = Vs
+    # 12/16: 주차장 층 높이 늘림 — 몰 로컬 y1 층(주차장 가운데 칸)을 STRETCH번 더 끼워 넣음 → 주차장 바닥 y0 · 1층 바닥판 y5 · 1층 걷는 높이 y6 · 2층 y12 · 지붕 y22
+    Vs = np.zeros_like(V)
+    Vs[:yi(1) + 1] = V[:yi(1) + 1]
+    for k in range(STRETCH): Vs[yi(2 + k)] = V[yi(1)]
+    Vs[yi(2 + STRETCH):] = V[yi(2):NY - STRETCH]
+    V = Vs
     log('v13 뼈대', dict(stats), '외관', len(facade_done), '문', len(door_done), '계단 구멍', len(stair_done), '난간', len(rail_done))
     # v6 배열로 (V6[y, z6, x6] = V7[y, x6, 224 − z6])
     V6 = np.zeros((NY, 226, 360), np.int16)

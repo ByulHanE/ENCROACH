@@ -3402,5 +3402,8 @@
   "block.encroach.ic_kit_wall_shelf": "상품 벽면 선반 조립",
   "block.encroach.ic_kit_med_shelf": "약품 벽면 선반 조립",
   "block.encroach.ic_kit_glass_rail": "아트리움 유리 난간 조립",
-  "block.encroach.ic_ceiling_light": "천장 조명 (발전소 전력 연동)"
+  "block.encroach.ic_ceiling_light": "천장 조명 (발전소 전력 연동)",
+  "item.encroach.infected_cow_spawn_egg": "감염 소 생성 알",
+  "item.encroach.infected_sheep_spawn_egg": "감염 양 생성 알",
+  "item.encroach.infected_hog_spawn_egg": "감염 돼지 생성 알"
 }

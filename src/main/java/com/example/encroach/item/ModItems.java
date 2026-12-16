@@ -93,6 +93,12 @@ public final class ModItems {
 
     public static final DeferredItem<DeferredSpawnEggItem> INFECTED_BAT_EGG = ITEMS.register("infected_bat_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.INFECTED_BAT, 0x2E221C, 0xC03C40, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> INFECTED_COW_EGG = ITEMS.register("infected_cow_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.INFECTED_COW, 0x4A3A2A, 0x7A1A1E, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> INFECTED_SHEEP_EGG = ITEMS.register("infected_sheep_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.INFECTED_SHEEP, 0xDAD2C8, 0x7A1A1E, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> INFECTED_HOG_EGG = ITEMS.register("infected_hog_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.INFECTED_HOG, 0xC8907E, 0x7A1A1E, new Item.Properties()));
     public static final DeferredItem<DeferredSpawnEggItem> SPORE_PUFFER_EGG = ITEMS.register("spore_puffer_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.SPORE_PUFFER, 0x5C5834, 0xC8FF6E, new Item.Properties()));
     public static final DeferredItem<DeferredSpawnEggItem> GIANT_PARASITE_EGG = ITEMS.register("giant_parasite_spawn_egg",
@@ -328,6 +334,9 @@ public final class ModItems {
                 out.accept(INFECTED_CREEPER_EGG.get());
                 out.accept(BROOD_MAGGOT_EGG.get());
                 out.accept(INFECTED_BAT_EGG.get());
+                out.accept(INFECTED_COW_EGG.get());
+                out.accept(INFECTED_SHEEP_EGG.get());
+                out.accept(INFECTED_HOG_EGG.get());
                 out.accept(INFECTED_PHANTOM_EGG.get());
                 out.accept(SPORE_PUFFER_EGG.get());
                 out.accept(GIANT_PARASITE_EGG.get());

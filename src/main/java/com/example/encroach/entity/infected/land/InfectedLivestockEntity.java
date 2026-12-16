@@ -32,7 +32,7 @@ public class InfectedLivestockEntity extends LandInfected implements InfectedCow
     @Override public AnimationState deathAnimationState() { return deathState; }
 
     // 사망 애니메이션(2.2초) 재생 동안 몸이 남도록 — 모델이 직접 쓰러짐
-    @Override protected int deathTicks() { return 44; }
+    @Override protected int deathTicks() { return 52; }   // 사망 애니 최장(소 52틱)에 맞춤 — 양·돼지는 마지막 자세 유지
 
     @Override
     public void tick() {

@@ -599,6 +599,138 @@ def park_link_final(s, mall, min_sz=120):
         links.append((int(min(p[1] for p in path)), int(min(p[0] for p in path)), int(max(p[1] for p in path)), int(max(p[0] for p in path)), cut))
     return links
 
+ENT_UP = {'D009': 'IDEA 정문', 'D007': '갤러리 중앙 입구', 'D010': 'OLI 정문'}              # 땅 높이 유리 탑 → 안에서 계단 6단으로 1층(월드 y6)까지 (사진)
+ENT_PARK = {'D017': 'IDEA 북 입구', 'D006': '갤러리 북 입구', 'D008': '갤러리 남 입구', 'D018': 'OLI 남 입구'}   # 12/16 사용자: 땅 높이에서 지상 주차장으로 이어짐
+ENT_DOCK = {'D013': 'IDEA 동측 하역장', 'D014': 'IDEA 동측 하역장', 'D015': 'OLI 동측 하역장', 'D016': 'OLI 동측 하역장'}   # 12/16 사용자: 하역장 땅 높이 부분 → 지상 주차장
+
+def entrance_cut(s, mall=()):
+    """12/16: 바깥 출입문. 모두 땅 높이(월드 y0~y2)에서 문 폭 그대로 뚫음.
+    · ENT_UP  : 유리 탑을 지나 건물 안 첫 칸부터 계단 6단(y0→y5)으로 1층 바닥(걷는 높이 y6)까지. 계단 옆은 막고(주차장과 안 섞이게) 1층 쪽 구멍 둘레는 유리 난간
+    · ENT_PARK · ENT_DOCK : 안쪽으로 곧게 나아가 지상 주차장 빈 칸이 나올 때까지 벽만 뚫음. 하역장 문은 위 1칸에 말아 올린 셔터"""
+    info = s.shell_info; IN = info['F1']; FP = info['FP']; H, W = IN.shape
+    i0, k0 = OZ - SZ0, OX - SX0
+    g = lambda y, z, x: s.G[yi(y), i0 + z, k0 + x]                          # y = 월드 높이 (땅 위 첫 칸 = 0)
+    def put(y, z, x, b): s.G[yi(y), i0 + z, k0 + x] = b
+    def free(z, x): return g(0, z, x) == 0 and g(1, z, x) == 0
+    inb = lambda z, x: 0 <= z < H and 0 <= x < W
+    CON, SMS, PANE = B('gray_concrete'), B('smooth_stone'), B('glass_pane')
+    FACE = {(0, 1): 'east', (0, -1): 'west', (1, 0): 'south', (-1, 0): 'north'}
+    by = {r['ID']: r for r in s.LIST}
+    ROOMB = np.zeros((H, W), bool)                                          # 주차장 방(세이프룸 등)은 통로가 지나가지 않음
+    for r in s.LIST:
+        if r['구분'] == '방·구역(벽 포함)' and r['층'] == 'B1' and r['가로']:
+            a_, b_, c_, e_ = int(r['x']), int(r['z']), int(r['가로']), int(r['세로'])
+            if c_ * e_ < H * W // 2: ROOMB[max(b_ - 1, 0):b_ + e_ + 1, max(a_ - 1, 0):a_ + c_ + 1] = True
+    from scipy import ndimage
+    OBG = np.zeros((H, W), bool)                                            # 주차장 바닥 물건(차량 등) 칸 — 통로가 막히지 않게 피해서 이음
+    for e in mall:
+        if e['y'] != 0 or e['key'].startswith(('ic_escalator', 'ic_stair', 'ic_tunnel')): continue
+        x0_, z0_, w_, d_ = e['rect']; OBG[max(z0_, 0):max(z0_ + d_, 0), max(x0_, 0):max(x0_ + w_, 0)] = True
+    FR = np.zeros((H, W), bool)
+    for z in range(H):
+        for x in range(W): FR[z, x] = FP[z, x] and g(0, z, x) == 0 and g(1, z, x) == 0 and not OBG[z, x]
+    PLAB, _n = ndimage.label(FR); _sz = np.bincount(PLAB.ravel()); _sz[0] = 0; PMAIN = int(np.argmax(_sz))   # 주차장 큰 공간 (작은 구석 말고 여기에 이어야 함)
+    out = []
+    for did in list(ENT_UP) + list(ENT_PARK) + list(ENT_DOCK):
+        r = by.get(did)
+        if not r: out.append((did, '줄 없음')); continue
+        mode = 'up' if did in ENT_UP else ('dock' if did in ENT_DOCK else 'park')
+        x0, z0, w, d = int(r['x']), int(r['z']), int(r['가로']), int(r['세로'])
+        cells = [(z, x) for z in range(z0, z0 + d) for x in range(x0, x0 + w)]
+        target = IN if mode == 'up' else (IN | FP)
+        dirs = [(0, 1), (0, -1)] if w == 1 else [(1, 0), (-1, 0)]
+        best = None
+        for dz, dx in dirs:
+            for t in range(1, 14):
+                zc, xc = z0 + d // 2 + dz * t, x0 + w // 2 + dx * t
+                if inb(zc, xc) and target[zc, xc]: best = (dz, dx); break
+            if best: break
+        if not best: out.append((did, '안쪽 못 찾음')); continue
+        dz, dx = best; cut = 0; steps = 0; mouth = []
+        def ground(z, x):
+            nonlocal cut
+            for y in (0, 1, 2):
+                if g(y, z, x) != 0: put(y, z, x, 0); cut += 1
+            if g(-1, z, x) == 0: put(-1, z, x, SMS)
+        for z, x in cells:
+            # 바깥쪽: 유리 탑 바깥 면
+            passed = False
+            for t in range(1, 7):
+                zz, xx = z - dz * t, x - dx * t
+                if not inb(zz, xx): break
+                if free(zz, xx):
+                    if passed: break
+                    continue
+                passed = True; ground(zz, xx)
+            # 안쪽
+            if mode == 'up':
+                t = 0
+                while t < 10:
+                    zz, xx = z + dz * t, x + dx * t
+                    if not inb(zz, xx) or IN[zz, xx]: break
+                    ground(zz, xx); t += 1
+                for k in range(6):                                          # 계단 6단: k단 = y k 에 계단 블록 · 밑은 콘크리트 · 위 4칸 비움
+                    zz, xx = z + dz * (t + k), x + dx * (t + k)
+                    if not inb(zz, xx): break
+                    for y in range(-1, k): put(y, zz, xx, CON)
+                    put(k, zz, xx, B('polished_andesite_stairs[facing=%s,half=bottom]' % FACE[(dz, dx)]))
+                    for y in range(k + 1, k + 5): put(y, zz, xx, 0)
+                    steps += 1
+                zz, xx = z + dz * (t + 6), x + dx * (t + 6)                 # 계단 끝 = 1층 바닥 (y5 바닥판 · y6~7 비움)
+                if inb(zz, xx):
+                    if g(5, zz, xx) == 0: put(5, zz, xx, SMS)
+                    for y in (6, 7):
+                        if g(y, zz, xx) != 0: put(y, zz, xx, 0)
+                s._stair_run = getattr(s, '_stair_run', []) + [(zz0, xx0) for zz0, xx0 in [(z + dz * (t + k), x + dx * (t + k)) for k in range(6)]]
+            else:
+                t = 0
+                while t < 10:                                               # 유리 탑 · 외벽 · 문 칸 (건물 칸 전까지)
+                    zz, xx = z + dz * t, x + dx * t
+                    if not inb(zz, xx) or IN[zz, xx] or FP[zz, xx]: break
+                    ground(zz, xx); t += 1
+                for k in range(3):                                          # 입구 안쪽 3칸은 문 폭 그대로
+                    zz, xx = z + dz * (t + k), x + dx * (t + k)
+                    if inb(zz, xx) and (IN[zz, xx] or FP[zz, xx]): ground(zz, xx); mouth.append((zz, xx))
+                if mode == 'dock': put(3, z, x, B('encroach:rolled_shutter_steel'))
+        if mode != 'up' and mouth:                                          # 입구 안쪽 → 가장 가까운 지상 주차장 빈 칸까지 땅 높이 통로 (3칸 폭 · 3칸 높이 · 1층 바닥판 밑)
+            import heapq
+            M = (IN | FP) & ~ROOMB & ~OBG
+            dist = {}; prev = {}; pq = []
+            for c in mouth: dist[c] = 0; pq.append((0, c))
+            heapq.heapify(pq); hit = None
+            while pq:
+                dd, c = heapq.heappop(pq)
+                if dd > dist.get(c, 1 << 30): continue
+                zz, xx = c
+                if PLAB[zz, xx] == PMAIN and free(zz, xx) and c not in set(mouth): hit = c; break
+                for qz, qx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    nz, nx = zz + qz, xx + qx
+                    if inb(nz, nx) and M[nz, nx] and dd + 1 < dist.get((nz, nx), 1 << 30):
+                        dist[(nz, nx)] = dd + 1; prev[(nz, nx)] = c; heapq.heappush(pq, (dd + 1, (nz, nx)))
+            if hit:
+                path = [hit]
+                while path[-1] in prev: path.append(prev[path[-1]])
+                for zz, xx in path:
+                    for qz in (-1, 0, 1):
+                        for qx in (-1, 0, 1):
+                            nz, nx = zz + qz, xx + qx
+                            if inb(nz, nx) and M[nz, nx]: ground(nz, nx)
+                steps = len(path)
+            else: steps = -1
+            mouth.clear()
+        if mode == 'up':                                                    # 계단 옆: 아래(주차장 쪽)는 막고, 1층 쪽 가장자리엔 유리 난간
+            run = set(s._stair_run); s._stair_run = []
+            px, pz = (1, 0) if dx == 0 else (0, 1)
+            for zz, xx in run:
+                for sgn in (1, -1):
+                    nz, nx = zz + pz * sgn, xx + px * sgn
+                    if not inb(nz, nx) or (nz, nx) in run: continue
+                    for y in range(0, 5):
+                        if g(y, nz, nx) == 0: put(y, nz, nx, CON)
+                    if g(5, nz, nx) != 0 and g(6, nz, nx) == 0: put(6, nz, nx, PANE)
+        out.append((did, mode, cut, steps))
+    return out
+
 def main():
     s = Site(); s.ground(); s.marks(); s.rail(s.RAIL); s.path([(101, 366), (53, 362), (0, 359)], 3, lambda x, z, d: 'dirt_path' if d < 1.0 else 'coarse_dirt')
     s.exits(); s.plant(); s.zones(); s.site_objects(); s.logos(); s.walls(); s.wrecks(); s.trees_v9()
@@ -606,18 +738,13 @@ def main():
     print('이음 상태', s.bake_shapes())
     pl = ic_place.Placer().run()
     mall = [ic_rot.rot_obj(e) for e in pl.out]
-    s.park_links = park_link_final(s, mall)                     # 12/15: 실제 놓인 물건 크기로 지하 주차장 끊긴 곳 마지막 확인 · 잇기
+    s.park_links = park_link_final(s, mall)
+    s.entr = entrance_cut(s, mall)                                   # 12/16: 바깥 출입문 (땅 높이 · 계단 · 주차장 연결)                     # 12/15: 실제 놓인 물건 크기로 지하 주차장 끊긴 곳 마지막 확인 · 잇기
     n = s.export(os.path.join(res, 'site.bin'))
-    # 12/14: 건물 SINK칸 내림 — 몰 안 물건 · 외벽 로고는 y − SINK. 건물 밖 옥외 하역장(땅 y0, 칸이 건물 외곽 밖에 걸친 것)은 그대로
-    SK = ic_shell13.SINK; ft = s.shell_info['F1'] | s.shell_info['F2f'] | s.shell_info['FP']
-    def _outside(e):
-        x0, z0, w, d = e['rect']
-        return any(not (0 <= zz < ft.shape[0] and 0 <= xx < ft.shape[1] and ft[zz, xx]) for zz in range(z0, z0 + d) for xx in range(x0, x0 + w))
-    s.dock_keep = []
+    # 12/16: 주차장 층을 2칸 늘림 — 몰 로컬 y≥2 인 물건(1층 y4 · 2층 y10 · 외벽 로고 등)은 월드 y = 로컬 y + 2. 주차장 · 옥외 하역장(y0)은 그대로
     for e in mall:
-        if e['y'] == 0 and _outside(e): s.dock_keep.append(e.get('src')); continue
-        e['y'] -= SK
-    sobj = [dict(e, y=e['y'] - SK) if str(e.get('src', '')).startswith('F') else e for e in s.objs]   # 복사본만 내림 (검사용 s.objs = 몰 로컬 그대로)
+        e['y'] = ic_shell13.wy(e['y'])
+    sobj = [dict(e, y=ic_shell13.wy(e['y'])) if str(e.get('src', '')).startswith('F') else e for e in s.objs]   # 복사본만 (검사용 s.objs = 몰 로컬 그대로)
     allo = mall + sobj
     with open(os.path.join(res, 'objects.txt'), 'w', encoding='utf-8') as f:
         f.write('# key x y z face length — 몰 로컬 v9 (북 = IDEA · 서 = 갤러리 · 사이트 = 몰 로컬 + 256,91) · ic_place.py + ic_rot.py + ic_site.py 가 만듦\n')
@@ -627,6 +754,7 @@ def main():
     bad = [p for p in PAL if any(m in p for m in ('iron_block', 'gold_block', 'diamond_block', 'emerald_block', 'copper_block', 'coal_block', 'lapis_block', 'redstone_block', 'netherite_block', 'quartz', 'amethyst_block'))]
     print('site raw', n, 'cols', int(s.touch.sum()), 'palette', len(PAL), 'objects', len(mall), '+', len(s.objs), '광물 블록:', bad or '없음')
     print('주차장 잇기', s.park_links)
+    print('바깥 출입문 뚫기', s.entr)
     print('walls', s.wall_n, 'trees', len(s.tree_ids), 'wrecks', len(s.wreck_ids), 'issues', s.issues[:10])
     return s, allo
 
