@@ -101,6 +101,18 @@ public final class ModEntities {
             () -> EntityType.Builder.of(com.example.encroach.entity.infected.SoldierZombieEntity::new, MobCategory.MONSTER).sized(0.6f, 2.21f).eyeHeight(1.9f).clientTrackingRange(8).build("soldier_zombie"));
     public static final DeferredHolder<EntityType<?>, EntityType<com.example.encroach.entity.infected.HazmatZombieEntity>> HAZMAT_ZOMBIE = ENTITIES.register("hazmat_zombie",
             () -> EntityType.Builder.of(com.example.encroach.entity.infected.HazmatZombieEntity::new, MobCategory.MONSTER).sized(0.6f, 1.89f).eyeHeight(1.6f).clientTrackingRange(8).build("hazmat_zombie"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.example.encroach.entity.infected.CommanderEntity>> COMMANDER = ENTITIES.register("commander",
+            () -> EntityType.Builder.of(com.example.encroach.entity.infected.CommanderEntity::new, MobCategory.MONSTER).sized(2.0f, 2.85f).eyeHeight(2.4f).clientTrackingRange(12).fireImmune().build("commander"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.example.encroach.entity.infected.MutantPillar1Entity>> MUTANT_PILLAR_1 = ENTITIES.register("mutant_pillar_1",
+            () -> EntityType.Builder.of(com.example.encroach.entity.infected.MutantPillar1Entity::new, MobCategory.MONSTER).sized(1.0f, 1.8f).clientTrackingRange(10).build("mutant_pillar_1"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.example.encroach.entity.infected.MutantPillar2Entity>> MUTANT_PILLAR_2 = ENTITIES.register("mutant_pillar_2",
+            () -> EntityType.Builder.of(com.example.encroach.entity.infected.MutantPillar2Entity::new, MobCategory.MONSTER).sized(1.4f, 3.3f).clientTrackingRange(10).build("mutant_pillar_2"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.example.encroach.entity.infected.MutantPillar3Entity>> MUTANT_PILLAR_3 = ENTITIES.register("mutant_pillar_3",
+            () -> EntityType.Builder.of(com.example.encroach.entity.infected.MutantPillar3Entity::new, MobCategory.MONSTER).sized(2.0f, 5.2f).clientTrackingRange(12).build("mutant_pillar_3"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.example.encroach.entity.infected.MutantPillar4Entity>> MUTANT_PILLAR_4 = ENTITIES.register("mutant_pillar_4",
+            () -> EntityType.Builder.of(com.example.encroach.entity.infected.MutantPillar4Entity::new, MobCategory.MONSTER).sized(2.6f, 7.3f).clientTrackingRange(12).build("mutant_pillar_4"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.example.encroach.entity.infected.MutantTumorColonyEntity>> MUTANT_TUMOR_COLONY = ENTITIES.register("mutant_tumor_colony",
+            () -> EntityType.Builder.of(com.example.encroach.entity.infected.MutantTumorColonyEntity::new, MobCategory.MONSTER).sized(2.2f, 5.4f).clientTrackingRange(12).build("mutant_tumor_colony"));
     /** 토르크 트리아스: 진흙 갑옷을 두른 거대한 감염 멧돼지 (중급 엘리트 돌격병) — 가축 재탄생으로도 생김 */
     public static final DeferredHolder<EntityType<?>, EntityType<com.example.encroach.entity.infected.land.InfectedPigEntity>> INFECTED_PIG = ENTITIES.register("infected_pig",
             () -> EntityType.Builder.of(com.example.encroach.entity.infected.land.InfectedPigEntity::new, MobCategory.MONSTER).sized(1.8f, 1.7f).eyeHeight(1.0f).clientTrackingRange(10).build("infected_pig"));
@@ -322,6 +334,12 @@ public final class ModEntities {
         e.put(INFECTED_VILLAGER.get(), com.example.encroach.entity.infected.InfectedVillagerEntity.createAttributes().build());
         e.put(SOLDIER_ZOMBIE.get(), com.example.encroach.entity.infected.SoldierZombieEntity.createAttributes().build());
         e.put(HAZMAT_ZOMBIE.get(), com.example.encroach.entity.infected.HazmatZombieEntity.createAttributes().build());
+        e.put(COMMANDER.get(), com.example.encroach.entity.infected.CommanderEntity.createAttributes().build());
+        e.put(MUTANT_PILLAR_1.get(), com.example.encroach.entity.infected.MutantPillar1Entity.createAttributes().build());
+        e.put(MUTANT_PILLAR_2.get(), com.example.encroach.entity.infected.MutantPillar2Entity.createAttributes().build());
+        e.put(MUTANT_PILLAR_3.get(), com.example.encroach.entity.infected.MutantPillar3Entity.createAttributes().build());
+        e.put(MUTANT_PILLAR_4.get(), com.example.encroach.entity.infected.MutantPillar4Entity.createAttributes().build());
+        e.put(MUTANT_TUMOR_COLONY.get(), com.example.encroach.entity.infected.MutantTumorColonyEntity.createAttributes().build());
         e.put(BILE_PORTER.get(), com.example.encroach.entity.infected.land.BilePorterEntity.createAttributes().build());
         e.put(CORPSE_GLUTTON.get(), com.example.encroach.entity.infected.land.CorpseGluttonEntity.createAttributes().build());
         e.put(NACHZEHRER.get(), com.example.encroach.entity.infected.land.NachzehrerEntity.createAttributes().build());

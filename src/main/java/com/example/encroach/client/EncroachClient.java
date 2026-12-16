@@ -111,6 +111,12 @@ public final class EncroachClient {
         event.registerLayerDefinition(com.example.encroach.client.model.InfectedVillagerModel.LAYER_LOCATION, MobLod.split(com.example.encroach.client.model.InfectedVillagerModel::createBodyLayer));
         event.registerLayerDefinition(com.example.encroach.client.model.SoldierZombieModel.LAYER_LOCATION, MobLod.split(com.example.encroach.client.model.SoldierZombieModel::createBodyLayer));
         event.registerLayerDefinition(com.example.encroach.client.model.HazmatZombieModel.LAYER_LOCATION, MobLod.split(com.example.encroach.client.model.HazmatZombieModel::createBodyLayer));
+        event.registerLayerDefinition(com.example.encroach.client.model.CommanderModel.LAYER_LOCATION, com.example.encroach.client.model.CommanderModel::createBodyLayer);
+        event.registerLayerDefinition(com.example.encroach.client.model.MutantPillar1Model.LAYER_LOCATION, com.example.encroach.client.model.MutantPillar1Model::createBodyLayer);
+        event.registerLayerDefinition(com.example.encroach.client.model.MutantPillar2Model.LAYER_LOCATION, com.example.encroach.client.model.MutantPillar2Model::createBodyLayer);
+        event.registerLayerDefinition(com.example.encroach.client.model.MutantPillar3Model.LAYER_LOCATION, com.example.encroach.client.model.MutantPillar3Model::createBodyLayer);
+        event.registerLayerDefinition(com.example.encroach.client.model.MutantPillar4Model.LAYER_LOCATION, com.example.encroach.client.model.MutantPillar4Model::createBodyLayer);
+        event.registerLayerDefinition(com.example.encroach.client.model.MutantTumorColonyModel.LAYER_LOCATION, com.example.encroach.client.model.MutantTumorColonyModel::createBodyLayer);
         event.registerLayerDefinition(com.example.encroach.client.model.InfectedChickenModel.LAYER_LOCATION, MobLod.split(com.example.encroach.client.model.InfectedChickenModel::createBodyLayer));
         event.registerLayerDefinition(com.example.encroach.client.model.CockatriceEggModel.LAYER_LOCATION, MobLod.split(com.example.encroach.client.model.CockatriceEggModel::createBodyLayer));
         event.registerLayerDefinition(com.example.encroach.client.model.TsuchikorobiModel.LAYER_LOCATION, MobLod.split(com.example.encroach.client.model.TsuchikorobiModel::createBodyLayer));
@@ -176,6 +182,12 @@ public final class EncroachClient {
         event.registerEntityRenderer(ModEntities.INFECTED_VILLAGER.get(), com.example.encroach.client.render.InfectedVillagerRenderer::new);
         event.registerEntityRenderer(ModEntities.SOLDIER_ZOMBIE.get(), com.example.encroach.client.render.SoldierZombieRenderer::new);
         event.registerEntityRenderer(ModEntities.HAZMAT_ZOMBIE.get(), com.example.encroach.client.render.HazmatZombieRenderer::new);
+        event.registerEntityRenderer(ModEntities.COMMANDER.get(), com.example.encroach.client.render.CommanderRenderer::new);
+        event.registerEntityRenderer(ModEntities.MUTANT_PILLAR_1.get(), com.example.encroach.client.render.MutantPillar1Renderer::new);
+        event.registerEntityRenderer(ModEntities.MUTANT_PILLAR_2.get(), com.example.encroach.client.render.MutantPillar2Renderer::new);
+        event.registerEntityRenderer(ModEntities.MUTANT_PILLAR_3.get(), com.example.encroach.client.render.MutantPillar3Renderer::new);
+        event.registerEntityRenderer(ModEntities.MUTANT_PILLAR_4.get(), com.example.encroach.client.render.MutantPillar4Renderer::new);
+        event.registerEntityRenderer(ModEntities.MUTANT_TUMOR_COLONY.get(), com.example.encroach.client.render.MutantTumorColonyRenderer::new);
         event.registerEntityRenderer(ModEntities.INFECTED_PIG.get(), com.example.encroach.client.render.InfectedPigRenderer::new);
         event.registerEntityRenderer(ModEntities.SPORE_DRIFTER.get(), com.example.encroach.client.render.SporeDrifterRenderer::new);
         event.registerEntityRenderer(ModEntities.MUD_CLOD.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);

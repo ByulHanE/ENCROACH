@@ -3421,5 +3421,17 @@
   "message.encroach.horde_small": "불빛에 이끌린 작은 무리가 다가온다.",
   "message.encroach.horde_end": "날이 밝았다. 호드가 물러간다.",
   "message.encroach.horde_no_sleep": "너무 불안해 잠들 수 없다.",
-  "item.encroach.horde_flare": "신호 플레어"
+  "item.encroach.horde_flare": "신호 플레어",
+  "entity.encroach.commander": "지휘체",
+  "item.encroach.commander_spawn_egg": "지휘체 생성 알",
+  "entity.encroach.mutant_pillar_1": "변이 기둥 (새싹)",
+  "item.encroach.mutant_pillar_1_spawn_egg": "변이 기둥 (새싹) 생성 알",
+  "entity.encroach.mutant_pillar_2": "변이 기둥 (봉오리)",
+  "item.encroach.mutant_pillar_2_spawn_egg": "변이 기둥 (봉오리) 생성 알",
+  "entity.encroach.mutant_pillar_3": "변이 기둥 (개화)",
+  "item.encroach.mutant_pillar_3_spawn_egg": "변이 기둥 (개화) 생성 알",
+  "entity.encroach.mutant_pillar_4": "변이 기둥 (만개)",
+  "item.encroach.mutant_pillar_4_spawn_egg": "변이 기둥 (만개) 생성 알",
+  "entity.encroach.mutant_tumor_colony": "종양 군락",
+  "item.encroach.mutant_tumor_colony_spawn_egg": "종양 군락 생성 알"
 }

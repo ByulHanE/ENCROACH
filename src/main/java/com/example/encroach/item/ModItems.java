@@ -109,6 +109,18 @@ public final class ModItems {
             () -> new DeferredSpawnEggItem(ModEntities.SOLDIER_ZOMBIE, 0x4A5240, 0x7A1A1E, new Item.Properties()));
     public static final DeferredItem<DeferredSpawnEggItem> HAZMAT_ZOMBIE_EGG = ITEMS.register("hazmat_zombie_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.HAZMAT_ZOMBIE, 0xC8B840, 0x7A1A1E, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> COMMANDER_EGG = ITEMS.register("commander_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.COMMANDER, 0x5A2E2E, 0xC89030, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> MUTANT_PILLAR_1_EGG = ITEMS.register("mutant_pillar_1_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.MUTANT_PILLAR_1, 0xB84A5A, 0x6A1420, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> MUTANT_PILLAR_2_EGG = ITEMS.register("mutant_pillar_2_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.MUTANT_PILLAR_2, 0xB84A5A, 0x6A1420, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> MUTANT_PILLAR_3_EGG = ITEMS.register("mutant_pillar_3_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.MUTANT_PILLAR_3, 0xB84A5A, 0x6A1420, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> MUTANT_PILLAR_4_EGG = ITEMS.register("mutant_pillar_4_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.MUTANT_PILLAR_4, 0xB84A5A, 0x6A1420, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> MUTANT_TUMOR_COLONY_EGG = ITEMS.register("mutant_tumor_colony_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.MUTANT_TUMOR_COLONY, 0x8A5A3A, 0x4A1A1A, new Item.Properties()));
     public static final DeferredItem<DeferredSpawnEggItem> SPORE_PUFFER_EGG = ITEMS.register("spore_puffer_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.SPORE_PUFFER, 0x5C5834, 0xC8FF6E, new Item.Properties()));
     public static final DeferredItem<DeferredSpawnEggItem> GIANT_PARASITE_EGG = ITEMS.register("giant_parasite_spawn_egg",
@@ -354,6 +366,12 @@ public final class ModItems {
                 out.accept(INFECTED_VILLAGER_EGG.get());
                 out.accept(SOLDIER_ZOMBIE_EGG.get());
                 out.accept(HAZMAT_ZOMBIE_EGG.get());
+                out.accept(COMMANDER_EGG.get());
+                out.accept(MUTANT_PILLAR_1_EGG.get());
+                out.accept(MUTANT_PILLAR_2_EGG.get());
+                out.accept(MUTANT_PILLAR_3_EGG.get());
+                out.accept(MUTANT_PILLAR_4_EGG.get());
+                out.accept(MUTANT_TUMOR_COLONY_EGG.get());
                 out.accept(INFECTED_PHANTOM_EGG.get());
                 out.accept(SPORE_PUFFER_EGG.get());
                 out.accept(GIANT_PARASITE_EGG.get());
