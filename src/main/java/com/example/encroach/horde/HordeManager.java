@@ -113,7 +113,7 @@ public final class HordeManager {
     /** 플레이어 발동 '작은 호드' — 잠식 단계를 낮춰 1회 소규모 스폰. 성공 시 true. */
     public static boolean playerHorde(ServerLevel l, ServerPlayer p) {
         long now = l.getGameTime();
-        if (now - lastPlayer < HordeConfig.PLAYER_CD.get()) return false;
+        if (lastPlayer != Long.MIN_VALUE && now - lastPlayer < HordeConfig.PLAYER_CD.get()) return false;
         lastPlayer = now;
         int stage = Math.max(0, EncroachAi.stage() - HordeConfig.SMALL_STAGE_DOWN.get());
         spawnAround(l, p, stage, mobCount(stage));
