@@ -295,7 +295,6 @@ public final class ModItems {
                 out.accept(PET_BOWL.get());
                 out.accept(WHISTLE.get());
                 for (ItemStack s : com.example.encroach.artifact.Artifacts.creative()) out.accept(s);   // 아티팩트 (12/7)
-                for (ItemStack s : com.example.encroach.cosmetic.Cosmetics.creative()) out.accept(s);   // 치장 (12/7)
                 out.accept(CIGARETTE_PACK.get());
                 out.accept(LIGHTER.get());
                 out.accept(MATCHES.get());
@@ -461,6 +460,15 @@ public final class ModItems {
             .icon(() -> new ItemStack(com.example.encroach.block.build.BuildBlocks.BRICK_RED.get()))
             .displayItems((params, out) -> {
                 for (var it : com.example.encroach.block.build.BuildBlocks.ITEMS) out.accept(it.get());
+            })
+            .build());
+
+    /** 탭 8: 치장 (의류·착용 치장 아이템) */
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB_COSMETIC = TABS.register("cosmetic", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.encroach.cosmetic")).withTabsBefore(TAB_BUILDING.getKey())
+            .icon(() -> new ItemStack(com.example.encroach.cosmetic.Cosmetics.BY_ID.values().iterator().next().get()))
+            .displayItems((params, out) -> {
+                for (ItemStack s : com.example.encroach.cosmetic.Cosmetics.creative()) out.accept(s);
             })
             .build());
 

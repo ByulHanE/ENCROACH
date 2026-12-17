@@ -3433,5 +3433,6 @@
   "entity.encroach.mutant_pillar_4": "변이 기둥 (만개)",
   "item.encroach.mutant_pillar_4_spawn_egg": "변이 기둥 (만개) 생성 알",
   "entity.encroach.mutant_tumor_colony": "종양 군락",
-  "item.encroach.mutant_tumor_colony_spawn_egg": "종양 군락 생성 알"
+  "item.encroach.mutant_tumor_colony_spawn_egg": "종양 군락 생성 알",
+  "itemGroup.encroach.cosmetic": "잠식: 치장"
 }
