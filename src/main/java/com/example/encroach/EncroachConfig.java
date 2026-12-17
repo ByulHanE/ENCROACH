@@ -166,6 +166,18 @@ public final class EncroachConfig {
             .comment("켜면 잠식 몹(감염체 · NPC)이 플레이어가 멀리 가도 사라지지 않음 — 돌아오면 그 자리에 있음 (평화로움 난이도는 원래대로 사라짐)").define("keepModMobs", true);
     static { B.pop(); }
 
+    // ── 감염체 수 조절 (프레임 저하 대응) ──
+    static { B.comment("감염체 수 조절 (프레임 저하 대응). 스폰 단계에서 막기 + 주기 정리.").push("mobCull"); }
+    public static final ModConfigSpec.BooleanValue MC_ENABLED = B.comment("감염체 수 조절 전체 켜기").define("enabled", true);
+    public static final ModConfigSpec.BooleanValue MC_SPAWN_BLOCK = B.comment("주변 감염체가 상한 넘으면 새 자연 스폰 막기").define("spawnBlock", true);
+    public static final ModConfigSpec.BooleanValue MC_CLEANUP = B.comment("주기마다 월드 전체 상한 초과분을 먼 것부터 정리").define("cleanup", true);
+    public static final ModConfigSpec.IntValue MC_CAP_BASE = B.comment("스폰 막기: 주변 감염체 상한 기본값").defineInRange("spawnCapBase", 40, 0, 1000);
+    public static final ModConfigSpec.IntValue MC_CAP_PER_PLAYER = B.comment("스폰 막기: 주변 플레이어 1명당 상한 추가").defineInRange("spawnCapPerPlayer", 5, 0, 200);
+    public static final ModConfigSpec.IntValue MC_CHECK_RADIUS = B.comment("스폰 막기: '주변'을 세는 반경(블록)").defineInRange("spawnCheckRadius", 48, 8, 128);
+    public static final ModConfigSpec.IntValue MC_WORLD_CAP = B.comment("주기 정리: 한 차원의 감염체 상한(초과분 삭제)").defineInRange("worldCap", 80, 0, 5000);
+    public static final ModConfigSpec.IntValue MC_INTERVAL = B.comment("주기 정리 간격(틱, 1200 = 60초)").defineInRange("cleanupIntervalTicks", 1200, 100, 72000);
+    static { B.pop(); }
+
     // ── 블록 엔티티 렌더 성능 (프레임 저하 대응) ──
     static { B.comment("블록 엔티티 렌더 성능").push("blockEntityRender"); }
     public static final ModConfigSpec.BooleanValue BE_CULL = B
