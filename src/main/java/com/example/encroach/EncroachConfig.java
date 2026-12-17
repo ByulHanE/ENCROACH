@@ -166,6 +166,14 @@ public final class EncroachConfig {
             .comment("켜면 잠식 몹(감염체 · NPC)이 플레이어가 멀리 가도 사라지지 않음 — 돌아오면 그 자리에 있음 (평화로움 난이도는 원래대로 사라짐)").define("keepModMobs", true);
     static { B.pop(); }
 
+    // ── 블록 엔티티 렌더 성능 (프레임 저하 대응) ──
+    static { B.comment("블록 엔티티 렌더 성능").push("blockEntityRender"); }
+    public static final ModConfigSpec.BooleanValue BE_CULL = B
+            .comment("켜면 잠식 블록 엔티티(기계 · 장치 · 감염 알 · 룰렛 등)를 가까이에서만 그려 먼 곳의 프레임 저하를 줄임").define("cull", true);
+    public static final ModConfigSpec.IntValue BE_RENDER_DISTANCE = B
+            .comment("블록 엔티티를 그리는 최대 거리(블록). 기본 64에서 줄일수록 프레임이 올라가지만 멀리서 안 보임").defineInRange("renderDistance", 40, 16, 64);
+    static { B.pop(); }
+
     public static final ModConfigSpec SPEC = B.build();
 
     private EncroachConfig() {}

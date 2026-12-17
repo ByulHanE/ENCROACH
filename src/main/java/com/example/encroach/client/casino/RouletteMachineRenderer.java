@@ -22,6 +22,8 @@ public class RouletteMachineRenderer implements BlockEntityRenderer<RouletteMach
 
     public RouletteMachineRenderer(BlockEntityRendererProvider.Context c) {}
 
+    @Override public int getViewDistance() { return com.example.encroach.client.BeLod.viewDistance(); }
+
     @Override
     public void render(RouletteMachineBlockEntity be, float pt, PoseStack ps, MultiBufferSource buf, int light, int overlay) {
         if (be.getLevel() == null) return;

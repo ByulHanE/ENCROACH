@@ -27,6 +27,7 @@ public class WaterFilterRenderer extends KineticBlockEntityRenderer<WaterFilterB
     static final int DIRTY = 0xD8587A8C, FILTERED = 0xD870A0C8, CLEAN = 0xE04AA8F0;                 // 흐린 원수 · 거른 물 · 맑은 물                                          // 흐린 물 · 맑은 물
 
     public WaterFilterRenderer(BlockEntityRendererProvider.Context c) { super(c); }
+    @Override public int getViewDistance() { return com.example.encroach.client.BeLod.viewDistance(); }
     @Override protected SuperByteBuffer getRotatedModel(WaterFilterBlockEntity be, BlockState state) { return CachedBuffers.partial(AllPartialModels.SHAFTLESS_COGWHEEL, state); }
 
     @Override protected void renderSafe(WaterFilterBlockEntity be, float pt, PoseStack ms, MultiBufferSource buf, int light, int overlay) {

@@ -66,6 +66,7 @@ public final class ElecClient {
     // ---------------------------------------------------------------- 블록 엔티티 그리기
     static final class DeviceRenderer extends SafeBlockEntityRenderer<DeviceBE> {
         DeviceRenderer(BlockEntityRendererProvider.Context c) {}
+        @Override public int getViewDistance() { return com.example.encroach.client.BeLod.viewDistance(); }
         @Override
         protected void renderSafe(DeviceBE be, float pt, PoseStack ps, MultiBufferSource buf, int light, int overlay) {
             cables(be, ps, buf);
@@ -100,6 +101,7 @@ public final class ElecClient {
     }
     static final class KineticRenderer extends KineticBlockEntityRenderer<KineticElecBE> {
         KineticRenderer(BlockEntityRendererProvider.Context c) { super(c); }
+        @Override public int getViewDistance() { return com.example.encroach.client.BeLod.viewDistance(); }
         @Override protected SuperByteBuffer getRotatedModel(KineticElecBE be, BlockState state) { return CachedBuffers.partialFacing(AllPartialModels.SHAFT_HALF, state); }
         @Override
         protected void renderSafe(KineticElecBE be, float pt, PoseStack ps, MultiBufferSource buf, int light, int overlay) {

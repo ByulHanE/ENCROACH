@@ -39,6 +39,8 @@ public class InfestedEggRenderer implements BlockEntityRenderer<InfestedEggBlock
 
     public InfestedEggRenderer(BlockEntityRendererProvider.Context ctx) {}
 
+    @Override public int getViewDistance() { return com.example.encroach.client.BeLod.viewDistance(); }
+
     @Override
     public void render(InfestedEggBlockEntity be, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         if (be.getLevel() == null) return;
