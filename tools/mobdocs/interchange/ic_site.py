@@ -731,6 +731,44 @@ def entrance_cut(s, mall=()):
         out.append((did, mode, cut, steps))
     return out
 
+def parking_open(s):
+    """12/17 사용자: 1층 주차장은 따로 문이 없는 개방형. 주차장 빈 칸에서 바깥쪽으로 곧게 나가 5칸 안에 바깥 땅 빈 칸이 나오면
+    그 사이 벽을 땅~1층 바닥판 밑(월드 y0~y4)까지 튼다. 벽이 이어지던 줄을 따라 8칸마다 1칸 기둥은 남김 (1층 바닥판 받침). 방(세이프룸 등) 벽은 그대로."""
+    info = s.shell_info; FP = info['FP']; H, W = FP.shape
+    foot = info['F1'] | info['F2f'] | FP
+    i0, k0 = OZ - SZ0, OX - SX0
+    g = lambda y, z, x: s.G[yi(y), i0 + z, k0 + x]
+    inb = lambda z, x: 0 <= z < H and 0 <= x < W
+    ROOMB = np.zeros((H, W), bool)
+    for r in s.LIST:
+        if r['구분'] == '방·구역(벽 포함)' and r['층'] == 'B1' and r['가로']:
+            a_, b_, c_, e_ = int(r['x']), int(r['z']), int(r['가로']), int(r['세로'])
+            if c_ * e_ < H * W // 2: ROOMB[max(b_ - 1, 0):b_ + e_ + 1, max(a_ - 1, 0):a_ + c_ + 1] = True
+    free = lambda z, x: g(0, z, x) == 0 and g(1, z, x) == 0
+    carve = {}
+    for z in range(H):
+        for x in range(W):
+            if not (FP[z, x] and free(z, x)) or ROOMB[z, x]: continue
+            for dz, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                path = []
+                for t in range(1, 6):
+                    zz, xx = z + dz * t, x + dx * t
+                    if not inb(zz, xx):                                           # 몰 칸 밖 = 바깥
+                        break
+                    if free(zz, xx):
+                        if path and not foot[zz, xx]:                           # 벽을 지나 바깥 땅
+                            for c in path: carve[c] = carve.get(c, False) or ((c[1] % 8 == 0) if dz else (c[0] % 8 == 0))
+                        break
+                    if ROOMB[zz, xx]: break
+                    path.append((zz, xx))
+    n = 0
+    for (z, x), pillar in carve.items():
+        if pillar: continue
+        for y in range(0, 5):
+            if g(y, z, x) != 0: s.G[yi(y), i0 + z, k0 + x] = 0; n += 1
+        if g(-1, z, x) == 0: s.G[yi(-1), i0 + z, k0 + x] = B('smooth_stone')
+    return len(carve), sum(1 for v in carve.values() if v), n
+
 def main():
     s = Site(); s.ground(); s.marks(); s.rail(s.RAIL); s.path([(101, 366), (53, 362), (0, 359)], 3, lambda x, z, d: 'dirt_path' if d < 1.0 else 'coarse_dirt')
     s.exits(); s.plant(); s.zones(); s.site_objects(); s.logos(); s.walls(); s.wrecks(); s.trees_v9()
@@ -739,6 +777,7 @@ def main():
     pl = ic_place.Placer().run()
     mall = [ic_rot.rot_obj(e) for e in pl.out]
     s.park_links = park_link_final(s, mall)
+    s.popen = parking_open(s)                                  # 12/17: 1층 주차장 개방형 (바깥 벽 틈)
     s.entr = entrance_cut(s, mall)                                   # 12/16: 바깥 출입문 (땅 높이 · 계단 · 주차장 연결)                     # 12/15: 실제 놓인 물건 크기로 지하 주차장 끊긴 곳 마지막 확인 · 잇기
     n = s.export(os.path.join(res, 'site.bin'))
     # 12/16: 주차장 층을 2칸 늘림 — 몰 로컬 y≥2 인 물건(1층 y4 · 2층 y10 · 외벽 로고 등)은 월드 y = 로컬 y + 2. 주차장 · 옥외 하역장(y0)은 그대로
@@ -754,6 +793,7 @@ def main():
     bad = [p for p in PAL if any(m in p for m in ('iron_block', 'gold_block', 'diamond_block', 'emerald_block', 'copper_block', 'coal_block', 'lapis_block', 'redstone_block', 'netherite_block', 'quartz', 'amethyst_block'))]
     print('site raw', n, 'cols', int(s.touch.sum()), 'palette', len(PAL), 'objects', len(mall), '+', len(s.objs), '광물 블록:', bad or '없음')
     print('주차장 잇기', s.park_links)
+    print('주차장 개방(튼 칸, 기둥, 블록)', s.popen)
     print('바깥 출입문 뚫기', s.entr)
     print('walls', s.wall_n, 'trees', len(s.tree_ids), 'wrecks', len(s.wreck_ids), 'issues', s.issues[:10])
     return s, allo
