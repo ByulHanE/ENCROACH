@@ -39,6 +39,12 @@
     "encroach:infected_pig",
     "encroach:infected_chicken",
     "encroach:infected_spider",
-    "encroach:spore_drifter"
+    "encroach:spore_drifter",
+    "encroach:infected_hog",
+    "encroach:infected_wolf",
+    "encroach:infected_horse",
+    "encroach:infected_villager",
+    "encroach:soldier_zombie",
+    "encroach:hazmat_zombie"
   ]
 }
