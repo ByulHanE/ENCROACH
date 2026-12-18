@@ -980,7 +980,7 @@ public class PmcEntity extends Monster {
         // 섬광·연막 반응 (빈사·구출 중이 아닐 때)
         if (!a.lying() && rescueStage == 0 && a != PmcAction.GETUP) {
             if (LrPmc.blinded(this) && a != PmcAction.FLASHED) { cancelAction(); setAction(PmcAction.FLASHED); clearT = 0; voice("blind"); }
-            else if (a == PmcAction.NONE && coughCd <= 0 && !ZcGear.gasMask(this) && !com.example.encroach.item.GasMaskItem.protects(this) && LrPmc.smokeNear(this, 4.0) != null) {
+            else if (a == PmcAction.NONE && coughCd <= 0 && !ZcGear.gasMask(this) && !com.encroach.tacgear.item.GasMaskItem.protects(this) && LrPmc.smokeNear(this, 4.0) != null) {
                 setAction(PmcAction.COUGH); clearT = 0; coughCd = 60;
             }
         }

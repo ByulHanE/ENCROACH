@@ -472,7 +472,7 @@ public final class VigilMod {
         l.playSound(null, at.x, at.y, at.z, SoundEvents.GLASS_BREAK, SoundSource.HOSTILE, 1.0F, 1.2F);
         for (LivingEntity t : l.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(2.0), x -> !(x instanceof PmcEntity m && m.vigil()))) {
             t.addEffect(new MobEffectInstance(ModEffects.BLOOD_SPLASH, 100, 0, false, false, true));   // 시야가 붉게 번짐 (5초)
-            if (com.example.encroach.item.GasMaskItem.protects(t)) com.example.encroach.item.GasMaskItem.spend(t, com.example.encroach.item.GasMaskItem.COST_CLOUD * 4);
+            if (com.encroach.tacgear.item.GasMaskItem.protects(t)) com.encroach.tacgear.item.GasMaskItem.spend(t, com.encroach.tacgear.item.GasMaskItem.COST_CLOUD * 4);
             else if (l.random.nextBoolean()) com.example.encroach.effect.MyceliumEffect.stack(t);           // 방독면이 없으면 감염이 조금 (물림 한 번보다 약하게)
         }
     }

@@ -3,7 +3,7 @@ package com.example.encroach.vigil;
 import com.example.encroach.caravan.dialogue.DialoguePayloads;
 import com.example.encroach.econ.Currency;
 import com.example.encroach.entity.npc.PmcEntity;
-import com.example.encroach.item.GasMaskItem;
+import com.encroach.tacgear.item.GasMaskItem;
 import com.example.encroach.item.ModItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ItemParticleOption;
@@ -63,8 +63,8 @@ public final class VigilDialogue {
     }
     /** 남겨 줄 하나: 방독면 → 고농축 해독제 → 해독 주사 → 해독제 */
     static Item mostPrecious(ServerPlayer p) {
-        if (mask(p.getItemBySlot(EquipmentSlot.HEAD))) return ModItems.GAS_MASK.get();
-        Item[] order = {ModItems.GAS_MASK.get(), ModItems.CONCENTRATED_ANTIDOTE.get(), ModItems.DETOX_INJECTION.get(), ModItems.ANTIDOTE.get()};
+        if (mask(p.getItemBySlot(EquipmentSlot.HEAD))) return com.encroach.tacgear.registry.ModItems.GAS_MASK.get();
+        Item[] order = {com.encroach.tacgear.registry.ModItems.GAS_MASK.get(), ModItems.CONCENTRATED_ANTIDOTE.get(), ModItems.DETOX_INJECTION.get(), ModItems.ANTIDOTE.get()};
         for (Item it : order) for (ItemStack st : p.getInventory().items) if (st.is(it)) return it;
         return null;
     }

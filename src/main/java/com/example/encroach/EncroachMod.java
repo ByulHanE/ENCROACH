@@ -151,7 +151,6 @@ public class EncroachMod {
         NeoForge.EVENT_BUS.addListener(com.example.encroach.entity.infected.NestShrink::onServerTick);
         NeoForge.EVENT_BUS.addListener(com.example.encroach.entity.infected.land.SpiderWebEntity.WebDecay::onServerTick);
         NeoForge.EVENT_BUS.addListener(com.example.encroach.entity.infected.land.PigSoil::onServerTick);
-        NeoForge.EVENT_BUS.addListener(com.example.encroach.item.GasMaskItem::onEffect);                       // 방독면: 포자 · 고름 구름 속 독 · 멀미 막기 (12/11)
         NeoForge.EVENT_BUS.addListener(com.example.encroach.entity.infected.SporeDrifterEntity::onServerTick);    // 마나낭갈 포자 비 땅 · 장막 · 웅덩이          // 토르크 트리아스 감염 흙   // 조로구모가 쏜 거미줄 20초 뒤 걷힘
         NeoForge.EVENT_BUS.addListener(com.example.encroach.entity.infected.land.BilePuddles::onServerTick);   // 담즙 웅덩이 (감염체에겐 무해)
         NeoForge.EVENT_BUS.addListener(com.example.encroach.entity.infected.land.NachzehrerEntity::onDeath);

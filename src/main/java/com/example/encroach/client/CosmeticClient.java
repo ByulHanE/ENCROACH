@@ -57,7 +57,7 @@ public final class CosmeticClient {
 
     @SubscribeEvent
     public static void layers(EntityRenderersEvent.AddLayers e) {
-        for (var skin : e.getSkins()) if (e.getSkin(skin) instanceof PlayerRenderer r) { r.addLayer(new CosmeticLayer(r)); r.addLayer(new GasMaskLayer<>(r)); r.addLayer(new BiteLayer(r)); }   // 물린 상처 (12/11)   // 방독면 아이템 (12/11)
+        for (var skin : e.getSkins()) if (e.getSkin(skin) instanceof PlayerRenderer r) { r.addLayer(new CosmeticLayer(r)); r.addLayer(new BiteLayer(r)); }   // 물린 상처 (12/11)   // 방독면 아이템 (12/11)
     }
 
     @SubscribeEvent

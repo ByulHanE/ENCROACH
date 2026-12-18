@@ -46,7 +46,7 @@ public class MyceliumEffect extends MobEffect {
     /** 숨으로 들이마시는 포자 (포자 꽃 · 포자 비 · 포자 터짐 · 감염 크리퍼 포자) — 필터 남은 방독면을 쓰면 막고 필터가 닳음 (12/11) */
     public static void inhale(LivingEntity target, int stacks) {
         if (stacks <= 0) return;
-        if (com.example.encroach.item.GasMaskItem.protects(target)) { com.example.encroach.item.GasMaskItem.spend(target, com.example.encroach.item.GasMaskItem.COST_STACK * stacks); return; }
+        if (com.encroach.tacgear.item.GasMaskItem.protects(target)) { com.encroach.tacgear.item.GasMaskItem.spend(target, com.encroach.tacgear.item.GasMaskItem.COST_STACK * stacks); return; }
         for (int i = 0; i < stacks; i++) stack(target);
     }
 

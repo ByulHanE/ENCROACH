@@ -54,11 +54,6 @@ public final class Gear {
     public static final int VEST = 0, BACKPACK = 1;
 
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(EncroachMod.MOD_ID);
-    public static final DeferredItem<GearItem> CHEST_RIG = ITEMS.register("chest_rig", () -> new GearItem(GearItem.Kind.VEST, 4, 2, new Item.Properties()));
-    public static final DeferredItem<GearItem> TACTICAL_VEST = ITEMS.register("tactical_vest", () -> new GearItem(GearItem.Kind.VEST, 5, 3, new Item.Properties()));
-    public static final DeferredItem<GearItem> SMALL_BACKPACK = ITEMS.register("small_backpack", () -> new GearItem(GearItem.Kind.BACKPACK, 4, 4, new Item.Properties()));
-    public static final DeferredItem<GearItem> MILITARY_BACKPACK = ITEMS.register("military_backpack", () -> new GearItem(GearItem.Kind.BACKPACK, 6, 6, new Item.Properties()));
-    public static final DeferredItem<GearItem> LARGE_BACKPACK = ITEMS.register("large_backpack", () -> new GearItem(GearItem.Kind.BACKPACK, 6, 8, new Item.Properties()));
 
     public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, EncroachMod.MOD_ID);
     public static final DeferredHolder<MenuType<?>, MenuType<GearMenu>> MENU = MENUS.register("gear", () -> new MenuType<>(GearMenu::new, net.minecraft.world.flag.FeatureFlags.DEFAULT_FLAGS));

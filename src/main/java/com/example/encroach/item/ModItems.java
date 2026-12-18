@@ -271,8 +271,6 @@ public final class ModItems {
     }
 
     /** 방독면 · 필터 (12/11) — 캐러밴 상인 방독면과 같은 모양, 포자 흡입 · 포자 구름을 막음 */
-    public static final DeferredItem<GasMaskItem> GAS_MASK = ITEMS.register("gas_mask", () -> new GasMaskItem(new Item.Properties().rarity(Rarity.UNCOMMON)));
-    public static final DeferredItem<GasMaskFilterItem> GAS_MASK_FILTER = ITEMS.register("gas_mask_filter", () -> new GasMaskFilterItem(new Item.Properties()));
 
     /** 탭 1: 주사기·인젝터·측정기·도구·재료 */
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
@@ -287,8 +285,6 @@ public final class ModItems {
                 out.accept(REGEN_STIMULANT.get());
                 out.accept(DETOX_INJECTION.get());
                 out.accept(FIRST_AID_KIT.get());
-                out.accept(GAS_MASK.get());
-                out.accept(GAS_MASK_FILTER.get());
                 out.accept(PURIFIED_WATER.get());
                 out.accept(TWEEZERS.get());
                 out.accept(DOG_FOOD.get());
@@ -318,11 +314,6 @@ public final class ModItems {
                 out.accept(SCREAMER_VOCAL_SAC.get());
                 out.accept(AMALGAM_HEART.get());
                 out.accept(PURGE_SERUM.get());
-                out.accept(com.example.encroach.gear.Gear.CHEST_RIG.get());           // 요구 #255 조끼 · 배낭
-                out.accept(com.example.encroach.gear.Gear.TACTICAL_VEST.get());
-                out.accept(com.example.encroach.gear.Gear.SMALL_BACKPACK.get());
-                out.accept(com.example.encroach.gear.Gear.MILITARY_BACKPACK.get());
-                out.accept(com.example.encroach.gear.Gear.LARGE_BACKPACK.get());
             })
             .build());
     /** 탭 1-2: 식량 (통조림·생활 음식·요리·버너) */

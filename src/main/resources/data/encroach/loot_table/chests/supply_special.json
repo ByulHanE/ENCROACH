@@ -261,11 +261,6 @@
           "type": "minecraft:item",
           "name": "encroach:purge_serum",
           "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "name": "encroach:tactical_vest",
-          "weight": 3
         }
       ]
     },

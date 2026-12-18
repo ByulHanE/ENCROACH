@@ -139,11 +139,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "encroach:tactical_vest",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
           "name": "encroach:first_aid_kit",
           "weight": 6
         },

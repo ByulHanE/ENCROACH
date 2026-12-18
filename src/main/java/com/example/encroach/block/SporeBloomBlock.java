@@ -102,7 +102,7 @@ public class SporeBloomBlock extends BushBlock {
         level.playSound(null, pos, SoundEvents.SLIME_SQUISH, SoundSource.BLOCKS, 1.0f, 0.6f);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(pos).inflate(3.0), SporeBloomBlock::victim)) {
             boolean creative = e instanceof Player p && p.isCreative();
-            if (com.example.encroach.item.GasMaskItem.protects(e)) { if (!creative) com.example.encroach.item.GasMaskItem.spend(e, com.example.encroach.item.GasMaskItem.COST_STACK); continue; }   // 방독면: 포자를 다 막음 (12/11)
+            if (com.encroach.tacgear.item.GasMaskItem.protects(e)) { if (!creative) com.encroach.tacgear.item.GasMaskItem.spend(e, com.encroach.tacgear.item.GasMaskItem.COST_STACK); continue; }   // 방독면: 포자를 다 막음 (12/11)
             e.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 120, 0));
             e.addEffect(new MobEffectInstance(MobEffects.POISON, 40, 0));
             if (!creative && level.random.nextDouble() < EncroachConfig.SPORE_INFECT_CHANCE.get()) MyceliumEffect.stack(e);

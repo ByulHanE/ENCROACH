@@ -252,7 +252,7 @@ public final class CrowDialogue {
                 String id = BuiltInRegistries.ITEM.getKey(st.getItem()).toString();
                 return com.example.encroach.EncroachMod.TACZ ? id.equals("tacz:ammo") : st.is(Items.ARROW);
             };
-            case "filter" -> st -> st.is(com.example.encroach.item.ModItems.GAS_MASK_FILTER.get());
+            case "filter" -> st -> st.is(com.encroach.tacgear.registry.ModItems.GAS_MASK_FILTER.get());
             case "food" -> st -> st.has(DataComponents.FOOD) && com.example.encroach.body.Medical.def(st) == null;
             default -> st -> com.example.encroach.body.Medical.def(st) != null;
         };
