@@ -1,1 +1,0 @@
-{"parent":"block/block","ambientocclusion":false,"textures":{"t":"encroach:block/ic/ic_coffee_bar_17","particle":"encroach:block/ic/ic_coffee_bar_17"},"elements":[{"from":[0,0,0],"to":[16,0.5,1.0],"faces":{"south":{"uv":[0.5,6.6875,1.0,6.7083],"texture":"#t"},"up":{"uv":[0.5,1.9062,1.0,1.9375],"texture":"#t"}}}],"render_type":"minecraft:translucent"}

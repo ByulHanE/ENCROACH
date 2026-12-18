@@ -15,12 +15,12 @@
 import numpy as np
 
 HALLS = {  # 이름: (홀 z0, z1, 홀 시작 x, 홀 길이, 계단 길이, 줄 배치(z0→z1), 위로 비울 끝 y)
-    'IDEA':  (40, 50, 37, 29, 14, 'EEESSSSSEEE', 21),            # E = 에스컬레이터 모델 자리(ic_escalator_l14, 허용목록 G줄) · S = 고정 계단 · D = 칸막이
-    'ULTRA': (172, 181, 32, 13, 18, 'SSEEEEEESS', 10),            # 12/19 2차: 에스컬레이터 모델 3칸 폭 2대 → 홀 폭 10 (1층 복도 양옆 벽 한 줄씩 포함)
-    'OLI':   (304, 314, 37, 28, 20, 'SSEEEDEEESS', 21),
+    'IDEA':  (40, 50, 32, 14, 10, 'EEESSSSSEEE', 18),            # 12/19 v14: 1층 평면(IDEA 정문 홀·계산대 구역 x32~67, 계산대 x60) 안에 맞춤 — 홀:계단 = 실측 22:11 비율            # E = 에스컬레이터 모델 자리(ic_escalator_l14, 허용목록 G줄) · S = 고정 계단 · D = 칸막이
+    'ULTRA': (172, 181, 32, 6, 10, 'SSEEEEEESS', 11),             # 실측 홀 10 : 계단 14 걸음 · 2층 바닥(y12) 남김            # 12/19 2차: 에스컬레이터 모델 3칸 폭 2대 → 홀 폭 10 (1층 복도 양옆 벽 한 줄씩 포함)
+    'OLI':   (304, 314, 32, 13, 10, 'SSEEEDEEESS', 18),           # 실측 홀 21 : 계단 14~16 걸음
 }
 DOORS = {'IDEA': (40, 50, 'D009'), 'ULTRA': (176, 183, 'D007'), 'OLI': (304, 314, 'D010')}
-PARK = {'A': ('W', 94), 'B': ('W', 126), 'C': ('W', 228), 'D': ('S', 70)}   # D: 서쪽 면은 z341에서 끝남 → 남서 모서리 돌아 남쪽 면 (OLI 문에서 약 46칸 + 사진 027 자리에서 26칸 근처, 안쪽 주차장 닿는 자리)
+PARK = {'A': ('W', 76), 'B': ('W', 150), 'C': ('W', 201), 'D': ('W', 330)}   # v14: 정문 회전문에서 걸음 × 0.6칸 (홀이 1층 평면에 맞는 비율) · D = 서쪽 정면 OLI 탑 오른쪽 (사용자 12/19)
 FONT = {'A': ['.#.', '#.#', '###', '#.#', '#.#'], 'B': ['##.', '#.#', '##.', '#.#', '##.'],
         'C': ['.##', '#..', '#..', '#..', '.##'], 'D': ['##.', '#.#', '#.#', '#.#', '##.']}
 
@@ -53,7 +53,7 @@ def run(s, mall, pl_out, yi, B, i0, k0):
                 put(-1, z, x, SMS)
         # 계단: k칸째 높이 = 반 칸 단위 ceil(12(k+1)/Ls) → 꼭대기 = 1층 바닥 윗면(y6)
         for k in range(Ls):
-            hk = -(-12 * (k + 1) // Ls); full, half = hk // 2, hk % 2
+            hk = -(-14 * (k + 1) // Ls); full, half = hk // 2, hk % 2      # v14: 1층 걷는 높이 y7 = 반 칸 14
             x = xs + Lh + k
             for j, z in enumerate(range(z0, z1 + 1)):
                 c = lanes[j]
@@ -66,9 +66,10 @@ def run(s, mall, pl_out, yi, B, i0, k0):
                 mat = 'polished_andesite' if c == 'S' else 'polished_deepslate'
                 for y in range(0, full): put(y, z, x, B(mat))
                 if half: put(full, z, x, B(mat + '_slab[type=bottom]'))
+                elif full > 0: put(full - 1, z, x, B(mat + '_stairs[facing=east,half=bottom]'))   # 한 칸 오르는 곳 = 계단 블록 (걸어서 오름)
         for z in range(z0, z1 + 1):                            # 계단 끝: 1층 바닥판 이어짐
-            if g(5, z, xe) == 0: put(5, z, xe, SMS)
-            for y in (6, 7, 8):
+            if g(6, z, xe) == 0: put(6, z, xe, SMS)
+            for y in (7, 8, 9):
                 if g(y, z, xe) != 0: put(y, z, xe, 0)
         # 홀·계단 양옆: 1층 바닥판 밑(y0~y4)은 막고(주차장과 분리, 유리창), 1층 바닥 가장자리엔 유리 난간
         OB = np.zeros((H, W), bool)
@@ -79,10 +80,10 @@ def run(s, mall, pl_out, yi, B, i0, k0):
         for z in (z0 - 1, z1 + 1):
             for x in range(xs, xe):
                 if not inb(z, x): continue
-                for y in range(0, 5):
+                for y in range(0, 6):
                     if g(y, z, x) == 0 and not OB[z, x]:
-                        put(y, z, x, CON if y in (0, 4) else B('glass'))
-                if g(5, z, x) != 0 and g(6, z, x) == 0: put(6, z, x, B('glass_pane'))
+                        put(y, z, x, CON if y in (0, 5) else B('glass'))
+                if g(6, z, x) != 0 and g(7, z, x) == 0: put(7, z, x, B('glass_pane'))
         if name == 'IDEA':                                     # IDEA 홀 옆 주차장 쪽 유리문 2곳 (사진: 기둥 구역 → 주차장 유리문)
             for x in (xs + 13, xs + 14, xs + 21, xs + 22):
                 z = z1 + 1
@@ -115,7 +116,7 @@ def run(s, mall, pl_out, yi, B, i0, k0):
 
     # ---------- 2) 유리 탑 앞면: 회전문 2 · 가운데 막힘 · 차양 2단 ----------
     for name, (z0, z1, did) in DOORS.items():
-        fx = {'IDEA': 34, 'ULTRA': 29, 'OLI': 34}[name]          # 탑 바깥 유리 면 (단면 확인)
+        fx = {'IDEA': 29, 'ULTRA': 29, 'OLI': 29}[name]   # 12/19 v13.10: 정면 일직선 x32 → 탑 바깥 면 x29 (세 곳 같음)          # 탑 바깥 유리 면 (단면 확인)
         mid = (z0 + z1) / 2.0
         d1 = [int(np.floor(mid)) - 4 + i for i in range(3)] if (z1 - z0) >= 10 else [z0 + i for i in range(3)]
         d2 = [int(np.ceil(mid)) + 2 + i for i in range(3)] if (z1 - z0) >= 10 else [z1 - 2 + i for i in range(3)]
@@ -127,9 +128,7 @@ def run(s, mall, pl_out, yi, B, i0, k0):
                 else:
                     put(y, z, fx, B('glass'))
             put(-1, z, fx, SMS)
-            for x in (fx - 1, fx - 2):                         # 차양: 문 위(y3) · 탑 중간(y12)
-                put(3, z, x, B('smooth_stone_slab[type=top]'))
-                put(12, z, x, B('smooth_stone_slab[type=top]'))
+            # 12/19 v13.9: 차양은 뼈대(ic_shell13 유리 탑 2단 차양)에서 만듦 — 문 위 낮은 차양은 실게임에 없어서 뺌
         rep.setdefault('towers', {})[name] = dict(face_x=fx, doors=(d1, d2), oli_glass=(name == 'OLI'))
 
     # ---------- 3) 주차장 입구 A~D ----------
@@ -142,11 +141,20 @@ def run(s, mall, pl_out, yi, B, i0, k0):
         # face 'W' = 서쪽 면 (u = z, 깊이 v = x 증가) · 'S' = 남쪽 면 (u = x, 깊이 v = z 감소)
         cz = (lambda u, v: (u, v)) if face == 'W' else (lambda u, v: (H - 1 - v, u))
         UL = H if face == 'W' else W
-        ua, ub = max(uc - 12, 0), min(uc + 11, UL - 2)
+        ua, ub = max(uc - 9, 0), min(uc + 9, UL - 2)                 # v14: 19칸 = 기둥 4 + 열린 칸 5 × 3
         fvs = {}; miss = []
+        F2f = info['F2f']
         for u in range(ua, ub + 1):
             fv = next((v for v in range(0, 60) if inb(*cz(u, v)) and foot[cz(u, v)]), None)
             if fv is None: miss.append(u); continue
+            fw_ = next((v for v in range(fv, fv + 30) if inb(*cz(u, v)) and F2f[cz(u, v)]), None)   # 12/19 v13.9: 외벽(2층 외곽) 줄
+            if face == 'W': fv, fw_ = 32, None                                   # 12/19 v13.10: 서쪽 정면 일직선 x32 (바깥 띠는 뼈대에서 이미 걷음)
+            if fw_ is not None and fw_ > fv:                   # 외벽 앞 1층 띠(튀어나온 기초·바닥판) = 입구 앞은 걷어 냄 → 외벽 바로 밑에 기둥 (실게임 사진 006·012·017)
+                for v in range(fv, fw_):
+                    z, x = cz(u, v)
+                    for y in range(0, 9): put(y, z, x, 0)
+                    put(-1, z, x, B('stone_bricks') if (u - ua) % 2 else B('polished_andesite'))   # 인도 포장
+                fv = fw_
             path = []; ok = False
             for v in range(fv, fv + 45):
                 z, x = cz(u, v)
@@ -155,16 +163,16 @@ def run(s, mall, pl_out, yi, B, i0, k0):
                 path.append((z, x))
             if not ok: miss.append(u); continue
             for z, x in path:
-                for y in range(0, 5): put(y, z, x, 0)
+                for y in range(0, 6): put(y, z, x, 0)
                 put(-1, z, x, SMS)
             fvs[u] = fv
         cols = []
-        for k in (4, 9, 14, 19):                               # 기둥 4개 → 열린 칸 5개 (각 4칸)
+        for k in (3, 7, 11, 15):                               # 기둥 4개 → 열린 칸 5개 (각 3칸)
             u = ua + k
             if u in fvs:
                 z, x = cz(u, fvs[u])
                 put(0, z, x, B('yellow_concrete')); put(1, z, x, B('black_concrete'))
-                for y in (2, 3, 4): put(y, z, x, CON)
+                for y in (2, 3, 4, 5): put(y, z, x, CON)
                 cols.append((z, x))
         # 구역 글자: 입구 옆 안쪽 벽(안에서 보이는 면)에 3×5 · 안에서 바깥쪽을 보고 읽는 방향
         letter = None
@@ -189,6 +197,15 @@ def run(s, mall, pl_out, yi, B, i0, k0):
                         if rows[r_][c] == '#': put(4 - r_, z, x, B('black_concrete'))
                 letter = [t[1] for t in spots]; break
         rep['park'][L] = dict(face=face, u=(ua, ub), opened=len(fvs), miss=len(miss), cols=cols, letter=letter)
+    # 12/19 v13.10: 서쪽 정면 일직선 — 정면 줄(x32) 바로 앞 6칸에 남은 덩어리(옛 1층 띠 · 바닥판 조각) 정리. 유리 탑 3곳 칸은 그대로
+    TOWER_Z = [(38, 53), (174, 186), (302, 317)]
+    ncl = 0
+    for z in range(11, 342):
+        if any(a <= z < b for a, b in TOWER_Z): continue
+        for x in range(26, 32):
+            for y in range(1, 45):
+                if g(y, z, x) != 0: put(y, z, x, 0); ncl += 1
+    rep['front_clean'] = ncl
     rep['added'] = place_real(s, mall)
     return rep
 
@@ -202,7 +219,7 @@ def s_pal(s, b):
     return PAL[b] if b else 'air'
 
 
-REAL_KEYS = [('정문 홀 에스컬레이터 (길이 14)', 'ic_escalator_l14'), ('정문 홀 에스컬레이터 (길이 18)', 'ic_escalator_l18'), ('정문 홀 에스컬레이터 (길이 20)', 'ic_escalator_l20'),
+REAL_KEYS = [('승합차', 'ic_car_van'), ('승용차', 'ic_car_sedan'), ('정문 홀 에스컬레이터 (높이 7)', 'ic_escalator7'), ('정문 홀 에스컬레이터 (길이 14)', 'ic_escalator_l14'), ('정문 홀 에스컬레이터 (길이 18)', 'ic_escalator_l18'), ('정문 홀 에스컬레이터 (길이 20)', 'ic_escalator_l20'),
              ('회전문', 'ic_revolving_door'), ('엘리베이터 2대', 'ic_elevator_pair'), ('경비 초소', 'ic_guard_booth'), ('컨테이너 (초록)', 'ic_container_green'),
              ('콘크리트 방벽', 'ic_jersey_barrier'), ('모래주머니 진지', 'ic_sandbag_wall')]
 

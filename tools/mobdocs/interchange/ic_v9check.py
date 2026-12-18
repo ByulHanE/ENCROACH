@@ -31,7 +31,7 @@ def mall_rows(pl, L):
         Y = min(e['y'] for e in es) - off
         if es[0]['key'] == 'ic_escalator_down8': Y += 8                 # 1층(y0)에서 지하로 내려가는 몸체 — 표 y = 위 끝(1층)
         if es[0]['key'] == 'ic_escalator_down4': Y += 4                 # v13: 주차장(y0)에서 1층(y4)으로 — 표 y = 위 끝(1층)
-        if es[0]['key'] == 'ic_escalator6' and '주차장' in m['이름'] and Y == 0: Y += 4   # 12/16: 주차장 바닥에서 오르는 6칸 에스컬레이터 — 표 y = 위 끝(1층 몰 로컬 y4)
+        if es[0]['key'] in ('ic_escalator6', 'ic_escalator7') and '주차장' in m['이름'] and Y == 0: Y += 4   # 12/16: 주차장 바닥에서 오르는 6칸 에스컬레이터 — 표 y = 위 끝(1층 몰 로컬 y4)
         H = max(e['h'] for e in es)
         fronts = {ic_rot.CW[e['front']] for e in es}
         mx, mz, my = int(m['x']), int(m['z']), int(m['y'] or 0)

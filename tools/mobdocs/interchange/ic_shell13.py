@@ -19,8 +19,23 @@ import ic_shell
 from ic_shell import B, PAL, Y0, yi
 SINK = 0                                   # 12/16: 지하로 내리던 것 취소 (주차장 = 지상)
 STRETCH = 2                                # 12/16 사용자 결정: 1층 바닥 = 땅에서 6칸(1.5층) — 주차장 층을 2칸 늘림. 월드 y = 몰 로컬 y (y≤1) · 몰 로컬 y + 2 (y≥2)
-def wy(y): return y if y <= 1 else y + STRETCH
-NY = 45                                   # y −16 .. 28 (유리 탑 24 + 로고 3)
+# 12/19 v14 층 높이 (월드): 주차장 바닥 y0 · 주차장 높이 6 (y0~5) · 1층 바닥판 y6 · 1층 걷는 높이 y7 · 1층 안 높이 5 (y7~11)
+#   · 2층 바닥판 y12 · 2층 걷는 높이 y13 · 2층 안 높이 6 (y13~18) · 지붕 y19 · 그 위 외벽(파라펫) · 유리 탑
+#   몰 로컬: 주차장 0~2 · 1층 바닥판 3 · 1층 4~8 · 2층 바닥판 9 · 2층 10~19 · 지붕 20 → 로컬 2층 안 15~18 네 층을 접음
+def wy(y):
+    if y <= 1: return y
+    if y <= 14: return y + 3
+    if y <= 18: return 17
+    return y - 1
+def LOCAL_OF(w):
+    if w <= 1: return w
+    if w <= 4: return 1                     # 주차장 가운데 칸을 늘림 (0 · 1 · 1 · 1 · 1 · 2)
+    if w <= 17: return w - 3
+    return w + 1                            # 월드 18 = 로컬 19 (2층 천장 · 조명) · 19 = 지붕 로컬 20
+def wy_floor(level): return {'P': 0, '1F': 7, '2F': 13, 'ROOF': 19}[level]
+NY = 61                                   # y −16 .. 44 (12/19 v13.9: 외벽 30 · 유리 탑 36 + 로고 3 · 늘림 2)
+WEST_PLANE, WEST_Z0, WEST_Z1 = 32, 11, 341   # 12/19 v13.10: 서쪽 정면 일직선 (ULTRA 구간 외벽 줄 x32 에 맞춤)
+WALL_TOP = 30                             # 12/19 v13.9 실게임: 외벽 높이 = 주차장 높이의 6~7배 (몰 로컬 30 → 월드 32) · 지붕(로컬 20)은 그대로, 위는 파라펫 벽
 ic_shell.NY = NY
 W7, H7 = 225, 359                          # v7 로컬 x · z
 AIR = 0
@@ -68,7 +83,7 @@ FONT = {  # 5줄 블록 글자 (# = 블록) — 큰 벽 로고용
     'O': ['.##.', '#..#', '#..#', '#..#', '.##.'], 'P': ['###.', '#..#', '###.', '#...', '#...'], 'R': ['###.', '#..#', '###.', '#.#.', '#..#'],
     'S': ['.###', '#...', '.##.', '...#', '###.'], 'T': ['###', '.#.', '.#.', '.#.', '.#.'], 'Y': ['#.#', '#.#', '.#.', '.#.', '.#.'], ' ': ['..', '..', '..', '..', '..']}
 BIRD = ['.##..', '####.', '.####', '..##.', '.#.#.']                 # 고샨 '빨간 새 로고' (단순 도트)
-WALL_TEXT = {'F031': 'GOSHAN HYPERMARKET', 'F036': 'OLI'}             # 벽 큰 글씨 (실제 브랜드명 — 사용자 결정)
+WALL_TEXT = {'F031': 'GOSHAN HYPERMARKET', 'F036': 'OLI', 'F043': 'HYPERMARKET', 'F044': 'GOSHAN'}             # 벽 큰 글씨 (실제 브랜드명 — 사용자 결정)
 LOGO_PROPS = {'F005': 'ic_logo_idea', 'F011': 'ic_logo_ultra', 'F019': 'ic_logo_oli'}   # 작은 로고 = 글씨 그린 판 오브젝트
 
 def text_cells(txt):
@@ -224,7 +239,7 @@ def build(log=print):
                 col(z, x, 20, 20, RF)                                         # 지붕
     # 외벽: 2층(지붕) 외곽 둘레 = y0..20 + 파라펫 y21
     b2 = boundary(F2f)
-    for z, x in zip(*np.nonzero(b2)): col(z, x, 0, 20, WALLB); col(z, x, 21, 21, PAR)
+    for z, x in zip(*np.nonzero(b2)): col(z, x, 0, WALL_TOP, WALLB); col(z, x, WALL_TOP + 1, WALL_TOP + 1, PAR)
     # 1층 외곽이 더 넓은 띠: 바깥 가장자리 y0..4
     b1 = boundary(F1) & ~F2f
     for z, x in zip(*np.nonzero(b1)): col(z, x, 0, 4, WALLB)          # 1층 높이 띠 가장자리 (12/16 지상 주차장으로 되돌림)
@@ -232,6 +247,22 @@ def build(log=print):
     bp = boundary(FP) & ~F1 & ~F2f
     for z, x in zip(*np.nonzero(bp)): col(z, x, 0, 4, WALLB)          # 지상 주차장 둘레 (12/16 되돌림)
     stats['외벽 칸'] = int(b2.sum()); stats['띠 가장자리 칸'] = int(b1.sum()); stats['주차장 둘레 칸'] = int(bp.sum())
+    # 12/19 v13.10 사용자: "정문 3곳(유리 탑) 말고는 유리 입구 없음 · 튀어나온 입구 칸 빼면 건물 외관은 일직선으로 다 이어짐"
+    #   → 서쪽 정면 = x WEST_PLANE 한 줄 (z WEST_Z0..WEST_Z1). 그보다 바깥으로 나온 1층 띠·주차장 칸은 걷어 인도로, 안쪽으로 들어간 곳(IDEA · OLI x37)은 외벽을 앞으로 채워 맞춤
+    west_fill = 0; west_cut = 0
+    for z in range(WEST_Z0, WEST_Z1 + 1):
+        xs_ = np.nonzero(b2[z])[0]
+        if not len(xs_): continue
+        wx0 = int(xs_.min())
+        for x in range(0, WEST_PLANE):                                        # 바깥으로 나온 칸 걷음
+            if foot[z, x]:
+                col(z, x, 0, NY + Y0 - 1, AIR); col(z, x, -1, -1, SMS); west_cut += 1
+        if wx0 < WEST_PLANE:                                                  # 나온 곳 = 걷은 뒤 정면 줄에 외벽
+            col(z, WEST_PLANE, 0, WALL_TOP, WALLB); col(z, WEST_PLANE, WALL_TOP + 1, WALL_TOP + 1, PAR)
+        for x in range(WEST_PLANE, wx0):                                      # 들어간 곳 = 외벽 채움 (정면 판 + 뒤 채움)
+            col(z, x, -16, -2, B('stone')); col(z, x, -1, -1, SMS)
+            col(z, x, 0, WALL_TOP, WALLB); col(z, x, WALL_TOP + 1, WALL_TOP + 1, PAR); west_fill += 1
+    stats['정면 일직선 채움 · 걷음'] = (west_fill, west_cut)
 
     # 외관 F (외벽 바깥 면 색 · 유리 탑 · 로고 · 현수막)
     face_cells = {'서쪽 면': {}, '동쪽 면': {}, '북쪽 면': {}, '남쪽 면': {}}
@@ -241,6 +272,8 @@ def build(log=print):
     for x in range(W7):
         zs = np.nonzero(b2[:, x])[0]
         if len(zs): face_cells['북쪽 면'][x] = int(zs.min()); face_cells['남쪽 면'][x] = int(zs.max())
+    for z in range(WEST_Z0, WEST_Z1 + 1):
+        if z in face_cells['서쪽 면']: face_cells['서쪽 면'][z] = WEST_PLANE      # 12/19 v13.10: 서쪽 정면 일직선
     out_dir = {'서쪽 면': (-1, 0), '동쪽 면': (1, 0), '북쪽 면': (0, -1), '남쪽 면': (0, 1)}
     facade_done = []; towers = {}; tower_cells = set(); logo_cells = {}
     for r in L:
@@ -248,6 +281,7 @@ def build(log=print):
         face = r['구역']; a, b = int(r['x']), int(r['z']); y0 = int(r['y'] or 0); h = int(r['높이'] or 0)
         m = re.search(r'#([0-9A-Fa-f]{6})', r['방향']); colr = hexblock('#' + m.group(1)) if m else 'light_gray_concrete'
         nm = r['이름']; dx, dz = out_dir[face]
+        if r['ID'] in WALL_TEXT: facade_done.append((r['ID'], 0)); continue      # 12/19: 큰 글씨 줄은 아래 글씨 단계에서만 (바탕 = 그 자리 외벽 그대로 · 띠로 칠하지 않음)
         proj = 3 if '3칸' in nm else (2 if '2칸' in nm or '튀어나옴' in nm else 0)
         glass = '유리' in nm and ('탑' in nm or '벽' in nm or '커튼' in nm)
         n = 0
@@ -258,18 +292,38 @@ def build(log=print):
             else:
                 if t not in face_cells[face]: continue
                 wx, wz = t, face_cells[face][t]
-            if proj:                                                     # 유리 탑: 바깥으로 튀어나온 상자 (은색 틀 격자 + 유리)
-                for k in range(1, proj + 1):
+            if proj:                                                     # 12/19 v13.9 실게임 유리 탑: 8각(모서리 깎음) · 2단(아래 넓은 유리 → 위 좁은 유리) · 단마다 철제 차양 · 흰 틀
+                T1 = min(y0 + h - 1, 22)                                     # 아래 단 꼭대기 (몰 로컬)
+                def foot_at(tt, top):                                        # 이 t 줄에서 튀어나오는 깊이 (위 단은 양끝 2칸 들이고 1칸 얕게)
+                    if top:
+                        if tt < a + 2 or tt > b - 3: return 0
+                        d_ = proj - 1
+                        return d_ - 1 if tt in (a + 2, b - 3) else d_
+                    return proj - 1 if tt in (a, b - 1) else proj
+                for yy in range(y0, y0 + h):
+                    if yy < 0: continue
+                    top = yy > T1
+                    dep = foot_at(t, top)
+                    for k in range(1, proj + 1):
+                        cx, cz = wx + dx * k, wz + dz * k
+                        if not (0 <= cx < W7 and 0 <= cz < H7): continue
+                        if k > dep: continue
+                        nb = lambda tt, kk: 1 <= kk <= foot_at(tt, top)
+                        edge = not (nb(t - 1, k) and nb(t + 1, k) and nb(t, k + 1))
+                        if not edge: V[yi(yy), cz, cx] = AIR; continue
+                        corner = not nb(t - 1, k) or not nb(t + 1, k)
+                        frame = corner or (t - a) % 4 == 0 or yy % 6 == 0
+                        V[yi(yy), cz, cx] = B('white_concrete') if frame else B('glass')
+                        tower_cells.add((cz, cx))
+                for k in range(0, proj + 2):                                  # 차양: 아래 단 꼭대기(T1+1) · 맨 위(y0+h) — 단 밖으로 1칸 더
                     cx, cz = wx + dx * k, wz + dz * k
                     if not (0 <= cx < W7 and 0 <= cz < H7): continue
-                    edge = (t in (a, b - 1)) or k == proj
-                    for y in range(y0, y0 + h):
-                        if y < 0: continue
-                        frame = (t - a) % 4 == 0 or t in (a, b - 1) or y % 4 == 0
-                        V[yi(y), cz, cx] = B('light_gray_concrete') if frame and edge else (B('glass') if edge else AIR)
-                    V[yi(y0 + h), cz, cx] = B('light_gray_concrete')
-                    if y0 == 0: V[yi(-1), cz, cx] = SMS
-                    tower_cells.add((cz, cx))
+                    for top, yc in ((False, T1 + 1), (True, y0 + h)):
+                        dep = foot_at(t, top); dep2 = max(dep, foot_at(t - 1, top), foot_at(t + 1, top))
+                        if dep2 == 0: continue
+                        if k <= dep2 + 1 and (k >= 1 or yc > WALL_TOP):
+                            V[yi(yc), cz, cx] = B('polished_blackstone_slab[type=bottom]') if k > dep else B('polished_blackstone')
+                    if y0 == 0 and 1 <= k <= foot_at(t, False): V[yi(-1), cz, cx] = SMS
                 towers[(face, t)] = (wx + dx * proj, wz + dz * proj)
             elif r['ID'] in LOGO_PROPS:                                   # 작은 로고: 글씨 그린 판 오브젝트 (사이트 단계에서 놓음) · 자리만 기록
                 if (face, t) in towers: cx, cz = towers[(face, t)]
@@ -277,9 +331,17 @@ def build(log=print):
                 logo_cells.setdefault(r['ID'], []).append((cx, cz))
             elif glass:
                 for y in range(max(y0, 0), y0 + h): V[yi(y), wz, wx] = B('glass')
+            elif '현수막' in nm or '광고판' in nm:                       # 12/19 v13.9: 광고판 = 검은 테두리 · 위 색 띠 · 아래 흰 바탕 글줄 (실게임 사진처럼 무늬 없는 판 대신)
+                for y in range(max(y0, 0), y0 + h):
+                    if y > WALL_TOP: continue
+                    if t in (a, b - 1) or y in (y0, y0 + h - 1): blk = 'black_concrete'
+                    elif y >= y0 + (h * 6) // 10: blk = colr
+                    elif y % 2 == 0 and (t - a) % 4 != 0 and a + 1 < t < b - 2: blk = 'gray_concrete'
+                    else: blk = 'white_concrete'
+                    V[yi(y), wz, wx] = B(blk)
             else:
                 for y in range(max(y0, 0), y0 + h):
-                    if y > 20: continue
+                    if y > WALL_TOP: continue
                     rib = (t % 3 == 0) and '패널' in nm
                     blk = colr
                     if rib: blk = {'yellow_concrete': 'yellow_terracotta', 'blue_concrete': 'light_blue_terracotta', 'light_gray_concrete': 'white_terracotta',
@@ -378,10 +440,11 @@ def build(log=print):
                     V[yi(y), z, x] = LAMP; nl += 1
     stats['조명'] = nl
     # 12/16: 주차장 층 높이 늘림 — 몰 로컬 y1 층(주차장 가운데 칸)을 STRETCH번 더 끼워 넣음 → 주차장 바닥 y0 · 1층 바닥판 y5 · 1층 걷는 높이 y6 · 2층 y12 · 지붕 y22
+    # 12/19 v14 (사용자: 주차장 6칸 · 1층 낮춤 · 2층도 맞춤): 층 높이 다시 맞춤 = 몰 로컬 층을 골라 월드 층으로 (LAYERS)
     Vs = np.zeros_like(V)
-    Vs[:yi(1) + 1] = V[:yi(1) + 1]
-    for k in range(STRETCH): Vs[yi(2 + k)] = V[yi(1)]
-    Vs[yi(2 + STRETCH):] = V[yi(2):NY - STRETCH]
+    for wyv in range(Y0, Y0 + NY):
+        ly = LOCAL_OF(wyv)
+        if ly is not None and Y0 <= ly < Y0 + NY: Vs[yi(wyv)] = V[yi(ly)]
     V = Vs
     log('v13 뼈대', dict(stats), '외관', len(facade_done), '문', len(door_done), '계단 구멍', len(stair_done), '난간', len(rail_done))
     # v6 배열로 (V6[y, z6, x6] = V7[y, x6, 224 − z6])

@@ -1,1 +1,0 @@
-{"parent":"block/block","ambientocclusion":false,"textures":{"t":"encroach:block/ic/ic_toilet_stall","particle":"encroach:block/ic/ic_toilet_stall"},"elements":[{"from":[0.0,0,0],"to":[1.5,16,16],"faces":{"west":{"uv":[7.75,0.125,8.75,1.125],"texture":"#t"},"east":{"uv":[10.5,0.125,11.5,1.125],"texture":"#t"}}}],"render_type":"minecraft:cutout"}

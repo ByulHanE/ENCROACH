@@ -1,1 +1,0 @@
-{"parent":"block/block","ambientocclusion":false,"textures":{"t":"encroach:block/ic/ic_tanker_truck","particle":"encroach:block/ic/ic_tanker_truck"},"elements":[{"from":[0,0,0],"to":[16,16,10.0],"faces":{"south":{"uv":[0.375,9.4375,0.875,9.9375],"texture":"#t"}}}],"render_type":"minecraft:translucent"}

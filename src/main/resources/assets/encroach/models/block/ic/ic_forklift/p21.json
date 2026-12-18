@@ -1,1 +1,0 @@
-{"parent":"block/block","ambientocclusion":false,"textures":{"t":"encroach:block/ic/ic_forklift","particle":"encroach:block/ic/ic_forklift"},"elements":[{"from":[14.0,0,0],"to":[16,6.0,16],"faces":{"west":{"uv":[12.375,5.5,13.375,5.875],"texture":"#t"},"up":{"uv":[0.75,3.0,0.875,4.0],"texture":"#t"}}}],"render_type":"minecraft:cutout"}

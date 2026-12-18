@@ -351,7 +351,7 @@ class Site:
         s.put(66, 0, 383, 'campfire[lit=false]')
         s.obj('ic_container_grey', 76, 0, 386, 'W', src='Z011')
         # Z014 멈춘 화물열차 (109,347) 10×55 — 철길 위 화물칸 4량 (블록)
-        cells = [c for c in s.line_cells(s.RAIL) if 347 <= c[1] <= 401]
+        cells = [c for c in s.line_cells(s.RAIL) if 347 <= c[1] <= 401] if any(r['ID'] == 'Z012' for r in s.LIST) else []   # 12/19: 목록에서 빠지면 열차 안 놓음
         for j, (x, z) in enumerate(cells):
             seg = (z - 347) % 14
             if seg == 13: continue                                                     # 칸 사이 연결
@@ -382,9 +382,10 @@ class Site:
         for x in range(x0, x0 + w): s.put(x, 3, z0 + d - 1, 'red_wool' if x % 2 else 'white_wool')
         by = {r['ID']: r for r in s.LIST}
         for sid, key in (('S0002', 'ic_container_red10'), ('S0003', 'ic_reach_stacker'), ('S0004', 'ic_container_pile10'), ('S0006', 'ic_btr'), ('S0008', 'ic_ultra_tower')):
+            if sid not in by: continue                                                 # 12/19: 목록에서 빠진 것(차량) 안 놓음
             r = by[sid]; s.fit(key, int(r['x']), int(r['z']), int(r['가로']), int(r['세로']), r['방향'][-1:], sid)
         cars = ['ic_car_burnt', 'ic_car_sedan', 'ic_car_hatch', 'ic_car_van', 'ic_car_suv', 'ic_car_burnt']
-        for x in range(307, 345, 4):                                                    # S0005 (307,473) 40×14 안
+        for x in (range(307, 345, 4) if 'S0005' in by else ()):                         # S0005 (307,473) 40×14 안 · 12/19 v13.10: 사용자 '사진에서 본 차 말고 다 제거' → 목록에서 빠지면 안 놓음
             for zz, f in ((473, 'N'), (480, 'S')):
                 if R.random() < 0.85: s.obj(R.choice(cars), x + R.randint(0, 1), 0, zz + R.randint(0, 1), f, src='S0005')
         s.obj('ic_stop_barrier', 574, 0, 481, 'E', src='S0007'); s.obj('ic_quarantine_barrier', 574, 0, 497, 'E', src='S0007')
@@ -495,7 +496,10 @@ class Site:
              ('ic_rooftop_mg_nest', 36, 37, 15, 'N'), ('ic_rooftop_tarp_screen', 12, 40, 15, 'N')]
         # v9: 자리 · 크기 · 방향은 허용목록 P001~P041 (발전소 로컬, 사이트 = +450, +7) 그대로 · 높이 층(1층 0 · 중2층 복도 7 · 옥상 15)만 위 목록 값
         PL = [r for r in s.LIST if r['구분'] == '발전소']
-        for (key, _x, _z, y, _f), r in zip(O, PL):
+        PLd = {r['ID']: r for r in PL}
+        for i_, (key, _x, _z, y, _f) in enumerate(O):                                  # 12/19: 목록 순서(P001~) ↔ 위 표 순서 · 목록에서 빠진 줄(차량)은 안 놓음
+            r = PLd.get('P%03d' % (i_ + 1))
+            if r is None: continue
             X, Z, W_, D_ = int(r['x']) + px, int(r['z']) + pz, int(r['가로']), int(r['세로'])
             want = r['방향'] if r['방향'] in ('N', 'E', 'S', 'W') else None
             p = ic_place.PROPS[key]; native = 'W' if key in ic_place.W_NATIVE else 'N'
@@ -601,7 +605,7 @@ def park_link_final(s, mall, min_sz=120):
     return links
 
 ENT_UP = {'D009': 'IDEA 정문', 'D007': '갤러리 중앙 입구', 'D010': 'OLI 정문'}              # 땅 높이 유리 탑 → 안에서 계단 6단으로 1층(월드 y6)까지 (사진)
-ENT_PARK = {'D017': 'IDEA 북 입구', 'D006': '갤러리 북 입구', 'D008': '갤러리 남 입구', 'D018': 'OLI 남 입구'}   # 12/16 사용자: 땅 높이에서 지상 주차장으로 이어짐
+ENT_PARK = {}   # 12/19 v13.10: D006 · D008 (서쪽 유리 입구) 없앰 — 사용자: 정문 3곳 말고 유리 입구 없음   # 12/16 사용자: 땅 높이에서 지상 주차장으로 이어짐
 ENT_DOCK = {'D013': 'IDEA 동측 하역장', 'D014': 'IDEA 동측 하역장', 'D015': 'OLI 동측 하역장', 'D016': 'OLI 동측 하역장'}   # 12/16 사용자: 하역장 땅 높이 부분 → 지상 주차장
 
 def entrance_cut(s, mall=()):
@@ -752,6 +756,7 @@ def parking_open(s):
         for x in range(W):
             if not (FP[z, x] and free(z, x)) or ROOMB[z, x]: continue
             for dz, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                if dx == -1 and ic_shell13.WEST_Z0 <= z <= ic_shell13.WEST_Z1: continue   # 12/19 v13.10: 서쪽 정면은 일직선 벽 · 주차장 입구는 A~D 만
                 path = []
                 for t in range(1, 6):
                     zz, xx = z + dz * t, x + dx * t
@@ -766,7 +771,7 @@ def parking_open(s):
     n = 0
     for (z, x), pillar in carve.items():
         if pillar: continue
-        for y in range(0, 5):
+        for y in range(0, 6):
             if g(y, z, x) != 0: s.G[yi(y), i0 + z, k0 + x] = 0; n += 1
         if g(-1, z, x) == 0: s.G[yi(-1), i0 + z, k0 + x] = B('smooth_stone')
     return len(carve), sum(1 for v in carve.values() if v), n

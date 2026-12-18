@@ -88,4 +88,9 @@ def elevator_pair():
     return m
 
 
-OBJS = [(240, esc14), (241, esc18), (242, esc20), (243, revolving_door), (244, elevator_pair)]
+def esc7():
+    from ic_objs_a import escalator
+    return escalator('ic_escalator7', '에스컬레이터 높이 7 (주차장↔1층 · 정문 홀 · 멈춤)', 7, False, 245)   # v14: 주차장 6칸 + 바닥판 → 1층 걷는 높이 y7
+
+
+OBJS = [(240, esc14), (241, esc18), (242, esc20), (243, revolving_door), (244, elevator_pair), (245, esc7)]
