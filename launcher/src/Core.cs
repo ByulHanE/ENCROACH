@@ -31,7 +31,7 @@ namespace Encroach.Launcher
                 }
             }
             catch { }
-            return "ByulHanE/ENCROACH-dist";
+            return "ByulHanE/ENCROACH";   // dist.json 을 못 읽을 때의 안전값 — 실제 배포 저장소로
         }
         static string Dl(string name) => "https://github.com/" + Repo + "/releases/latest/download/" + name;
         public static readonly string ManifestUrl = Dl("manifest.json");

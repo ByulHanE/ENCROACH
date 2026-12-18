@@ -23,10 +23,10 @@ namespace Encroach.Launcher
             if (!first) { showEvt.Set(); return 0; }   // 이미 켜져 있으면 그 창을 띄움
 
             System.Net.ServicePointManager.SecurityProtocol = System.Net.SecurityProtocolType.Tls12 | (System.Net.SecurityProtocolType)12288;
+            var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };   // dist.json 등 pack:// 리소스를 읽으려면 Paths 접근(=Repo 결정) 전에 Application 이 있어야 함
             Paths.Ensure();
             Log.Init();
 
-            var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
             app.DispatcherUnhandledException += (s, e) =>
             {
                 e.Handled = true;
