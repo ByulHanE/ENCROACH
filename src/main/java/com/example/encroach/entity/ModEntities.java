@@ -301,6 +301,11 @@ public final class ModEntities {
             () -> EntityType.Builder.<GolemRockEntity>of(GolemRockEntity::new, MobCategory.MISC).sized(1.3f, 1.3f)
                     .clientTrackingRange(8).updateInterval(2).build("golem_rock"));
 
+    /** 신호 플레어 발사체 (바라보는 방향+위로 쏘아 올라가 붉게 타며 천천히 낙하 · 착지하면 빛나는 플레어) */
+    public static final DeferredHolder<EntityType<?>, EntityType<FlareProjectile>> FLARE_PROJECTILE = ENTITIES.register("flare_projectile",
+            () -> EntityType.Builder.<FlareProjectile>of(FlareProjectile::new, MobCategory.MISC).sized(0.25f, 0.25f)
+                    .clientTrackingRange(10).updateInterval(1).setShouldReceiveVelocityUpdates(true).build("flare_projectile"));
+
     public static void init(IEventBus modBus) {
         ENTITIES.register(modBus);
         modBus.addListener(ModEntities::attributes);

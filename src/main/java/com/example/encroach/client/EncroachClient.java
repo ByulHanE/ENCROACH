@@ -193,6 +193,7 @@ public final class EncroachClient {
         event.registerEntityRenderer(ModEntities.MUD_CLOD.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
         event.registerEntityRenderer(ModEntities.VIDA_CORPSE.get(), com.example.encroach.client.npc.VidaCorpseRenderer::new);   // 비다 시체 (12/13)
         event.registerEntityRenderer(ModEntities.VIDA_GRENADE.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);   // 비다 수류탄 (M67 모양)
+        event.registerEntityRenderer(ModEntities.FLARE_PROJECTILE.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);   // 신호 플레어 발사체
         event.registerEntityRenderer(ModEntities.THROWN_SPEAR.get(), ThrownSpearRenderer::new);            // 요구 #305
         event.registerEntityRenderer(ModEntities.INFECTED_CHICKEN.get(), com.example.encroach.client.render.InfectedChickenRenderer::new);
         event.registerEntityRenderer(ModEntities.COCKATRICE_EGG.get(), com.example.encroach.client.render.CockatriceEggRenderer::new);

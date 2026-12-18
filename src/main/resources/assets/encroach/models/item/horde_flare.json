@@ -1,4 +1,7 @@
 {
+  "overrides": [
+    { "predicate": { "encroach:open": 0.5 }, "model": "encroach:item/horde_flare_open" }
+  ],
   "textures": {
     "0": "encroach:item/horde_flare",
     "particle": "encroach:item/horde_flare"
