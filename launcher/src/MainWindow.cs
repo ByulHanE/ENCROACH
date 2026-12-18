@@ -546,7 +546,12 @@ namespace Encroach.Launcher
         async Task Start()
         {
             // 모드팩이 정해져 있으면 바로 확인, 아니면 커스포지 설정부터
-            if (state.HasInstance) await Refresh();
+            if (state.HasInstance)
+            {
+                await Refresh();
+                // 실행 시 자동 설치: 업데이트가 감지되면 버튼 클릭 없이 바로 설치
+                if (check != null && !check.UpToDate && !working) await RunInstall();
+            }
             else StartSetup();
         }
 
