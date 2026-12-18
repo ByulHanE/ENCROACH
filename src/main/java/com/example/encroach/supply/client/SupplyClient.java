@@ -39,7 +39,7 @@ import org.joml.Vector3f;
  */
 public final class SupplyClient {
     private SupplyClient() {}
-    static final ResourceLocation WHITE = EncroachMod.id("textures/block/electric/white.png");
+    public static final ResourceLocation WHITE = EncroachMod.id("textures/block/electric/white.png");
 
     public static void init(IEventBus modBus) {
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(Supply.DROP.get(), DropRenderer::new));
@@ -117,7 +117,7 @@ public final class SupplyClient {
     static final float R = 2.3F, SKIRT = 4.0F, DOME = 1.5F, CONF = 1.9F;
 
     /** 둥근 흰 낙하산: 조각(gore) 12개 — 이음매는 살짝 들어가고 가운데는 부풀어 오름 · 꼭대기 통풍구 · 치마는 아래 안쪽으로 말림. 찢어지면 조각 몇 개가 없고 오그라듦 */
-    static void chute(VertexConsumer vc, PoseStack.Pose pose, boolean torn, float t, int light) {
+    public static void chute(VertexConsumer vc, PoseStack.Pose pose, boolean torn, float t, int light) {
         float breathe = 1F + Mth.sin(t / 9F) * 0.025F;                                             // 바람에 천이 숨쉬듯
         float shrink = torn ? 0.62F : 1F;
         Vec3[][] g = new Vec3[RINGS + 2][SEG];

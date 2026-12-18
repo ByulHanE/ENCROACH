@@ -347,6 +347,12 @@ public final class ParkourClient {
 
     // ================================================================ 3인칭 자세 (PlayerModelSmokeMixin → setupAnim 끝)
     public static void pose(PlayerModel<?> m, LivingEntity e, float age) {
+        if (e.hasEffect(com.example.encroach.effect.ModEffects.PARACHUTING)) {        // 넝마 낙하산: 양팔 위로 벌려 줄을 잡는 자세
+            arm(m, true, -2.5F, 0, -0.35F, 0.12F);
+            arm(m, false, -2.5F, 0, 0.35F, 0.12F);
+            m.leftSleeve.copyFrom(m.leftArm); m.rightSleeve.copyFrom(m.rightArm);
+            return;
+        }
         int[] a = animOf(e, age);
         if (a == null) return;
         int s = a[0];

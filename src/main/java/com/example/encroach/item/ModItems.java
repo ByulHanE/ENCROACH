@@ -195,6 +195,7 @@ public final class ModItems {
     /** 개 호루라기: 우클릭 · Curios 목걸이 칸 + 키 → 내 개들이 달려옴 */
     public static final DeferredItem<WhistleItem> WHISTLE = ITEMS.register("whistle", () -> new WhistleItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<HordeFlareItem> HORDE_FLARE = ITEMS.register("horde_flare", () -> new HordeFlareItem(new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<RagParachuteItem> RAG_PARACHUTE = ITEMS.register("rag_parachute", () -> new RagParachuteItem(new Item.Properties().stacksTo(8)));
 
     /** 담배 한 갑 (내구도 20 = 개비 수): 라이터나 성냥을 가진 채 우클릭하면 한 개비 피움 (com.example.encroach.smoke.Smoking) */
     public static final DeferredItem<CigarettePackItem> CIGARETTE_PACK = ITEMS.register("cigarette_pack", () -> new CigarettePackItem(new Item.Properties().durability(20)));
@@ -308,6 +309,7 @@ public final class ModItems {
                     for (int v = 1; v <= com.example.encroach.skill.Skill.VOLS; v++) out.accept(SkillChipItem.of(sk, v));
                 out.accept(QUEST_TERMINAL.get());
                 out.accept(HORDE_FLARE.get());
+                out.accept(RAG_PARACHUTE.get());
                 out.accept(RATION_TICKET.get());
                 out.accept(FLAMETHROWER.get());
                 out.accept(COLONY_CORE_SHARD.get());

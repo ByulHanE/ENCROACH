@@ -3410,5 +3410,6 @@
   "block.encroach.ic_escalator_l18": "Interchange: Escalator L18",
   "block.encroach.ic_escalator_l20": "Interchange: Escalator L20",
   "block.encroach.ic_revolving_door": "Interchange: Revolving Door",
-  "block.encroach.ic_elevator_pair": "Interchange: Elevator Pair"
+  "block.encroach.ic_elevator_pair": "Interchange: Elevator Pair",
+  "item.encroach.rag_parachute": "Rag Parachute"
 }

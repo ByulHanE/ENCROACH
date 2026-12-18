@@ -92,5 +92,10 @@ public final class ModEffects {
     public static final DeferredHolder<MobEffect, MobEffect> KIBBLE_GUT = EFFECTS.register("kibble_gut", () -> new KibbleGutEffect()
             .addAttributeModifier(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, id("kibble_gut_move"), -0.15, MUL));
 
+    /** 낙하산 전개 중 (넝마 낙하산) — 상태 표시용. 저속 낙하·조향은 core.Parachute, 캐노피·자세는 client 쪽. 아이콘·입자 없음, 우유로 안 풀림 */
+    public static final DeferredHolder<MobEffect, MobEffect> PARACHUTING = EFFECTS.register("parachuting",
+            () -> new MobEffect(net.minecraft.world.effect.MobEffectCategory.BENEFICIAL, 0xCFC8B0) {
+                @Override public void fillEffectCures(java.util.Set<net.neoforged.neoforge.common.EffectCure> c, net.minecraft.world.effect.MobEffectInstance i) {} });
+
     private ModEffects() {}
 }
