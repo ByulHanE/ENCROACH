@@ -265,6 +265,7 @@ public final class EncroachAi {
             if (cur != null && cur.isAlive()) AiWorld.lost(mob, d, cur, now);
             return;
         }
+        if (infected(t)) { e.setCanceled(true); return; }                                  // 감염체끼리는 서로를 대상으로 삼지 않음 (바닐라 물려받은 목표 · 보복 · 경보 · 소리 · 포식 모두 여기서 걸림)
         if (bypass == mob) { bypass = null; accept(mob, d, t, cur, now, false); return; }
         if (t instanceof com.example.encroach.entity.npc.PmcEntity && !AiConfig.FACTION_WAR.get()) { e.setCanceled(true); return; }
         if (now < d.scatterUntil) { e.setCanceled(true); return; }
