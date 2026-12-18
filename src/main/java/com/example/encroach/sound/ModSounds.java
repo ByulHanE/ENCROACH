@@ -10,6 +10,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class ModSounds {
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, EncroachMod.MOD_ID);
 
+    /** 비 올 때 재생되는 빗소리 앰비언스 루프 (sounds/ambient/rain.ogg) */
+    public static final DeferredHolder<SoundEvent, SoundEvent> RAIN_AMBIENT = SOUNDS.register("ambient.rain", () -> SoundEvent.createVariableRangeEvent(EncroachMod.id("ambient.rain")));
+
     /** 감염 박쥐 비명: 딸깍이는 초음파 연발 → 여러 목이 겹친 쇳소리 비명 → 젖은 꾸르륵 + 동굴 울림 */
     // ---- 반려견 (sounds/dog, tools/dog_sfx.py 로 합성 — 바닐라 늑대 소리를 쓰지 않음)
     /** 녹슨 바퀴 견인차 디젤 공회전 (12/12, tools/mobdocs/gangs/truck_idle_sfx.py 로 합성 — 되풀이용 2.4초) */

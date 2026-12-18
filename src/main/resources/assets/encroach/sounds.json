@@ -1,4 +1,12 @@
 {
+  "ambient.rain": {
+    "sounds": [
+      {
+        "name": "encroach:ambient/rain",
+        "stream": true
+      }
+    ]
+  },
   "bat_screech": {
     "subtitle": "subtitles.encroach.bat_screech",
     "sounds": [
