@@ -3405,5 +3405,10 @@
   "block.encroach.ic_ceiling_light": "Interchange: Ceiling Light",
   "item.encroach.infected_cow_spawn_egg": "Infected Cow Spawn Egg",
   "item.encroach.infected_sheep_spawn_egg": "Infected Sheep Spawn Egg",
-  "item.encroach.infected_hog_spawn_egg": "Infected Hog Spawn Egg"
+  "item.encroach.infected_hog_spawn_egg": "Infected Hog Spawn Egg",
+  "block.encroach.ic_escalator_l14": "Interchange: Escalator L14",
+  "block.encroach.ic_escalator_l18": "Interchange: Escalator L18",
+  "block.encroach.ic_escalator_l20": "Interchange: Escalator L20",
+  "block.encroach.ic_revolving_door": "Interchange: Revolving Door",
+  "block.encroach.ic_elevator_pair": "Interchange: Elevator Pair"
 }

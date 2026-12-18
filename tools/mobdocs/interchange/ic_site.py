@@ -16,7 +16,8 @@ OX, OZ = 256, 91                           # 사이트 = 몰 로컬 + (256, 91) 
 SX0, SZ0, SW, SH = -40, -40, 686, 668     # 부피 범위 (사이트 좌표)
 PS = (444, 7)                              # 발전소 부지 북서 모서리 (사이트, v10 = 서쪽으로 6칸 · 100 × 86)
 R = random.Random(1313)
-V9 = os.path.join(HERE, '도면_v13')                 # v13 (12/14)
+V9 = os.path.join(HERE, '도면_v13')
+V137_HALL = True                                   # 12/19 v13.7: 정문 = 실게임 홀·큰 계단 (ic_v137)                 # v13 (12/14)
 
 class Site:
     def __init__(s):
@@ -669,6 +670,7 @@ def entrance_cut(s, mall=()):
                     zz, xx = z + dz * t, x + dx * t
                     if not inb(zz, xx) or IN[zz, xx]: break
                     ground(zz, xx); t += 1
+                if V137_HALL: continue                                      # 12/19 v13.7: 6단 계단 대신 실게임 홀(hall_v137)
                 for k in range(6):                                          # 계단 6단: k단 = y k 에 계단 블록 · 밑은 콘크리트 · 위 4칸 비움
                     zz, xx = z + dz * (t + k), x + dx * (t + k)
                     if not inb(zz, xx): break
@@ -718,7 +720,7 @@ def entrance_cut(s, mall=()):
                 steps = len(path)
             else: steps = -1
             mouth.clear()
-        if mode == 'up':                                                    # 계단 옆: 아래(주차장 쪽)는 막고, 1층 쪽 가장자리엔 유리 난간
+        if mode == 'up' and not V137_HALL:                                  # 계단 옆: 아래(주차장 쪽)는 막고, 1층 쪽 가장자리엔 유리 난간
             run = set(s._stair_run); s._stair_run = []
             px, pz = (1, 0) if dx == 0 else (0, 1)
             for zz, xx in run:
@@ -778,7 +780,8 @@ def main():
     mall = [ic_rot.rot_obj(e) for e in pl.out]
     s.park_links = park_link_final(s, mall)
     s.popen = parking_open(s)                                  # 12/17: 1층 주차장 개방형 (바깥 벽 틈)
-    s.entr = entrance_cut(s, mall)                                   # 12/16: 바깥 출입문 (땅 높이 · 계단 · 주차장 연결)                     # 12/15: 실제 놓인 물건 크기로 지하 주차장 끊긴 곳 마지막 확인 · 잇기
+    s.entr = entrance_cut(s, mall)
+    import ic_v137; s.v137 = ic_v137.run(s, mall, pl.out, yi, B, OZ - SZ0, OX - SX0)   # 12/19 v13.7: 실게임 반영 (홀·계단 · 탑 · 주차장 A~D)                                   # 12/16: 바깥 출입문 (땅 높이 · 계단 · 주차장 연결)                     # 12/15: 실제 놓인 물건 크기로 지하 주차장 끊긴 곳 마지막 확인 · 잇기
     n = s.export(os.path.join(res, 'site.bin'))
     # 12/16: 주차장 층을 2칸 늘림 — 몰 로컬 y≥2 인 물건(1층 y4 · 2층 y10 · 외벽 로고 등)은 월드 y = 로컬 y + 2. 주차장 · 옥외 하역장(y0)은 그대로
     for e in mall:
@@ -795,6 +798,11 @@ def main():
     print('주차장 잇기', s.park_links)
     print('주차장 개방(튼 칸, 기둥, 블록)', s.popen)
     print('바깥 출입문 뚫기', s.entr)
+    print('v13.7', {k: v for k, v in s.v137.items() if k != 'removed'}); print('v13.7 뺀 물건', len(s.v137['removed']))
+    import csv as _c
+    with open(os.path.join(HERE, 'results', '실게임_제거목록.csv'), 'w', encoding='utf-8-sig', newline='') as f:
+        w_ = _c.writer(f); w_.writerow(['ID', 'key', 'x', 'y(몰 로컬)', 'z', '까닭'])
+        for e in s.v137['removed']: w_.writerow([e.get('src', ''), e['key'], e['x'], e['y'], e['z'], '12/19 v13.7 실게임 정문 홀·계단 자리 (사용자: 실제 게임 우선)'])
     print('walls', s.wall_n, 'trees', len(s.tree_ids), 'wrecks', len(s.wreck_ids), 'issues', s.issues[:10])
     return s, allo
 

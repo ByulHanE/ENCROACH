@@ -15,7 +15,7 @@ WEST_FRONT = set()                                                     # 앞이 
 
 def registered():
     out = []
-    for mod in ('ic_objs_a', 'ic_objs_b', 'ic_objs_c', 'ic_objs_d', 'ic_objs_e', 'ic_objs_f', 'ic_objs_g', 'ic_objs_h', 'ic_kits'):
+    for mod in ('ic_objs_a', 'ic_objs_b', 'ic_objs_c', 'ic_objs_d', 'ic_objs_e', 'ic_objs_f', 'ic_objs_g', 'ic_objs_h', 'ic_objs_i', 'ic_kits'):
         M = importlib.import_module(mod)
         for idx, fn in M.OBJS:
             ms = fn(); ms = ms if isinstance(ms, list) else [ms]
