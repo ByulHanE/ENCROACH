@@ -1,0 +1,8 @@
+{
+  "name": "encroach_gun.gun.rpk16.name",
+  "display": "encroach_gun:rpk16_display",
+  "data": "encroach_gun:rpk16_data",
+  "tooltip": "encroach_gun.gun.rpk16.desc",
+  "type": "mg",
+  "sort": 54
+}

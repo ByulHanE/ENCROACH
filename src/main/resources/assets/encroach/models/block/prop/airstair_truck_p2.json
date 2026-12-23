@@ -1,0 +1,153 @@
+{
+ "loader": "neoforge:composite",
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/airstair_truck",
+  "particle": "encroach:block/prop/airstair_truck"
+ },
+ "children": {
+  "solid": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/airstair_truck",
+    "particle": "encroach:block/prop/airstair_truck"
+   },
+   "render_type": "minecraft:cutout",
+   "elements": [
+    {
+     "from": [
+      3,
+      0,
+      0.8
+     ],
+     "to": [
+      16,
+      10,
+      16
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        13.9375,
+        4.25,
+        14.75,
+        4.875
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        3.0781,
+        7.625,
+        4.0301,
+        8.25
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        9.875,
+        4.25,
+        10.6875,
+        5.202
+       ],
+       "texture": "#t"
+      }
+     }
+    },
+    {
+     "from": [
+      6,
+      10,
+      6
+     ],
+     "to": [
+      10,
+      16,
+      10
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        4.0,
+        6.0,
+        4.25,
+        6.375
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        4.25,
+        6.0,
+        4.5,
+        6.375
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        4.5,
+        6.0,
+        4.75,
+        6.375
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        4.75,
+        6.0,
+        5.0,
+        6.375
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        12.5,
+        10.4688,
+        12.75,
+        10.7188
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  },
+  "glass": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/airstair_truck",
+    "particle": "encroach:block/prop/airstair_truck"
+   },
+   "render_type": "minecraft:translucent",
+   "elements": [
+    {
+     "from": [
+      4,
+      0,
+      0.2
+     ],
+     "to": [
+      16,
+      8,
+      0.8
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        0.75,
+        9.0,
+        1.5,
+        9.5
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

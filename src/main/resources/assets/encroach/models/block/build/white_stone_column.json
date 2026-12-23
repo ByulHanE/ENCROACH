@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "end": "encroach:block/build/white_stone_smooth",
+  "side": "encroach:block/build/white_stone_column"
+ }
+}

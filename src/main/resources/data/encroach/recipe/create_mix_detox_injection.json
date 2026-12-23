@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "encroach:purified_water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "encroach:detox_injection"
+    }
+  ]
+}

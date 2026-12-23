@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "encroach:empty_can"
+    }
+  ],
+  "processing_time": 80,
+  "results": [
+    {
+      "id": "minecraft:iron_nugget",
+      "count": 2
+    },
+    {
+      "id": "minecraft:iron_nugget",
+      "chance": 0.5
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/monument_solenne",
+  "particle": "encroach:block/prop/monument_solenne"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    3
+   ],
+   "to": [
+    16,
+    16,
+    14
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.875,
+      0.75,
+      1.875,
+      1.75
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      9.625,
+      0.75,
+      10.625,
+      1.75
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

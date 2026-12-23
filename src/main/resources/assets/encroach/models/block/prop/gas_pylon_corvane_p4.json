@@ -1,0 +1,50 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/gas_pylon_corvane",
+  "particle": "encroach:block/prop/gas_pylon_corvane"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    6
+   ],
+   "to": [
+    16,
+    16,
+    10
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.875,
+      1.75,
+      3.75,
+      3.75
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      3.75,
+      1.75,
+      5.625,
+      3.75
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      8.0,
+      1.75,
+      8.5,
+      3.75
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

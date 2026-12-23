@@ -1,0 +1,50 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+description='''
+잠식(가칭): 기생 균류가 월드를 단계별로 잠식하는 생존 모드.
+TaCZ 가 설치되어 있으면 총소리를 듣고 감염체가 몰려옴.
+'''
+
+[[mixins]]
+config="${mod_id}.mixins.json"
+
+[[mixins]]
+config="${mod_id}.tacz.mixins.json"
+
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="${neo_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+# ZeroContact 는 선택 사항: 있으면 잠식 탄(조잡 · FMJ · AP)이 ZeroContact 탄 팩으로 들어감 — 잠식이 먼저 떠야 팩을 미리 풀어 둠
+[[dependencies.${mod_id}]]
+    modId="zerocontact"
+    type="optional"
+    versionRange="*"
+    ordering="BEFORE"
+    side="BOTH"
+
+# TaCZ 는 선택 사항: 있으면 연동, 없어도 정상 작동
+[[dependencies.${mod_id}]]
+    modId="tacz"
+    type="optional"
+    versionRange="[1.2,)"
+    ordering="AFTER"
+    side="BOTH"
+

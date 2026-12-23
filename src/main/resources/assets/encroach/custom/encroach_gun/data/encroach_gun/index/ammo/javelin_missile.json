@@ -1,0 +1,6 @@
+{
+  "name": "encroach_gun.ammo.javelin_missile.name",
+  "display": "encroach_gun:javelin_missile_display",
+  "stack_size": 1,
+  "sort": 110
+}

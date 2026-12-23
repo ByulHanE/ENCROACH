@@ -1,0 +1,6 @@
+{
+  "namespace": "encroach_gun",
+  "dependencies": {
+    "minecraft": "[1.21.1]"
+  }
+}

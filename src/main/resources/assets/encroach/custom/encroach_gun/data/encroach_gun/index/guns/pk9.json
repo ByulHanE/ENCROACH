@@ -1,0 +1,8 @@
+{
+  "name": "encroach_gun.gun.pk9.name",
+  "display": "encroach_gun:pk9_display",
+  "data": "encroach_gun:pk9_data",
+  "tooltip": "encroach_gun.gun.pk9.desc",
+  "type": "smg",
+  "sort": 50
+}

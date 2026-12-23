@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "encroach:infested_dirt",
+    "encroach:infested_grass",
+    "encroach:pus_puddle"
+  ]
+}

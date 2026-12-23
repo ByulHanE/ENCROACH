@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "encroach:infected_human",
+    "encroach:infected_crawler",
+    "encroach:headless",
+    "encroach:infected_sheep",
+    "encroach:infected_cow",
+    "encroach:infected_hog",
+    "encroach:infected_wolf",
+    "encroach:infected_horse",
+    "encroach:infected_villager",
+    "encroach:soldier_zombie",
+    "encroach:hazmat_zombie"
+  ]
+}

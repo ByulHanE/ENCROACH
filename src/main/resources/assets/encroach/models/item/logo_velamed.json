@@ -1,0 +1,282 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/logo_velamed",
+  "particle": "encroach:block/prop/logo_velamed"
+ },
+ "elements": [
+  {
+   "from": [
+    -15.0,
+    -15.0,
+    7.233
+   ],
+   "to": [
+    31.0,
+    30.042,
+    8.192
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      6.0,
+      5.875
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      6.0,
+      0.0,
+      12.0,
+      5.875
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    -4.458,
+    5.604,
+    8.192
+   ],
+   "to": [
+    -2.542,
+    9.438,
+    8.767
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      12.0,
+      0.0,
+      12.25,
+      0.5
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      12.25,
+      0.0,
+      12.5,
+      0.5
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      12.5,
+      0.0,
+      12.5625,
+      0.5
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      12.5625,
+      0.0,
+      12.625,
+      0.5
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      13.25,
+      0.0,
+      13.5,
+      0.0625
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      13.5,
+      0.0,
+      13.75,
+      0.0625
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    18.542,
+    5.604,
+    8.192
+   ],
+   "to": [
+    20.458,
+    9.438,
+    8.767
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      12.625,
+      0.0,
+      12.875,
+      0.5
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      12.875,
+      0.0,
+      13.125,
+      0.5
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      13.125,
+      0.0,
+      13.1875,
+      0.5
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      13.1875,
+      0.0,
+      13.25,
+      0.5
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      13.75,
+      0.0,
+      14.0,
+      0.0625
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      14.0,
+      0.0,
+      14.25,
+      0.0625
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout",
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.36,
+    0.36,
+    0.36
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    2,
+    0
+   ],
+   "scale": [
+    0.15,
+    0.15,
+    0.15
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.3,
+    0.3,
+    0.3
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.2,
+    0.2,
+    0.2
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.22,
+    0.22,
+    0.22
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.22,
+    0.22,
+    0.22
+   ]
+  }
+ }
+}

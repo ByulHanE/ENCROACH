@@ -1,0 +1,44 @@
+{
+  "sort": 23,
+  "name": "encroach_gun.melee.baseball_bat_nailed.name",
+  "tooltip": "encroach_gun.melee.baseball_bat_nailed.desc",
+  "type": "lrtactical:normal",
+  "base_item": "lrtactical:melee",
+  "data": {
+    "attributes": {
+      "generic.attack_damage": 3.6
+    },
+    "draw_time": 12,
+    "put_away_time": 9,
+    "max_durability": 180,
+    "enchantment_value": 10,
+    "attack": {
+      "attack_left": {
+        "factor": 1.0,
+        "knockback": 0.3,
+        "cooldown": 10,
+        "delay": 4,
+        "durability_damage": 1,
+        "hitbox": {
+          "type": "cone",
+          "max_range": 3.0,
+          "max_angle": 80,
+          "exclude_self": true
+        }
+      },
+      "attack_right": {
+        "factor": 1.5,
+        "knockback": 0.8,
+        "cooldown": 21,
+        "delay": 9,
+        "durability_damage": 1,
+        "hitbox": {
+          "type": "cone",
+          "max_range": 3.2,
+          "max_angle": 50,
+          "exclude_self": true
+        }
+      }
+    }
+  }
+}

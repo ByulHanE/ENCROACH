@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "encroach:block/caravan/caravan_banner"
+    },
+    "facing=east": {
+      "model": "encroach:block/caravan/caravan_banner",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "encroach:block/caravan/caravan_banner",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "encroach:block/caravan/caravan_banner",
+      "y": 270
+    }
+  }
+}

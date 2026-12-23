@@ -1,0 +1,1 @@
+{"parent":"block/block","ambientocclusion":false,"textures":{"t":"encroach:block/ic/ic_jersey_barrier","particle":"encroach:block/ic/ic_jersey_barrier"},"elements":[{"from":[0,0,0],"to":[16,10.0,6.0],"faces":{"south":{"uv":[14.0,1.75,15.0,2.375],"texture":"#t"},"up":{"uv":[3.5,3.25,4.5,3.625],"texture":"#t"}}}],"render_type":"minecraft:cutout"}

@@ -1,0 +1,213 @@
+{
+  "_설명": "외부 모드 고정 목록 — 사용자가 업데이트를 정하기 전에는 이 버전만 공식 배포처에서 받음. 2026-12-14 사용자 mods 폴더 기준 (.disabled 제외).",
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.268",
+  "mods": [
+    {
+      "name": "Architectury API",
+      "file": "architectury-13.0.12-neoforge.jar",
+      "version": "13.0.12",
+      "source": "modrinth",
+      "project": "architectury-api",
+      "version_id": "xGfBrBzj",
+      "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/xGfBrBzj/architectury-13.0.12-neoforge.jar",
+      "sha1": "646dace27624ac08ad8d229fe15f6601a8b7fbb2"
+    },
+    {
+      "name": "Create",
+      "file": "create-1.21.1-6.0.10.jar",
+      "version": "6.0.10",
+      "source": "modrinth",
+      "project": "create",
+      "version_id": "UjX6dr61",
+      "url": "https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar",
+      "sha1": "0e97e49837bed766e6f28a4c95b04885d6acc353",
+      "compile": true
+    },
+    {
+      "name": "Curios API",
+      "file": "curios-neoforge-9.6.0-1.21.1.jar",
+      "version": "9.6.0",
+      "mr_slugs": [
+        "curios"
+      ],
+      "cf_slugs": [
+        "curios"
+      ],
+      "source": "curseforge",
+      "project": "curios",
+      "file_id": 9694505,
+      "url": "https://mediafilez.forgecdn.net/files/9694/505/curios-neoforge-9.6.0-1.21.1.jar",
+      "sha1": "110fa48c45be8d8421bf2e0bd706f11ec47cc7f8"
+    },
+    {
+      "name": "GeckoLib",
+      "file": "geckolib-neoforge-1.21.1-4.9.3.jar",
+      "version": "4.9.3",
+      "source": "modrinth",
+      "project": "geckolib",
+      "version_id": "Grwn5rUB",
+      "url": "https://cdn.modrinth.com/data/8BmcQJ2H/versions/Grwn5rUB/geckolib-neoforge-1.21.1-4.9.3.jar",
+      "sha1": "5cfe835472a5c5457ae9ac192d9d7b317454d5ac"
+    },
+    {
+      "name": "Iris Shaders",
+      "file": "iris-neoforge-1.8.14-beta.1+mc1.21.1.jar",
+      "version": "1.8.14-beta.1",
+      "source": "modrinth",
+      "project": "iris",
+      "version_id": "KduFYu4t",
+      "url": "https://cdn.modrinth.com/data/YL57xq9U/versions/KduFYu4t/iris-neoforge-1.8.14-beta.1%2Bmc1.21.1.jar",
+      "sha1": "1bd129cf7bce65d6b1c0543045f0620c98a0f885"
+    },
+    {
+      "name": "Kotlin for Forge",
+      "file": "kotlinforforge-5.13.0-all.jar",
+      "version": "5.13.0",
+      "source": "modrinth",
+      "project": "kotlin-for-forge",
+      "version_id": "9ZlVvei8",
+      "url": "https://cdn.modrinth.com/data/ordsPcFz/versions/9ZlVvei8/kotlinforforge-5.13.0-all.jar",
+      "sha1": "b1d5563f4e3db9ec4a4a2b371560aa171d6de237"
+    },
+    {
+      "name": "Living Wind",
+      "file": "LivingWind-NeoForge-1.21.1-v1.4.2.jar",
+      "version": "1.4.2",
+      "cf_slugs": [
+        "1743716",
+        "living-wind"
+      ],
+      "mr_slugs": [
+        "living-wind",
+        "livingwind"
+      ],
+      "source": "curseforge",
+      "project": "1743716",
+      "file_id": 9974590,
+      "url": "https://mediafilez.forgecdn.net/files/9974/590/LivingWind-NeoForge-1.21.1-v1.4.2.jar",
+      "sha1": "b146d92e4526d2433fbc135b077e65c156009e0b"
+    },
+    {
+      "name": "LR Tactical",
+      "file": "lrtactical-neoforge-1.21.1-0.4.4.jar",
+      "version": "0.4.4",
+      "cf_slugs": [
+        "lrtactical",
+        "lr-tactical"
+      ],
+      "source": "modrinth",
+      "project": "lr-tactical",
+      "version_id": "8PKufdk5",
+      "url": "https://cdn.modrinth.com/data/AiwNM9O0/versions/8PKufdk5/lrtactical-neoforge-1.21.1-0.4.4.jar",
+      "sha1": "3131b5a815e02cc1c7eaaa4322797ff49e7b913e",
+      "compile": true
+    },
+    {
+      "name": "Quantified API",
+      "file": "quantified api-omni-2.2.4.jar",
+      "version": "2.2.4",
+      "cf_slugs": [
+        "quantified-api"
+      ],
+      "source": "curseforge",
+      "project": "quantified-api",
+      "file_id": 9037916,
+      "url": "https://mediafilez.forgecdn.net/files/9037/916/quantified%20api-omni-2.2.4.jar",
+      "sha1": "b0da726a7b5d6729102d26c219b2187945df0d4c"
+    },
+    {
+      "name": "Rustling Leaves",
+      "file": "rustling_leaves-neoforge-1.21.1-2.9.0.jar",
+      "version": "2.9.0",
+      "cf_slugs": [
+        "rustling-leaves"
+      ],
+      "source": "modrinth",
+      "project": "rustling-leaves",
+      "version_id": "KhEa67jJ",
+      "url": "https://cdn.modrinth.com/data/Iawrz1d2/versions/KhEa67jJ/rustling_leaves-neoforge-1.21.1-2.9.0.jar",
+      "sha1": "39f4b738516ddf3723e9abae698388d24385abdb"
+    },
+    {
+      "name": "Sodium",
+      "file": "sodium-neoforge-0.8.15-mc1.21.1.jar",
+      "version": "0.8.15",
+      "source": "curseforge",
+      "project": "sodium",
+      "file_id": 10139633,
+      "url": "https://mediafilez.forgecdn.net/files/10139/633/sodium-neoforge-0.8.15-mc1.21.1.jar",
+      "sha1": "68c5a80d9b4d9a11ff585862cc2ad4b5d44f1d2e"
+    },
+    {
+      "name": "TaCZ Dynamic Bulletholes",
+      "file": "tacz_dynamic_bulletholes-1.21.1-neoforge-1.2.0.jar",
+      "version": "1.2.0",
+      "cf_slugs": [
+        "bullet-holes-tacz",
+        "tacz-bullet-holes",
+        "tacz-dynamic-bulletholes"
+      ],
+      "mr_slugs": [
+        "bullet-holes-tacz",
+        "tacz-bullet-holes"
+      ]
+    },
+    {
+      "name": "TaCZ Accel",
+      "file": "taczaccel-omni-1.3.6.jar",
+      "version": "1.3.6",
+      "cf_slugs": [
+        "tacza"
+      ],
+      "mr_slugs": [
+        "tacza",
+        "ItBozuE9"
+      ],
+      "source": "curseforge",
+      "project": "tacza",
+      "file_id": 9491082,
+      "url": "https://mediafilez.forgecdn.net/files/9491/82/taczaccel-omni-1.3.6.jar",
+      "sha1": "c02815ae5ed6d73b6228d7d0a57b8d44ba1e46cb"
+    },
+    {
+      "name": "TaCZ (Timeless and Classics Zero)",
+      "file": "tacz-neoforge-1.21.1-1.2.0-hotfix2.jar",
+      "version": "1.2.0-hotfix2",
+      "source": "modrinth",
+      "project": "timeless-and-classics-zero",
+      "version_id": "ynVt8gti",
+      "url": "https://cdn.modrinth.com/data/SzzJttH8/versions/ynVt8gti/tacz-neoforge-1.21.1-1.2.0-hotfix2.jar",
+      "sha1": "8237c346cb4c4f5ef34e489d11fca1c4deae0753",
+      "compile": true
+    },
+    {
+      "name": "YetAnotherConfigLib v3",
+      "file": "yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar",
+      "version": "3.8.2",
+      "mr_slugs": [
+        "yacl"
+      ],
+      "source": "modrinth",
+      "project": "yacl",
+      "version_id": "7TVdVtxF",
+      "url": "https://cdn.modrinth.com/data/1eAoo2KR/versions/7TVdVtxF/yet_another_config_lib_v3-3.8.2%2B1.21.1-neoforge.jar",
+      "sha1": "fe270c9f6e0a8142cf316944087f5109cef08bbb"
+    },
+    {
+      "name": "ZeroContact",
+      "file": "ZeroContact-1.21.1-neoforge-main-build-81-402b8c9.jar",
+      "version": "main-build-81-402b8c9",
+      "cf_slugs": [
+        "zerocontact",
+        "zero-contact"
+      ],
+      "source": "modrinth",
+      "project": "zerocontact",
+      "version_id": "ZbOSb3RN",
+      "url": "https://cdn.modrinth.com/data/KfjYGgAD/versions/ZbOSb3RN/ZeroContact-1.21.1-neoforge-main-build-81-402b8c9.jar",
+      "sha1": "e62cd44ebe9e94816fdec16eca78e80e130826f8"
+    }
+  ],
+  "_다음": "url 이 없는 모드(TaCZ Dynamic Bulletholes)는 배포 페이지를 확인해 채워야 함 — 그전까지 런처는 이 모드를 건너뜀. 버전 변경은 사용자가 정할 때만."
+}

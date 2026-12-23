@@ -1,0 +1,4 @@
+{
+  "_설명": "런처 설정 — 자동 빌드가 manifest.json 에 넣음. reportUrl = 오류 보고 중계 서버 주소 (relay/README.md 참고). 비어 있으면 오류 기록을 PC 에 모아 두었다가 주소가 생기면 보냄.",
+  "reportUrl": ""
+}

@@ -1,0 +1,8 @@
+{
+  "name": "encroach_gun.gun.m79.name",
+  "display": "encroach_gun:m79_display",
+  "data": "encroach_gun:m79_data",
+  "tooltip": "encroach_gun.gun.m79.desc",
+  "type": "rpg",
+  "sort": 61
+}

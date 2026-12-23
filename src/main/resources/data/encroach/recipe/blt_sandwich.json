@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "encroach:sliced_bread"
+    },
+    {
+      "item": "encroach:sliced_bread"
+    },
+    {
+      "item": "minecraft:cooked_porkchop"
+    },
+    {
+      "item": "encroach:lettuce"
+    },
+    {
+      "item": "encroach:tomato"
+    }
+  ],
+  "result": {
+    "id": "encroach:blt_sandwich",
+    "count": 2
+  }
+}

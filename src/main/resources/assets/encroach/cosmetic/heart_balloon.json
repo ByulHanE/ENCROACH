@@ -1,0 +1,126 @@
+{
+ "texture": "encroach:textures/cosmetic/heart_balloon.png",
+ "w": 64,
+ "h": 64,
+ "cubes": [
+  {
+   "bone": "body",
+   "from": [
+    2.5,
+    -12,
+    1.95
+   ],
+   "size": [
+    0,
+    16,
+    1
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "grow": [
+    0.0,
+    0.0,
+    -0.25
+   ],
+   "group": "str"
+  },
+  {
+   "bone": "body",
+   "from": [
+    -1,
+    -18.5,
+    1.4
+   ],
+   "size": [
+    7,
+    7,
+    2
+   ],
+   "uv": [
+    2,
+    0
+   ],
+   "group": "bal"
+  },
+  {
+   "bone": "body",
+   "from": [
+    2,
+    -12,
+    2.2
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "uv": [
+    20,
+    0
+   ],
+   "group": "bal"
+  }
+ ],
+ "groups": [
+  {
+   "name": "str",
+   "bone": "body",
+   "pivot": [
+    2.5,
+    4,
+    2.2
+   ],
+   "rot": [
+    -14,
+    0,
+    8
+   ],
+   "anim": {
+    "spring": {
+     "walk": 14,
+     "fwd": 70,
+     "side": 30,
+     "max": 25,
+     "k": 0.2,
+     "d": 0.08
+    },
+    "wiggle": [
+     4,
+     0,
+     6,
+     0.08
+    ]
+   }
+  },
+  {
+   "name": "bal",
+   "bone": "body",
+   "pivot": [
+    2.5,
+    -12,
+    2.4
+   ],
+   "parent": "str",
+   "anim": {
+    "wiggle": [
+     0,
+     0,
+     8,
+     0.1,
+     1
+    ],
+    "breathe": [
+     0.03,
+     0.12
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   }
+  }
+ ]
+}

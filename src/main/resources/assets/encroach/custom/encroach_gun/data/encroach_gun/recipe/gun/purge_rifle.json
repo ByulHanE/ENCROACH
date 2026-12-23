@@ -1,0 +1,27 @@
+{
+  "materials": [
+    {
+      "item": {
+        "tag": "c:ingots/iron"
+      },
+      "count": 210
+    },
+    {
+      "item": {
+        "tag": "c:ingots/gold"
+      },
+      "count": 55
+    },
+    {
+      "item": {
+        "tag": "c:gems/diamond"
+      },
+      "count": 14
+    }
+  ],
+  "result": {
+    "type": "gun",
+    "id": "encroach_gun:purge_rifle"
+  },
+  "type": "tacz:gun_smith_table_crafting"
+}

@@ -1,0 +1,8 @@
+{
+  "order": 125,
+  "size": 1,
+  "icon": "encroach:slot/empty_wrist_slot",
+  "validators": [
+    "curios:tag"
+  ]
+}

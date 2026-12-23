@@ -1,0 +1,63 @@
+{
+ "type": "block",
+ "target": {
+  "type": "all_of",
+  "terms": [
+   {
+    "type": "ammo",
+    "values": [
+     "tacz:338",
+     "tacz:45_70",
+     "tacz:30_06",
+     "hamster:long_ammo",
+     "suffuse:.408ct",
+     "suffuse:6.8tvcm"
+    ]
+   },
+   {
+    "type": "inverted",
+    "term": {
+     "type": "category",
+     "values": [
+      "mg"
+     ]
+    }
+   }
+  ]
+ },
+ "blocks": [
+  "#encroach:impact/log"
+ ],
+ "hit": [
+  {
+   "sound": "encroach:ib.blocks.wood_log.debris",
+   "volume": 0.8
+  },
+  {
+   "sound": "encroach:ib.bullets.ricochet.sniper",
+   "volume": 0.45,
+   "range": 5
+  },
+  {
+   "sound": "encroach:ib.bullets.crack.sniper",
+   "volume": 0.7,
+   "range": 124
+  }
+ ],
+ "pierce": [
+  {
+   "sound": "encroach:ib.blocks.wood_log.debris",
+   "volume": 0.8
+  },
+  {
+   "sound": "encroach:ib.bullets.ricochet.sniper",
+   "volume": 0.45,
+   "range": 5
+  },
+  {
+   "sound": "encroach:ib.bullets.crack.sniper",
+   "volume": 0.7,
+   "range": 124
+  }
+ ]
+}

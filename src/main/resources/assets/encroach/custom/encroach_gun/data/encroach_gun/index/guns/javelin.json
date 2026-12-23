@@ -1,0 +1,8 @@
+{
+  "name": "encroach_gun.gun.javelin.name",
+  "display": "encroach_gun:javelin_display",
+  "data": "encroach_gun:javelin_data",
+  "tooltip": "encroach_gun.gun.javelin.desc",
+  "type": "rpg",
+  "sort": 60
+}

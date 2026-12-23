@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=false": {
+   "model": "encroach:block/ic_ceiling_light_off"
+  },
+  "lit=true": {
+   "model": "encroach:block/ic_ceiling_light_on"
+  }
+ }
+}

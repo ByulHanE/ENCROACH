@@ -1,0 +1,101 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/guard_booth",
+  "particle": "encroach:block/prop/guard_booth"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    15,
+    2,
+    15
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      11.625,
+      12.75,
+      13.5,
+      13.0
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      13.125,
+      1.875,
+      13.375
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      9.875,
+      6.375,
+      11.75,
+      8.25
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      13.625,
+      4.5,
+      15.5,
+      6.375
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    2,
+    0
+   ],
+   "to": [
+    14,
+    16,
+    14
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      5.25,
+      2.75,
+      7.0,
+      4.5
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      7.0,
+      2.75,
+      8.75,
+      4.5
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      7.375,
+      8.5,
+      9.125,
+      10.25
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout"
+}

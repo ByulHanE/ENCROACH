@@ -1,0 +1,89 @@
+{
+  "model": "encroach_gun:consumable/splint_geo",
+  "animation": "encroach_gun:consumable/splint",
+  "state_machine": "lrtactical:consumable_state_machine",
+  "texture": "encroach_gun:consumable/splint_uv",
+  "slot_texture": "encroach_gun:consumable/slot/splint",
+  "display_offset": [
+    0,
+    0.5,
+    0
+  ],
+  "transforms": {
+    "thirdperson_righthand": {
+      "translation": [
+        0,
+        -2.0,
+        -1.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "thirdperson_lefthand": {
+      "translation": [
+        0,
+        -2.0,
+        -1.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        -2,
+        0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "head": {
+      "translation": [
+        0,
+        5,
+        0
+      ],
+      "scale": [
+        1.2,
+        1.2,
+        1.2
+      ]
+    },
+    "fixed": {
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "scale": [
+        1.4,
+        1.4,
+        1.4
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+[TacGear(전술 장비) 자동 넣기]
+
+이 폴더가 있으면 build.bat / 잠식_업데이트.bat 의 빌드 단계에서
+TacGear 가 자동으로 잠식 jar 안에 들어가요. 잠식 업데이트로 소스가 바뀌어도 매번 다시 넣어요.
+
+- tacgear_src.zip       : TacGear 코드·모델·텍스처·소리·셰이더·번역 (encroach\src\main 에 풀림)
+- build_gradle_add.txt  : encroach\build.gradle 끝에 붙는 내용 (GeckoLib)
+- mods_toml_add.txt     : encroach\src\main\templates\META-INF\neoforge.mods.toml 끝에 붙는 내용
+
+TacGear 를 빼고 싶으면: 이 TacGear 폴더 이름을 바꾸거나 지운 뒤 잠식_업데이트(다시 적용)를 하세요.

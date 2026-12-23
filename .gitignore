@@ -1,0 +1,39 @@
+# 빌드 결과 · 캐시
+/build/
+/.gradle/
+/run/
+/out/
+*.class
+__pycache__/
+*.pyc
+# 외부 모드 jar 는 저장소에 넣지 않음 (자동 빌드가 mods.lock.json 의 고정 주소에서 받음)
+libs/*.jar
+# 인터체인지 작업 중간 결과 · 예전 도면
+tools/mobdocs/interchange/baked/
+tools/mobdocs/interchange/results/
+tools/mobdocs/interchange/도면_v6/
+tools/mobdocs/interchange/도면_v7/
+tools/mobdocs/interchange/도면_v8/
+tools/mobdocs/interchange/도면_v9/
+tools/mobdocs/interchange/도면_v10/
+tools/reference/
+tools/caravan/out/
+
+# 런처 빌드 결과
+/launcher/bin/
+/launcher/obj/
+/launcher/out/
+
+# 로컬 원본 백업 (리포에 넣지 않음)
+backups/
+
+# ── 잠식 음성: 외부 사운드팩은 저장소에 올리지 않음 ──
+# 게임 폴더(개발 중엔 run/) 안 외부 팩 폴더
+encroach_voicepacks/
+run/encroach_voicepacks/
+**/encroach_voicepacks/
+# 혹시 모드 소스 안에 소리를 넣는 실수 막기(음성 시스템은 리소스팩 · sounds.json 을 쓰지 않음)
+src/main/resources/assets/encroach/sounds/voice/
+src/main/resources/**/voicepacks/
+# 사용자 개인 설정(어느 팩을 켰는지)
+run/config/encroach-voice-client.toml

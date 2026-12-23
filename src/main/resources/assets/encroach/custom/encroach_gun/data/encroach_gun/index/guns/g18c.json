@@ -1,0 +1,8 @@
+{
+  "name": "encroach_gun.gun.g18c.name",
+  "display": "encroach_gun:g18c_display",
+  "data": "encroach_gun:g18c_data",
+  "tooltip": "encroach_gun.gun.g18c.desc",
+  "type": "pistol",
+  "sort": 53
+}

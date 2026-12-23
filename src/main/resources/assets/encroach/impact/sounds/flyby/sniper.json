@@ -1,0 +1,29 @@
+{
+ "type": "whizz",
+ "target": {
+  "type": "ammo",
+  "values": [
+   "tacz:338",
+   "tacz:45_70",
+   "tacz:30_06",
+   "hamster:long_ammo",
+   "suffuse:.408ct",
+   "suffuse:6.8tvcm"
+  ]
+ },
+ "sounds": [
+  {
+   "threshold": 16,
+   "sound": [
+    {
+     "sound": "encroach:ib.bullets.flyby.sniper",
+     "volume": 0.8
+    },
+    {
+     "sound": "encroach:ib.bullets.crack.sniper",
+     "volume": 0.8
+    }
+   ]
+  }
+ ]
+}

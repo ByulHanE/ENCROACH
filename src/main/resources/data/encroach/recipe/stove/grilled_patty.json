@@ -1,0 +1,19 @@
+{
+  "type": "encroach:stove",
+  "tool": "pan",
+  "ingredients": [
+    {
+      "item": "encroach:cooking_oil"
+    },
+    {
+      "item": "encroach:raw_patty"
+    }
+  ],
+  "result": {
+    "id": "encroach:grilled_patty",
+    "count": 1
+  },
+  "time": 160,
+  "bowl": false,
+  "ordered": true
+}

@@ -1,0 +1,171 @@
+{
+ "loader": "neoforge:composite",
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/parked_sedan",
+  "particle": "encroach:block/prop/parked_sedan"
+ },
+ "children": {
+  "solid": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/parked_sedan",
+    "particle": "encroach:block/prop/parked_sedan"
+   },
+   "render_type": "minecraft:cutout",
+   "elements": [
+    {
+     "from": [
+      0,
+      2.4,
+      4
+     ],
+     "to": [
+      11.8,
+      3.4,
+      16
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        8.7031,
+        5.4688,
+        9.4375,
+        5.5312
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        12.3906,
+        5.4688,
+        13.1406,
+        5.5312
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        10.7656,
+        0.0,
+        11.5,
+        0.75
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        12.2344,
+        0.75,
+        12.9688,
+        1.5
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  },
+  "glass": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/parked_sedan",
+    "particle": "encroach:block/prop/parked_sedan"
+   },
+   "render_type": "minecraft:translucent",
+   "elements": [
+    {
+     "from": [
+      11.8,
+      0,
+      1.6
+     ],
+     "to": [
+      12.4,
+      2.6,
+      16
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        1.7969,
+        4.3125,
+        1.8281,
+        4.4728
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        2.7578,
+        4.3125,
+        3.6562,
+        4.4728
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        3.6562,
+        4.3125,
+        4.5547,
+        4.4728
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        6.9688,
+        0.0,
+        7.0,
+        0.8984
+       ],
+       "texture": "#t"
+      }
+     }
+    },
+    {
+     "from": [
+      0,
+      0,
+      2
+     ],
+     "to": [
+      12,
+      2.4,
+      16
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        8.5469,
+        4.3125,
+        9.2969,
+        4.4645
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        12.4219,
+        4.3125,
+        13.2969,
+        4.4645
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        7.7812,
+        0.0,
+        8.5312,
+        0.875
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

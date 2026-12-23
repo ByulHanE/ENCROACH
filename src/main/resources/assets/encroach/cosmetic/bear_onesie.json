@@ -1,0 +1,54 @@
+{
+ "texture": "encroach:textures/cosmetic/bear_onesie.png",
+ "w": 64,
+ "h": 64,
+ "cubes": [
+  {
+   "bone": "waist",
+   "from": [
+    -1,
+    3.5,
+    2.2
+   ],
+   "size": [
+    2,
+    2,
+    1
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "group": "tail"
+  }
+ ],
+ "groups": [
+  {
+   "name": "tail",
+   "bone": "waist",
+   "pivot": [
+    0,
+    4.5,
+    2.4
+   ],
+   "anim": {
+    "spring": {
+     "walk": 22,
+     "sway": 26,
+     "fwd": 60,
+     "max": 30,
+     "k": 0.3,
+     "d": 0.12
+    },
+    "twitch": [
+     0,
+     20,
+     14,
+     2.6,
+     6
+    ]
+   }
+  }
+ ],
+ "outfit": "encroach:textures/cosmetic/bear_onesie_outfit.png"
+}

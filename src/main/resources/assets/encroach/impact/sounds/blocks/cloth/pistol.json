@@ -1,0 +1,34 @@
+{
+ "type": "block",
+ "blocks": [
+  "#encroach:impact/cloth"
+ ],
+ "hit": [
+  {
+   "sound": "encroach:ib.blocks.cloth.hit",
+   "volume": 0.8
+  },
+  {
+   "sound": "encroach:ib.bullets.ricochet.pistol",
+   "volume": 0.45,
+   "range": 5
+  }
+ ],
+ "pierce": [
+  {
+   "sound": "encroach:ib.blocks.cloth.hit",
+   "volume": 0.8
+  },
+  {
+   "sound": "encroach:ib.bullets.ricochet.pistol",
+   "volume": 0.45,
+   "range": 5
+  }
+ ],
+ "break": [
+  {
+   "sound": "encroach:ib.blocks.cloth.hit",
+   "volume": 0.8
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+  "allow_ammo_unload": false,
+  "ammo": "encroach_gun:igla_missile",
+  "ammo_amount": 1,
+  "rpm": 30,
+  "bolt": "open_bolt",
+  "bullet": {
+    "life": 0.5,
+    "bullet_amount": 1,
+    "damage": 1,
+    "extra_damage": {
+      "armor_ignore": 0.0,
+      "head_shot_multiplier": 1
+    },
+    "speed": 10,
+    "gravity": 0.0,
+    "knockback": 0,
+    "friction": 0.0,
+    "ignite": false,
+    "pierce": 0
+  },
+  "reload": {
+    "type": "magazine",
+    "feed": {
+      "empty": 3.0,
+      "tactical": 3.0
+    },
+    "cooldown": {
+      "empty": 4.4,
+      "tactical": 4.4
+    }
+  },
+  "draw_time": 1.2,
+  "put_away_time": 0.73,
+  "aim_time": 0.45,
+  "sprint_time": 0.3,
+  "weight": 10.0,
+  "movement_speed": {
+    "base": -0.15,
+    "aim": -0.35,
+    "reload": -0.25
+  },
+  "crawl_recoil_multiplier": 0.5,
+  "can_slide": false,
+  "fire_mode": [
+    "semi"
+  ],
+  "recoil": {
+    "pitch": [
+      {
+        "time": 0,
+        "value": [
+          1.6,
+          1.6
+        ]
+      },
+      {
+        "time": 0.25,
+        "value": [
+          1.6,
+          1.6
+        ]
+      },
+      {
+        "time": 0.5,
+        "value": [
+          -0.4,
+          -0.4
+        ]
+      },
+      {
+        "time": 0.9,
+        "value": [
+          0,
+          0
+        ]
+      }
+    ],
+    "yaw": [
+      {
+        "time": 0,
+        "value": [
+          -0.3,
+          0.3
+        ]
+      },
+      {
+        "time": 0.4,
+        "value": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "inaccuracy": {
+    "stand": 2,
+    "move": 3,
+    "sneak": 1.5,
+    "lie": 1,
+    "aim": 0.1
+  }
+}

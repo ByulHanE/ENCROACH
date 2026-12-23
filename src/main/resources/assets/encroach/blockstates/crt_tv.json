@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "encroach:block/prop/crt_tv",
+   "y": 0
+  },
+  "facing=east": {
+   "model": "encroach:block/prop/crt_tv",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "encroach:block/prop/crt_tv",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "encroach:block/prop/crt_tv",
+   "y": 270
+  }
+ }
+}

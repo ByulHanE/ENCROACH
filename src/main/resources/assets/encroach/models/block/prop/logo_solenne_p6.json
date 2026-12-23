@@ -1,0 +1,101 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/logo_solenne",
+  "particle": "encroach:block/prop/logo_solenne"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    14.4
+   ],
+   "to": [
+    16,
+    15.5,
+    15.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.0,
+      0.0,
+      8.0,
+      1.9375
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      2.0,
+      3.875,
+      4.0,
+      5.8125
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    3.0,
+    0,
+    15.4
+   ],
+   "to": [
+    5.0,
+    2.0,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      10.0,
+      3.875,
+      10.25,
+      4.125
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      10.25,
+      3.875,
+      10.5,
+      4.125
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      10.5,
+      3.875,
+      10.5625,
+      4.125
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      10.5625,
+      3.875,
+      10.625,
+      4.125
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      11.25,
+      3.875,
+      11.5,
+      3.9375
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout"
+}

@@ -1,0 +1,31 @@
+{
+  "type": "encroach:stove",
+  "tool": "pan",
+  "ingredients": [
+    {
+      "item": "encroach:burger_bun"
+    },
+    {
+      "item": "encroach:lettuce"
+    },
+    {
+      "item": "encroach:grilled_patty"
+    },
+    {
+      "item": "encroach:cheese"
+    },
+    {
+      "item": "encroach:tomato"
+    },
+    {
+      "item": "encroach:burger_bun"
+    }
+  ],
+  "result": {
+    "id": "encroach:hamburger",
+    "count": 1
+  },
+  "time": 80,
+  "bowl": false,
+  "ordered": true
+}

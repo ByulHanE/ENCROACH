@@ -1,0 +1,12 @@
+{
+ "parent": "encroach:item/injector_wraith_3d",
+ "render_type": "minecraft:translucent",
+ "overrides": [
+  {
+   "predicate": {
+    "encroach:dose": 0.5
+   },
+   "model": "encroach:item/injector_wraith_empty"
+  }
+ ]
+}

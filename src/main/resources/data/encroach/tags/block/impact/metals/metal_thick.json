@@ -1,0 +1,37 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "#minecraft:anvil",
+   "required": false
+  },
+  {
+   "id": "minecraft:netherite_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:diamond_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:emerald_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:beacon",
+   "required": false
+  },
+  {
+   "id": "minecraft:conduit",
+   "required": false
+  },
+  {
+   "id": "minecraft:blast_furnace",
+   "required": false
+  },
+  {
+   "id": "minecraft:lodestone",
+   "required": false
+  }
+ ]
+}

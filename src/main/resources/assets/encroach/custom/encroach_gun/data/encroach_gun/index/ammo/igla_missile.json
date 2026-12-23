@@ -1,0 +1,6 @@
+{
+  "name": "encroach_gun.ammo.igla_missile.name",
+  "display": "encroach_gun:igla_missile_display",
+  "stack_size": 1,
+  "sort": 111
+}

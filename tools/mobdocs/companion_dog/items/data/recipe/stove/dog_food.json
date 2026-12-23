@@ -1,0 +1,13 @@
+{
+  "type": "encroach:stove",
+  "tool": "pot",
+  "ingredients": [
+    { "tag": "c:foods/raw_meat" },
+    { "item": "encroach:rice_bag" },
+    [ { "item": "minecraft:carrot" }, { "item": "minecraft:potato" } ],
+    { "item": "minecraft:bone_meal" }
+  ],
+  "result": { "id": "encroach:dog_food", "count": 4 },
+  "time": 200,
+  "bowl": true
+}

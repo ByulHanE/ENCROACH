@@ -1,0 +1,13 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "#encroach:impact/metals/metal",
+   "required": false
+  },
+  {
+   "id": "#encroach:impact/metals/metal_thick",
+   "required": false
+  }
+ ]
+}

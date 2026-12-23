@@ -1,0 +1,13 @@
+{
+  "ammo_id": "tacz:556x45",
+  "variant": "enc_ap_556x45",
+  "life": 60,
+  "friction": 0.014,
+  "gravity": 0.15,
+  "recoil_multiplier": 1.1,
+  "inaccuracy_multiplier": 1.05,
+  "penetration_class": 10,
+  "armor_damage": 0.12,
+  "flesh_damage": 3.2,
+  "stack_size": 60
+}

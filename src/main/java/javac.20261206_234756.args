@@ -1,0 +1,9 @@
+-proc:none
+-d
+/tmp/jc
+com/example/encroach/client/SpearThrowClient.java
+com/example/encroach/client/ThrownSpearRenderer.java
+com/example/encroach/entity/ThrownSpearEntity.java
+com/example/encroach/network/SpearPayloads.java
+com/example/encroach/network/EncroachNetwork.java
+com/example/encroach/entity/ModEntities.java

@@ -1,0 +1,15 @@
+{
+  "type": "encroach:stove",
+  "tool": "pan",
+  "ingredients": [
+    {
+      "item": "minecraft:rabbit"
+    }
+  ],
+  "result": {
+    "id": "minecraft:cooked_rabbit",
+    "count": 1
+  },
+  "time": 160,
+  "bowl": false
+}

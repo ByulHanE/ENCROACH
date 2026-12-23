@@ -1,0 +1,159 @@
+{
+ "texture": "encroach:textures/cosmetic/puppy_hoodie.png",
+ "w": 64,
+ "h": 64,
+ "cubes": [
+  {
+   "bone": "body",
+   "from": [
+    -3.5,
+    0.2,
+    2.1
+   ],
+   "size": [
+    7,
+    5,
+    2
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "group": "hood"
+  },
+  {
+   "bone": "body",
+   "from": [
+    -5.25,
+    0.6,
+    2.6
+   ],
+   "size": [
+    2,
+    3,
+    1
+   ],
+   "uv": [
+    18,
+    0
+   ],
+   "grow": [
+    -0.25,
+    0.0,
+    0.0
+   ],
+   "group": "ear-1"
+  },
+  {
+   "bone": "body",
+   "from": [
+    3.25,
+    0.6,
+    2.6
+   ],
+   "size": [
+    2,
+    3,
+    1
+   ],
+   "uv": [
+    24,
+    0
+   ],
+   "grow": [
+    -0.25,
+    0.0,
+    0.0
+   ],
+   "group": "ear1"
+  }
+ ],
+ "groups": [
+  {
+   "name": "hood",
+   "bone": "body",
+   "pivot": [
+    0,
+    0.2,
+    2.2
+   ],
+   "anim": {
+    "spring": {
+     "fwd": 70,
+     "walk": 10,
+     "up": -80,
+     "max": 30,
+     "k": 0.28,
+     "d": 0.13
+    }
+   }
+  },
+  {
+   "name": "ear-1",
+   "bone": "body",
+   "pivot": [
+    -3.5,
+    0.6,
+    3.1
+   ],
+   "rot": [
+    0,
+    0,
+    12
+   ],
+   "parent": "hood",
+   "anim": {
+    "hang": 0.6,
+    "spring": {
+     "walk": 16,
+     "fwd": 60,
+     "side": 40,
+     "max": 30,
+     "k": 0.26,
+     "d": 0.12
+    },
+    "wiggle": [
+     3,
+     0,
+     -6,
+     0.16,
+     -1
+    ]
+   }
+  },
+  {
+   "name": "ear1",
+   "bone": "body",
+   "pivot": [
+    3.5,
+    0.6,
+    3.1
+   ],
+   "rot": [
+    0,
+    0,
+    -12
+   ],
+   "parent": "hood",
+   "anim": {
+    "hang": 0.6,
+    "spring": {
+     "walk": 16,
+     "fwd": 60,
+     "side": 40,
+     "max": 30,
+     "k": 0.26,
+     "d": 0.12
+    },
+    "wiggle": [
+     3,
+     0,
+     6,
+     0.16,
+     1
+    ]
+   }
+  }
+ ],
+ "outfit": "encroach:textures/cosmetic/puppy_hoodie_outfit.png"
+}

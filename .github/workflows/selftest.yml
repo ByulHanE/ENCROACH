@@ -1,0 +1,29 @@
+# 깨끗한 Windows 에서 지금 공개된 릴리스로 처음부터 설치해 봄 (빌드 없이)
+name: 설치 시험
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['빌드']
+    types: [completed]
+  push:
+    paths: ['.github/workflows/selftest.yml']
+jobs:
+  selftest:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: 공개 릴리스에서 런처 받기 (DIST_REPO 우선)
+        shell: pwsh
+        env:
+          DIST_REPO: ${{ vars.DIST_REPO }}
+        run: |
+          $repo = if ($env:DIST_REPO) { $env:DIST_REPO } else { "${{ github.repository }}" }
+          "설치 시험 대상: $repo"
+          try { Invoke-WebRequest "https://github.com/$repo/releases/latest/download/EncroachLauncher.exe" -OutFile EncroachLauncher.exe }
+          catch { "아직 릴리스가 없어요 — 건너뜀"; exit 0 }
+      - name: 설치 시험
+        shell: pwsh
+        run: |
+          $p = Start-Process ./EncroachLauncher.exe -ArgumentList '--selftest', "`"$PWD\selftest.txt`"" -Wait -PassThru
+          Get-Content selftest.txt -Encoding utf8
+          exit $p.ExitCode

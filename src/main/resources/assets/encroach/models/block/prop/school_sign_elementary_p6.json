@@ -1,0 +1,50 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/school_sign_elementary",
+  "particle": "encroach:block/prop/school_sign_elementary"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0.5,
+    13.5
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.0,
+      1.9688,
+      2.0,
+      2.9375
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      14.0,
+      1.9688,
+      15.0,
+      2.9375
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      6.0,
+      6.0938,
+      7.0,
+      6.25
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

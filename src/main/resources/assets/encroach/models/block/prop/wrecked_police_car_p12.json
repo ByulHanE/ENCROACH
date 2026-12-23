@@ -1,0 +1,82 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/wrecked_police_car",
+  "particle": "encroach:block/prop/wrecked_police_car"
+ },
+ "elements": [
+  {
+   "from": [
+    4.4,
+    4.2,
+    0
+   ],
+   "to": [
+    16,
+    15.4,
+    16
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      6.9117,
+      5.8281,
+      7.9123,
+      6.5312
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      0.0,
+      1.8336,
+      0.7259,
+      2.8342
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      2.4531,
+      2.2439,
+      3.179,
+      3.2445
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    7.2,
+    15.4,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      4.5387,
+      5.7903,
+      5.5388,
+      5.8281
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      7.0,
+      0.93,
+      7.5484,
+      1.93
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "type": "block",
+ "target": {
+  "type": "ammo",
+  "values": [
+   "tacz:50bmg"
+  ]
+ },
+ "blocks": [
+  "#encroach:impact/metal_thick"
+ ],
+ "hit": [
+  {
+   "sound": "encroach:ib.blocks.metal_thick.hit",
+   "volume": 0.8
+  },
+  {
+   "sound": "encroach:ib.bullets.ricochet.50bmg",
+   "volume": 0.45,
+   "range": 12
+  },
+  {
+   "sound": "encroach:ib.bullets.crack.50bmg",
+   "volume": 0.7,
+   "range": 124
+  }
+ ],
+ "pierce": [
+  {
+   "sound": "encroach:ib.blocks.metal_thick.hit",
+   "volume": 0.8
+  },
+  {
+   "sound": "encroach:ib.bullets.ricochet.50bmg",
+   "volume": 0.45,
+   "range": 12
+  },
+  {
+   "sound": "encroach:ib.bullets.crack.50bmg",
+   "volume": 0.7,
+   "range": 124
+  }
+ ],
+ "break": [
+  {
+   "sound": "encroach:ib.blocks.metal_thick.hit",
+   "volume": 0.8
+  },
+  {
+   "sound": "encroach:ib.blocks.metal.break",
+   "volume": 0.8
+  },
+  {
+   "sound": "encroach:ib.bullets.crack.50bmg",
+   "volume": 0.7,
+   "range": 124
+  }
+ ]
+}

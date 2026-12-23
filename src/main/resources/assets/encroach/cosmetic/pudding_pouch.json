@@ -1,0 +1,130 @@
+{
+ "texture": "encroach:textures/cosmetic/pudding_pouch.png",
+ "w": 64,
+ "h": 64,
+ "cubes": [
+  {
+   "bone": "body",
+   "from": [
+    -6,
+    2,
+    -2.5
+   ],
+   "size": [
+    12,
+    1,
+    5
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "pivot": [
+    0,
+    2.5,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    38
+   ]
+  },
+  {
+   "bone": "body",
+   "from": [
+    2,
+    7,
+    -4.6
+   ],
+   "size": [
+    4,
+    4,
+    3
+   ],
+   "uv": [
+    34,
+    0
+   ],
+   "group": "bag"
+  },
+  {
+   "bone": "body",
+   "from": [
+    3,
+    5,
+    -4
+   ],
+   "size": [
+    2,
+    2,
+    2
+   ],
+   "uv": [
+    48,
+    0
+   ],
+   "group": "cherry"
+  },
+  {
+   "bone": "body",
+   "from": [
+    3.5,
+    3,
+    -3
+   ],
+   "size": [
+    1,
+    2,
+    0
+   ],
+   "uv": [
+    56,
+    0
+   ],
+   "group": "cherry"
+  }
+ ],
+ "groups": [
+  {
+   "name": "bag",
+   "bone": "body",
+   "pivot": [
+    3.6,
+    6.8,
+    -2.4
+   ],
+   "anim": {
+    "hang": 1,
+    "spring": {
+     "walk": 14,
+     "fwd": 60,
+     "sway": 18,
+     "max": 28,
+     "k": 0.26,
+     "d": 0.12
+    }
+   }
+  },
+  {
+   "name": "cherry",
+   "bone": "body",
+   "pivot": [
+    4,
+    7,
+    -3
+   ],
+   "parent": "bag",
+   "anim": {
+    "spring": {
+     "walk": 20,
+     "fwd": 90,
+     "up": -130,
+     "max": 40,
+     "k": 0.3,
+     "d": 0.11
+    }
+   }
+  }
+ ]
+}

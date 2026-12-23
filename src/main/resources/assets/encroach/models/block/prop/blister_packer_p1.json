@@ -1,0 +1,78 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/blister_packer",
+  "particle": "encroach:block/prop/blister_packer"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    0,
+    3
+   ],
+   "to": [
+    13,
+    6,
+    9
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.625,
+      3.75,
+      8.875,
+      4.5
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      8.875,
+      3.75,
+      10.125,
+      4.5
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      10.125,
+      3.75,
+      10.875,
+      4.5
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      10.875,
+      3.75,
+      11.625,
+      4.5
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      11.625,
+      3.75,
+      12.875,
+      4.5
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      12.875,
+      3.75,
+      14.125,
+      4.5
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout"
+}

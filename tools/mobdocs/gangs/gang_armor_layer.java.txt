@@ -1,0 +1,71 @@
+package com.example.encroach.client.npc;
+
+import com.example.encroach.EncroachMod;
+import com.example.encroach.entity.npc.GangArmor;
+import com.example.encroach.entity.npc.PmcEntity;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.model.geom.EntityModelSet;
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.resources.ResourceLocation;
+
+/**
+ * 갱단 방탄복 (12/12 · 2판) — 졸개는 판 방탄복(플레이트 캐리어), 우두머리는 갱단 상징 갑옷, 굶주린 송곳니는 가죽 · 나무 · 덫 철판. 몸통 뼈에 붙음.
+ * 반 픽셀 모델: 상자 · 텍스처를 2배로 만들고 그릴 때 0.5배 (모서리 깎은 판 · 버클 · 몰리 끈 · 주머니 덮개 같은 작은 디테일).
+ * 어느 갑옷인지는 GangArmor.of(역할). 상자 목록 · UV 는 tools/mobdocs/gangs/gang_armor.py 가 만듦 — 손으로 고치지 말고 스크립트를 고칠 것.
+ */
+public class GangArmorLayer extends RenderLayer<PmcEntity, PmcRenderer.PmcModel> {
+    public static final ModelLayerLocation LAYER = new ModelLayerLocation(EncroachMod.id("gang_armor"), "main");
+    public static final ResourceLocation TEX = EncroachMod.id("textures/entity/gang/armor.png");
+
+    public static LayerDefinition createLayer() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition r = mesh.getRoot();
+        PartDefinition body = r.addOrReplaceChild("body", CubeListBuilder.create(), PartPose.ZERO);
+%DEFS%
+        return LayerDefinition.create(mesh, 256, 256);
+    }
+
+    private static final String[][] INDEX = {
+            %IDX%
+    };
+    private final ModelPart body;
+    private final ModelPart[] parts;
+    private final int[] armor;
+
+    public GangArmorLayer(RenderLayerParent<PmcEntity, PmcRenderer.PmcModel> parent, EntityModelSet models) {
+        super(parent);
+        ModelPart root = models.bakeLayer(LAYER);
+        this.body = root.getChild("body");
+        this.parts = new ModelPart[INDEX.length];
+        this.armor = new int[INDEX.length];
+        for (int i = 0; i < INDEX.length; i++) { parts[i] = body.getChild(INDEX[i][0]); armor[i] = Integer.parseInt(INDEX[i][1]); }
+    }
+
+    @Override
+    public void render(PoseStack pose, MultiBufferSource buf, int light, PmcEntity e, float ls, float la, float pt, float age, float hy, float hp) {
+        if (e.isInvisible()) return;
+        int a = GangArmor.of(e.role);
+        if (a < 0) return;
+        PmcRenderer.PmcModel m = this.getParentModel();
+        if (!m.body.visible) return;
+        for (int i = 0; i < parts.length; i++) parts[i].visible = armor[i] == a;
+        VertexConsumer vc = buf.getBuffer(RenderType.entityCutoutNoCull(TEX));
+        pose.pushPose();
+        m.body.translateAndRotate(pose);
+        pose.scale(0.5F, 0.5F, 0.5F);                                            // 반 픽셀 모델 → 실제 크기
+        body.render(pose, vc, light, LivingEntityRenderer.getOverlayCoords(e, 0.0F));
+        pose.popPose();
+    }
+}

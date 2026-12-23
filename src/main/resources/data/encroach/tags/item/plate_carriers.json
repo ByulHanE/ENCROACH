@@ -1,0 +1,44 @@
+{
+  "values": [
+    {
+      "id": "encroach_tacgear:vest_jpc_standard",
+      "required": false
+    },
+    {
+      "id": "encroach_tacgear:vest_jpc_desert",
+      "required": false
+    },
+    {
+      "id": "encroach_tacgear:vest_uwin_standard",
+      "required": false
+    },
+    {
+      "id": "encroach_tacgear:vest_uwin_desert",
+      "required": false
+    },
+    {
+      "id": "encroach_tacgear:vest_nato_woodland",
+      "required": false
+    },
+    {
+      "id": "encroach_tacgear:vest_nato_sand",
+      "required": false
+    },
+    {
+      "id": "encroach_tacgear:vest_voevoda_atacsfg",
+      "required": false
+    },
+    {
+      "id": "encroach_tacgear:vest_avs_rangergreen",
+      "required": false
+    },
+    {
+      "id": "encroach_tacgear:vest_mk4a_mtp",
+      "required": false
+    },
+    {
+      "id": "encroach_tacgear:vest_mmac_rangergreen",
+      "required": false
+    }
+  ]
+}

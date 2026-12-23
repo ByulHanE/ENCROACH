@@ -1,0 +1,21 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "#encroach:impact/sand",
+   "required": false
+  },
+  {
+   "id": "#encroach:impact/dirt",
+   "required": false
+  },
+  {
+   "id": "#encroach:impact/grass",
+   "required": false
+  },
+  {
+   "id": "#encroach:impact/gravel",
+   "required": false
+  }
+ ]
+}

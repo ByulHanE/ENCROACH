@@ -1,0 +1,136 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/dept_sign_detectives",
+  "particle": "encroach:block/prop/dept_sign_detectives"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    5,
+    7.2
+   ],
+   "to": [
+    15,
+    12,
+    8.8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      7.5,
+      3.5
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      7.5,
+      3.5,
+      15.0,
+      7.0
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      15.0,
+      3.5,
+      15.75,
+      7.0
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      7.5,
+      10.5,
+      15.0,
+      11.25
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      7.5,
+      11.25,
+      15.0,
+      12.0
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    11.4,
+    12,
+    7.6
+   ],
+   "to": [
+    12,
+    16,
+    8.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2.0,
+      7.0,
+      2.25,
+      9.0
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      2.25,
+      7.0,
+      2.5,
+      9.0
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      2.5,
+      7.0,
+      2.875,
+      9.0
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      2.875,
+      7.0,
+      3.25,
+      9.0
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      15.5,
+      11.25,
+      15.75,
+      11.625
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      15.75,
+      11.25,
+      16.0,
+      11.625
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

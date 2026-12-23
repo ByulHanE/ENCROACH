@@ -1,0 +1,13 @@
+{
+  "ammo_id": "tacz:545x39",
+  "variant": "enc_ap_545x39",
+  "life": 60,
+  "friction": 0.0138,
+  "gravity": 0.1594,
+  "recoil_multiplier": 1.1,
+  "inaccuracy_multiplier": 1.05,
+  "penetration_class": 10,
+  "armor_damage": 0.12,
+  "flesh_damage": 2.6,
+  "stack_size": 60
+}

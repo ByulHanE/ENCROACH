@@ -1,0 +1,109 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/gas_pylon_corvane",
+  "particle": "encroach:block/prop/gas_pylon_corvane"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    6
+   ],
+   "to": [
+    3,
+    6,
+    10
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      8.5,
+      0.0,
+      8.875,
+      0.75
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      9.625,
+      0.0,
+      10.0,
+      0.75
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      10.0,
+      0.0,
+      10.5,
+      0.75
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      8.375,
+      5.0,
+      8.75,
+      5.5
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    6,
+    6
+   ],
+   "to": [
+    15,
+    16,
+    10
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      3.75,
+      1.875,
+      5.0
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      5.625,
+      3.75,
+      7.5,
+      5.0
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      7.5,
+      3.75,
+      8.0,
+      5.0
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      1.875,
+      5.75,
+      3.75,
+      6.25
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "texture": "encroach:textures/cosmetic/chick_wings.png",
+ "w": 64,
+ "h": 64,
+ "cubes": [
+  {
+   "bone": "body",
+   "from": [
+    -6.0,
+    1,
+    2.2
+   ],
+   "size": [
+    5,
+    6,
+    1
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "group": "wing-1"
+  },
+  {
+   "bone": "body",
+   "from": [
+    1.0,
+    1,
+    2.2
+   ],
+   "size": [
+    5,
+    6,
+    1
+   ],
+   "uv": [
+    12,
+    0
+   ],
+   "group": "wing1"
+  }
+ ],
+ "groups": [
+  {
+   "name": "wing-1",
+   "bone": "body",
+   "pivot": [
+    -1.0,
+    2.0,
+    2.3
+   ],
+   "rot": [
+    0,
+    0,
+    -20
+   ],
+   "anim": {
+    "wiggle": [
+     0,
+     -4,
+     -5,
+     0.18,
+     -1
+    ],
+    "spring": {
+     "walk": 0,
+     "sway": -18,
+     "fwd": 16,
+     "max": 22,
+     "k": 0.3,
+     "d": 0.12
+    }
+   }
+  },
+  {
+   "name": "wing1",
+   "bone": "body",
+   "pivot": [
+    1.0,
+    2.0,
+    2.3
+   ],
+   "rot": [
+    0,
+    0,
+    20
+   ],
+   "anim": {
+    "wiggle": [
+     0,
+     4,
+     5,
+     0.18,
+     1
+    ],
+    "spring": {
+     "walk": 0,
+     "sway": 18,
+     "fwd": 16,
+     "max": 22,
+     "k": 0.3,
+     "d": 0.12
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,415 @@
+[
+[
+"brick_red",
+"붉은 벽돌 외벽",
+"Red Brick Facade",
+"stone",
+"COLOR_RED"
+],
+[
+"brick_brown",
+"갈색 벽돌 외벽",
+"Brown Brick Facade",
+"stone",
+"COLOR_BROWN"
+],
+[
+"brick_tan",
+"황토 벽돌 외벽",
+"Tan Brick Facade",
+"stone",
+"SAND"
+],
+[
+"brick_painted",
+"흰 칠 벽돌 외벽",
+"Painted Brick Facade",
+"stone",
+"QUARTZ"
+],
+[
+"brownstone",
+"브라운스톤 외벽",
+"Brownstone",
+"stone",
+"COLOR_BROWN"
+],
+[
+"limestone",
+"석회석 외벽",
+"Limestone Ashlar",
+"stone",
+"SAND"
+],
+[
+"limestone_trim",
+"석회석 몰딩",
+"Limestone Molding",
+"stone",
+"SAND"
+],
+[
+"granite_dark",
+"흑화강암",
+"Polished Dark Granite",
+"stone",
+"COLOR_BLACK"
+],
+[
+"granite_rose",
+"분홍 화강암",
+"Rose Granite",
+"stone",
+"COLOR_PINK"
+],
+[
+"marble_white",
+"흰 대리석",
+"White Marble",
+"stone",
+"QUARTZ"
+],
+[
+"deco_terracotta",
+"아르데코 테라코타",
+"Deco Terracotta Panel",
+"stone",
+"SAND"
+],
+[
+"precast_light",
+"밝은 프리캐스트 패널",
+"Light Precast Panel",
+"stone",
+"COLOR_LIGHT_GRAY"
+],
+[
+"precast_warm",
+"베이지 프리캐스트 패널",
+"Warm Precast Panel",
+"stone",
+"SAND"
+],
+[
+"concrete_board",
+"송판 노출 콘크리트",
+"Board-Formed Concrete",
+"stone",
+"COLOR_GRAY"
+],
+[
+"cmu_block",
+"콘크리트 블록",
+"Concrete Masonry Block",
+"stone",
+"COLOR_GRAY"
+],
+[
+"metal_panel_dark",
+"짙은 알루미늄 패널",
+"Dark Aluminium Panel",
+"metal",
+"COLOR_GRAY"
+],
+[
+"metal_panel_silver",
+"은색 알루미늄 패널",
+"Silver Aluminium Panel",
+"metal",
+"METAL"
+],
+[
+"corrugated_steel",
+"골함석 외벽",
+"Corrugated Steel",
+"metal",
+"COLOR_GRAY"
+],
+[
+"corrugated_red",
+"붉은 골함석 외벽",
+"Red Corrugated Steel",
+"metal",
+"COLOR_RED"
+],
+[
+"siding_white",
+"흰 사이딩",
+"White Lap Siding",
+"wood",
+"QUARTZ"
+],
+[
+"siding_blue",
+"하늘색 사이딩",
+"Blue Lap Siding",
+"wood",
+"COLOR_LIGHT_BLUE"
+],
+[
+"siding_sage",
+"세이지 사이딩",
+"Sage Lap Siding",
+"wood",
+"COLOR_GREEN"
+],
+[
+"siding_yellow",
+"노란 사이딩",
+"Yellow Lap Siding",
+"wood",
+"COLOR_YELLOW"
+],
+[
+"stucco_cream",
+"크림 스투코",
+"Cream Stucco",
+"stone",
+"SAND"
+],
+[
+"curtain_blue",
+"푸른 커튼월 유리",
+"Blue Curtain Wall",
+"glass",
+"COLOR_LIGHT_BLUE"
+],
+[
+"curtain_dark",
+"짙은 커튼월 유리",
+"Dark Curtain Wall",
+"glass",
+"COLOR_BLACK"
+],
+[
+"curtain_green",
+"청록 커튼월 유리",
+"Teal Curtain Wall",
+"glass",
+"COLOR_CYAN"
+],
+[
+"curtain_silver",
+"은빛 반사 유리",
+"Silver Reflective Glass",
+"glass",
+"METAL"
+],
+[
+"carpet_tile_gray",
+"회색 카펫 타일",
+"Gray Carpet Tile",
+"cloth",
+"COLOR_GRAY"
+],
+[
+"carpet_tile_blue",
+"남색 카펫 타일",
+"Navy Carpet Tile",
+"cloth",
+"COLOR_BLUE"
+],
+[
+"carpet_beige",
+"베이지 카펫",
+"Beige Carpet",
+"cloth",
+"SAND"
+],
+[
+"vinyl_tile",
+"비닐 바닥 타일",
+"Vinyl Floor Tile",
+"stone",
+"QUARTZ"
+],
+[
+"vinyl_tile_green",
+"초록 비닐 타일",
+"Green Vinyl Tile",
+"stone",
+"COLOR_GREEN"
+],
+[
+"ceramic_tile",
+"흰 세라믹 타일",
+"White Ceramic Tile",
+"stone",
+"QUARTZ"
+],
+[
+"ceramic_tile_blue",
+"하늘색 세라믹 타일",
+"Blue Ceramic Tile",
+"stone",
+"COLOR_LIGHT_BLUE"
+],
+[
+"hardwood_oak",
+"원목 마루",
+"Oak Hardwood Floor",
+"wood",
+"WOOD"
+],
+[
+"hardwood_walnut",
+"호두나무 마루",
+"Walnut Hardwood Floor",
+"wood",
+"COLOR_BROWN"
+],
+[
+"terrazzo",
+"테라조 바닥",
+"Terrazzo Floor",
+"stone",
+"QUARTZ"
+],
+[
+"polished_concrete",
+"광택 콘크리트 바닥",
+"Polished Concrete",
+"stone",
+"COLOR_GRAY"
+],
+[
+"drywall_white",
+"흰 석고보드 벽",
+"White Drywall",
+"stone",
+"QUARTZ"
+],
+[
+"drywall_beige",
+"베이지 석고보드 벽",
+"Beige Drywall",
+"stone",
+"SAND"
+],
+[
+"drywall_sage",
+"연두 석고보드 벽",
+"Sage Drywall",
+"stone",
+"COLOR_LIGHT_GREEN"
+],
+[
+"ceiling_tile",
+"천장 흡음 타일",
+"Acoustic Ceiling Tile",
+"stone",
+"QUARTZ"
+],
+[
+"roof_membrane",
+"지붕 방수 시트",
+"Roof Membrane",
+"stone",
+"COLOR_LIGHT_GRAY"
+],
+[
+"roof_gravel",
+"지붕 자갈",
+"Tar and Gravel Roof",
+"stone",
+"COLOR_GRAY"
+],
+[
+"subway_tile_white",
+"지하철 흰 타일",
+"White Subway Tile",
+"stone",
+"QUARTZ"
+],
+[
+"subway_tile_red",
+"지하철 빨강 노선 타일",
+"Red Line Tile",
+"stone",
+"COLOR_RED"
+],
+[
+"subway_tile_green",
+"지하철 초록 노선 타일",
+"Green Line Tile",
+"stone",
+"COLOR_GREEN"
+],
+[
+"subway_tile_blue",
+"지하철 파랑 노선 타일",
+"Blue Line Tile",
+"stone",
+"COLOR_BLUE"
+],
+[
+"subway_tile_amber",
+"지하철 주황 노선 타일",
+"Amber Line Tile",
+"stone",
+"COLOR_ORANGE"
+],
+[
+"tactile_paving",
+"점자 블록",
+"Tactile Paving",
+"stone",
+"COLOR_YELLOW"
+],
+[
+"tunnel_lining",
+"터널 라이닝",
+"Tunnel Lining",
+"stone",
+"COLOR_GRAY"
+],
+[
+"rail_ballast",
+"선로 자갈",
+"Rail Ballast",
+"stone",
+"COLOR_GRAY"
+],
+[
+"runway_concrete",
+"활주로 콘크리트",
+"Runway Concrete",
+"stone",
+"COLOR_LIGHT_GRAY"
+],
+[
+"white_stone_smooth",
+"매끈한 백색 석재",
+"Smooth White Stone",
+"stone",
+"QUARTZ"
+],
+[
+"white_stone_column",
+"백색 석재 기둥",
+"White Stone Column",
+"stone",
+"QUARTZ"
+],
+[
+"steel_plate",
+"미끄럼 방지 강판",
+"Steel Tread Plate",
+"metal",
+"METAL"
+],
+[
+"patina_sheet",
+"녹청 금속 지붕판",
+"Patina Roof Sheet",
+"metal",
+"COLOR_CYAN"
+],
+[
+"bronze_sheet",
+"청동색 금속판",
+"Bronze Metal Sheet",
+"metal",
+"COLOR_ORANGE"
+]
+]

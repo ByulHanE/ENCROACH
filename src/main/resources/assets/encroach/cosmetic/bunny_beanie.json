@@ -1,0 +1,250 @@
+{
+ "texture": "encroach:textures/cosmetic/bunny_beanie.png",
+ "w": 64,
+ "h": 64,
+ "cubes": [
+  {
+   "bone": "head",
+   "from": [
+    -4,
+    -8,
+    -4
+   ],
+   "size": [
+    8,
+    4,
+    8
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "inflate": 0.55,
+   "group": "hat"
+  },
+  {
+   "bone": "head",
+   "from": [
+    -3,
+    -12.4,
+    -0.5
+   ],
+   "size": [
+    2,
+    4,
+    1
+   ],
+   "uv": [
+    32,
+    0
+   ],
+   "group": "ear-1"
+  },
+  {
+   "bone": "head",
+   "from": [
+    -3,
+    -15.4,
+    -0.5
+   ],
+   "size": [
+    2,
+    3,
+    1
+   ],
+   "uv": [
+    38,
+    0
+   ],
+   "group": "tip-1"
+  },
+  {
+   "bone": "head",
+   "from": [
+    1,
+    -12.4,
+    -0.5
+   ],
+   "size": [
+    2,
+    4,
+    1
+   ],
+   "uv": [
+    44,
+    0
+   ],
+   "group": "ear1"
+  },
+  {
+   "bone": "head",
+   "from": [
+    1,
+    -15.4,
+    -0.5
+   ],
+   "size": [
+    2,
+    3,
+    1
+   ],
+   "uv": [
+    50,
+    0
+   ],
+   "group": "tip1"
+  }
+ ],
+ "groups": [
+  {
+   "name": "hat",
+   "bone": "head",
+   "pivot": [
+    0,
+    -4.6,
+    0
+   ],
+   "anim": {
+    "spring": {
+     "walk": 3,
+     "up": 40,
+     "max": 5,
+     "k": 0.34,
+     "d": 0.14
+    }
+   }
+  },
+  {
+   "name": "ear-1",
+   "bone": "head",
+   "pivot": [
+    -2,
+    -8.4,
+    0
+   ],
+   "rot": [
+    -8,
+    0,
+    -14
+   ],
+   "parent": "hat",
+   "anim": {
+    "spring": {
+     "walk": 16,
+     "fwd": 70,
+     "up": -60,
+     "side": 30,
+     "max": 30,
+     "k": 0.28,
+     "d": 0.12
+    },
+    "wiggle": [
+     3,
+     0,
+     -4,
+     0.14,
+     -1
+    ]
+   }
+  },
+  {
+   "name": "tip-1",
+   "bone": "head",
+   "pivot": [
+    -2,
+    -12.4,
+    0
+   ],
+   "rot": [
+    -30,
+    0,
+    -6
+   ],
+   "parent": "ear-1",
+   "anim": {
+    "spring": {
+     "walk": 24,
+     "fwd": 110,
+     "up": -90,
+     "side": 40,
+     "max": 45,
+     "k": 0.24,
+     "d": 0.11
+    },
+    "wiggle": [
+     5,
+     0,
+     -5,
+     0.14,
+     0
+    ]
+   }
+  },
+  {
+   "name": "ear1",
+   "bone": "head",
+   "pivot": [
+    2,
+    -8.4,
+    0
+   ],
+   "rot": [
+    -8,
+    0,
+    14
+   ],
+   "parent": "hat",
+   "anim": {
+    "spring": {
+     "walk": 16,
+     "fwd": 70,
+     "up": -60,
+     "side": 30,
+     "max": 30,
+     "k": 0.28,
+     "d": 0.12
+    },
+    "wiggle": [
+     3,
+     0,
+     4,
+     0.14,
+     1
+    ]
+   }
+  },
+  {
+   "name": "tip1",
+   "bone": "head",
+   "pivot": [
+    2,
+    -12.4,
+    0
+   ],
+   "rot": [
+    -30,
+    0,
+    6
+   ],
+   "parent": "ear1",
+   "anim": {
+    "spring": {
+     "walk": 24,
+     "fwd": 110,
+     "up": -90,
+     "side": 40,
+     "max": 45,
+     "k": 0.24,
+     "d": 0.11
+    },
+    "wiggle": [
+     5,
+     0,
+     5,
+     0.14,
+     2
+    ]
+   }
+  }
+ ]
+}

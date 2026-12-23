@@ -1,0 +1,41 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/wrecked_fire_truck",
+  "particle": "encroach:block/prop/wrecked_fire_truck"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    4.4,
+    4.92
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0.3525,
+      4.3906,
+      0.8516,
+      4.5283
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      0.3525,
+      4.2367,
+      0.8516,
+      4.3906
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

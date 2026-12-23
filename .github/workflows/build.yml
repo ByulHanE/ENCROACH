@@ -1,0 +1,156 @@
+# 잠식 자동 빌드 · 배포
+#  - main 에 올리면: 모드 jar 빌드 + 런처(EncroachLauncher.exe) 빌드 → 릴리스 'v<버전>' 에 올림
+#  - 버전 = tools/deliver/history.txt 맨 위 '## 버전 0.0XX 업데이트'
+#  - 외부 모드는 mods.lock.json 의 고정 버전만 (sha1 확인)
+name: 빌드
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['launcher/notices.json', '**.md', '.github/workflows/resolve_mods.yml', '.github/scripts/resolve_mods.py']
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  mod:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10'
+      - name: 버전
+        run: echo "VER=$(python3 .github/scripts/version.py)" >> $GITHUB_ENV
+      - name: 외부 모드 받기 (컴파일용 · 고정 버전 · sha1 확인)
+        run: python3 .github/scripts/fetch_libs.py
+      - name: TacGear 넣기
+        run: python3 .github/scripts/merge_tacgear.py
+      - name: 빌드
+        run: gradle build --no-daemon --console=plain -Pmod_version=$VER
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mod
+          path: |
+            build/libs/encroach-*.jar
+            !build/libs/*-sources.jar
+          retention-days: 30
+
+  launcher:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: 제목 글꼴 받기 (Black Han Sans · OFL)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force launcher/assets/fonts | Out-Null
+          Invoke-WebRequest https://raw.githubusercontent.com/google/fonts/main/ofl/blackhansans/BlackHanSans-Regular.ttf -OutFile launcher/assets/fonts/BlackHanSans-Regular.ttf
+          Invoke-WebRequest https://raw.githubusercontent.com/google/fonts/main/ofl/blackhansans/OFL.txt -OutFile launcher/assets/fonts/OFL.txt
+      - name: 런처 빌드
+        shell: pwsh
+        run: |
+          $v = (Get-Content launcher/version.txt).Trim()
+          dotnet build launcher/EncroachLauncher.csproj -c Release -p:Version=$v -o launcher/out
+      - name: 서명 확인 기능 점검
+        shell: pwsh
+        run: |
+          $p = Start-Process launcher/out/EncroachLauncher.exe -ArgumentList '--signcheck' -Wait -PassThru -NoNewWindow -RedirectStandardOutput signcheck.txt
+          Get-Content signcheck.txt
+          if ($p.ExitCode -ne 0) { exit 1 }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: launcher
+          path: launcher/out/EncroachLauncher.exe
+          retention-days: 30
+      - name: 화면 그림 찍기 (상태별)
+        shell: pwsh
+        run: |
+          $p = Start-Process launcher/out/EncroachLauncher.exe -ArgumentList '--shots', "`"$PWD\shots`"", "`"$PWD\tools\deliver\history.txt`"" -Wait -PassThru
+          Get-ChildItem shots
+          if (Test-Path shots/ok.txt) { Get-Content shots/ok.txt -Encoding utf8 }
+          if (Test-Path shots/error.txt) { Get-Content shots/error.txt; exit 1 }
+          # 그림을 기록에도 남김 (작업 결과를 바로 못 받는 환경에서 확인용)
+          foreach ($f in Get-ChildItem shots/*.png) {
+            $b = [Convert]::ToBase64String([IO.File]::ReadAllBytes($f.FullName))
+            for ($i = 0; $i -lt $b.Length; $i += 6000) { Write-Output ("SHOT|" + $f.BaseName + "|" + $i + "|" + $b.Substring($i, [Math]::Min(6000, $b.Length - $i))) }
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: launcher-shots
+          path: shots/*.png
+          retention-days: 14
+
+  release:
+    needs: [mod, launcher]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: mod
+          path: dist/mod
+      - uses: actions/download-artifact@v4
+        with:
+          name: launcher
+          path: dist/launcher
+      - name: 배포 파일 만들기
+        run: |
+          VER=$(python3 .github/scripts/version.py)
+          echo "VER=$VER" >> $GITHUB_ENV
+          python3 .github/scripts/make_release.py "$VER"
+          cp launcher/notices.json dist/release/notices.json 2>/dev/null || echo '[]' > dist/release/notices.json
+      - name: manifest 서명 (보험장치)
+        env:
+          SIGN_KEY: ${{ secrets.ENCROACH_SIGN_KEY }}
+        run: |
+          if [ -z "$SIGN_KEY" ]; then
+            echo "::error::ENCROACH_SIGN_KEY 비밀값이 없어요. 서명 없이 배포하지 않아요 — relay/README 아래 '서명' 안내대로 비밀값을 넣어 주세요."
+            exit 1
+          fi
+          printf '%s' "$SIGN_KEY" > /tmp/sign.pem
+          openssl dgst -sha256 -sign /tmp/sign.pem -out /tmp/m.sig.bin dist/release/manifest.json
+          base64 -w0 /tmp/m.sig.bin > dist/release/manifest.json.sig
+          rm -f /tmp/sign.pem /tmp/m.sig.bin
+          # 공개 열쇠로 서명이 맞는지 한 번 확인하고 올림
+          openssl dgst -sha256 -verify launcher/assets/sign/update_public.pem -signature <(base64 -d dist/release/manifest.json.sig) dist/release/manifest.json
+      - name: 배포 대상 정하기
+        id: where
+        env:
+          DIST_REPO: ${{ vars.DIST_REPO }}
+          DIST_TOKEN: ${{ secrets.DIST_TOKEN }}
+        run: |
+          if [ -n "$DIST_REPO" ] && [ -n "$DIST_TOKEN" ]; then
+            echo "repo=$DIST_REPO" >> $GITHUB_OUTPUT
+            echo "token=dist" >> $GITHUB_OUTPUT
+            echo "공개 배포 저장소: $DIST_REPO"
+          else
+            echo "repo=${{ github.repository }}" >> $GITHUB_OUTPUT
+            echo "token=self" >> $GITHUB_OUTPUT
+            echo "::warning::DIST_REPO/DIST_TOKEN 이 없어 이 저장소 릴리스로 올려요 (소스를 비공개로 바꾸기 전까지만)."
+          fi
+      - name: 릴리스 올리기
+        env:
+          GH_TOKEN: ${{ steps.where.outputs.token == 'dist' && secrets.DIST_TOKEN || secrets.GITHUB_TOKEN }}
+          REPO: ${{ steps.where.outputs.repo }}
+        run: |
+          TAG="v$VER"
+          if gh release view "$TAG" -R "$REPO" >/dev/null 2>&1; then
+            gh release edit "$TAG" -R "$REPO" --title "버전 $VER 업데이트" --notes-file dist/notes.md --latest
+          else
+            gh release create "$TAG" -R "$REPO" --title "버전 $VER 업데이트" --notes-file dist/notes.md --latest
+          fi
+          gh release upload "$TAG" -R "$REPO" dist/release/* --clobber
+
+
+# 서명 릴리스 재빌드 트리거 (0.068)

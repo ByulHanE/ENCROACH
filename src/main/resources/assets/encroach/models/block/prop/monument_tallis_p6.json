@@ -1,0 +1,50 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/monument_tallis",
+  "particle": "encroach:block/prop/monument_tallis"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    0,
+    3
+   ],
+   "to": [
+    16,
+    16,
+    14
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.875,
+      0.75,
+      5.75,
+      1.75
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      5.75,
+      0.75,
+      6.625,
+      1.75
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      12.1875,
+      0.75,
+      12.875,
+      1.75
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

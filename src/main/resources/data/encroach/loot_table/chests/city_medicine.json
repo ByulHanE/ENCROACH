@@ -1,0 +1,322 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 3
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:glass_bottle",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:honey_bottle",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:mycelium_suppressant",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:antidote",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:regen_stimulant",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:potion",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_potion",
+              "id": "minecraft:healing"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_apple",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:injector_rush",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:injector_ironhide",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:injector_nighteye",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:injector_sapper",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:injector_vessel",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:injector_heatsink",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:injector_abyss",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:injector_berserk",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:injector_wraith",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:injector_leap",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:skill_chip",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "encroach:skill_chip": {
+                  "skill": "diagnosis",
+                  "vol": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:skill_chip",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "encroach:skill_chip": {
+                  "skill": "infection",
+                  "vol": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:skill_chip",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "encroach:skill_chip": {
+                  "skill": "toxicology",
+                  "vol": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:skill_chip",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "encroach:skill_chip": {
+                  "skill": "pharma",
+                  "vol": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:skill_chip",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "encroach:skill_chip": {
+                  "skill": "diagnosis",
+                  "vol": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:skill_chip",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "encroach:skill_chip": {
+                  "skill": "infection",
+                  "vol": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:skill_chip",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "encroach:skill_chip": {
+                  "skill": "toxicology",
+                  "vol": 2
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 0,
+        "max": 1
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "encroach:bottled_water",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:energy_bar",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.1
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "encroach:sleep_mask",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:blush_stickers",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:cloud_armwarmers",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:dumpling_hood",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:kitty_whiskers",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:bandaid_stickers",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:heart_eyes",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "encroach:cat_mask",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

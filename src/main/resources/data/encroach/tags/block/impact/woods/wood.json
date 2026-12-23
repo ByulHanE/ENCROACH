@@ -1,0 +1,81 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "#minecraft:planks",
+   "required": false
+  },
+  {
+   "id": "minecraft:note_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:jukebox",
+   "required": false
+  },
+  {
+   "id": "#minecraft:wooden_stairs",
+   "required": false
+  },
+  {
+   "id": "#minecraft:wooden_slabs",
+   "required": false
+  },
+  {
+   "id": "#minecraft:wooden_fences",
+   "required": false
+  },
+  {
+   "id": "#minecraft:fences",
+   "required": false
+  },
+  {
+   "id": "#minecraft:fence_gates",
+   "required": false
+  },
+  {
+   "id": "#minecraft:signs",
+   "required": false
+  },
+  {
+   "id": "minecraft:stripped_bamboo_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:bamboo_mosaic",
+   "required": false
+  },
+  {
+   "id": "minecraft:bamboo_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:bookshelf",
+   "required": false
+  },
+  {
+   "id": "minecraft:petrified_oak_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:crafting_table",
+   "required": false
+  },
+  {
+   "id": "minecraft:fletching_table",
+   "required": false
+  },
+  {
+   "id": "minecraft:cartography_table",
+   "required": false
+  },
+  {
+   "id": "minecraft:composter",
+   "required": false
+  },
+  {
+   "id": "minecraft:chiseled_bookshelf",
+   "required": false
+  }
+ ]
+}

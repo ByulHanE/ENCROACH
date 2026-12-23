@@ -1,0 +1,126 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "encroach:block/biomass_lump",
+    "lump": "encroach:block/biomass_lump"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        7,
+        4,
+        7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lump"
+        },
+        "south": {
+          "texture": "#lump"
+        },
+        "east": {
+          "texture": "#lump"
+        },
+        "west": {
+          "texture": "#lump"
+        },
+        "up": {
+          "texture": "#lump"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        0,
+        5
+      ],
+      "to": [
+        12,
+        6,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lump"
+        },
+        "south": {
+          "texture": "#lump"
+        },
+        "east": {
+          "texture": "#lump"
+        },
+        "west": {
+          "texture": "#lump"
+        },
+        "up": {
+          "texture": "#lump"
+        }
+      }
+    },
+    {
+      "from": [
+        10,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        3,
+        6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lump"
+        },
+        "south": {
+          "texture": "#lump"
+        },
+        "east": {
+          "texture": "#lump"
+        },
+        "west": {
+          "texture": "#lump"
+        },
+        "up": {
+          "texture": "#lump"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        6,
+        7
+      ],
+      "to": [
+        10,
+        8,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lump"
+        },
+        "south": {
+          "texture": "#lump"
+        },
+        "east": {
+          "texture": "#lump"
+        },
+        "west": {
+          "texture": "#lump"
+        },
+        "up": {
+          "texture": "#lump"
+        }
+      }
+    }
+  ]
+}

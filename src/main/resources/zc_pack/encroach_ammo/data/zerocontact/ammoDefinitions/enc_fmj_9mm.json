@@ -1,0 +1,13 @@
+{
+  "ammo_id": "tacz:9mm",
+  "variant": "enc_fmj_9mm",
+  "life": 42,
+  "friction": 0.025,
+  "gravity": 0.15,
+  "recoil_multiplier": 1.0,
+  "inaccuracy_multiplier": 1.0,
+  "penetration_class": 3,
+  "armor_damage": 0.06,
+  "flesh_damage": 7,
+  "stack_size": 60
+}

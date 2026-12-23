@@ -1,0 +1,48 @@
+{
+  "sort": 37,
+  "name": "encroach_gun.melee.sledgehammer.name",
+  "tooltip": "encroach_gun.melee.sledgehammer.desc",
+  "type": "lrtactical:normal",
+  "base_item": "lrtactical:melee",
+  "data": {
+    "attributes": {
+      "generic.attack_damage": 6.0,
+      "minecraft:generic.movement_speed": {
+        "amount": -0.12,
+        "operation": "percent"
+      }
+    },
+    "draw_time": 20,
+    "put_away_time": 14,
+    "max_durability": 500,
+    "enchantment_value": 12,
+    "attack": {
+      "attack_left": {
+        "factor": 1.0,
+        "knockback": 0.8,
+        "cooldown": 30,
+        "delay": 11,
+        "durability_damage": 1,
+        "hitbox": {
+          "type": "cone",
+          "max_range": 3.6,
+          "max_angle": 100,
+          "exclude_self": true
+        }
+      },
+      "attack_right": {
+        "factor": 1.6,
+        "knockback": 1.0,
+        "cooldown": 46,
+        "delay": 17,
+        "durability_damage": 2,
+        "hitbox": {
+          "type": "cone",
+          "max_range": 3.6,
+          "max_angle": 40,
+          "exclude_self": true
+        }
+      }
+    }
+  }
+}

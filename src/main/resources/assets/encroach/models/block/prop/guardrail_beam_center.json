@@ -1,0 +1,79 @@
+{
+ "render_type": "minecraft:cutout",
+ "ambientocclusion": false,
+ "textures": {
+  "b": "encroach:block/prop/link_beam",
+  "p": "encroach:block/prop/link_post",
+  "particle": "encroach:block/prop/link_beam"
+ },
+ "elements": [
+  {
+   "from": [
+    7.2,
+    6,
+    7.2
+   ],
+   "to": [
+    8.8,
+    11.6,
+    8.8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.2,
+      4.4,
+      8.8,
+      10
+     ],
+     "texture": "#b"
+    },
+    "south": {
+     "uv": [
+      7.2,
+      4.4,
+      8.8,
+      10
+     ],
+     "texture": "#b"
+    },
+    "east": {
+     "uv": [
+      7.2,
+      4.4,
+      8.8,
+      10
+     ],
+     "texture": "#b"
+    },
+    "west": {
+     "uv": [
+      7.2,
+      4.4,
+      8.8,
+      10
+     ],
+     "texture": "#b"
+    },
+    "up": {
+     "uv": [
+      7.2,
+      7.2,
+      8.8,
+      8.8
+     ],
+     "texture": "#b"
+    },
+    "down": {
+     "uv": [
+      7.2,
+      7.2,
+      8.8,
+      8.8
+     ],
+     "texture": "#b"
+    }
+   }
+  }
+ ]
+}

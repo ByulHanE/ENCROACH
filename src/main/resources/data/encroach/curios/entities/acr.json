@@ -1,0 +1,21 @@
+{
+  "entities": [
+    "encroach:acr_rifleman",
+    "encroach:acr_shotgunner",
+    "encroach:acr_sniper",
+    "encroach:acr_purifier",
+    "encroach:state_police_riot",
+    "encroach:state_soldier",
+    "encroach:state_soldier_mg"
+  ],
+  "slots": [
+    "zc_front_plate",
+    "zc_back_plate",
+    "zc_mask",
+    "zc_uniform_top",
+    "zc_uniform_pants",
+    "zc_armband",
+    "zc_backpack",
+    "zc_rigs"
+  ]
+}

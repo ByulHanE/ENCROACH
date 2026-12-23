@@ -1,0 +1,77 @@
+{
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "p": "encroach:block/prop/chain_link_pipe",
+  "particle": "encroach:block/prop/chain_link_pipe"
+ },
+ "elements": [
+  {
+   "from": [
+    6.5,
+    15.2,
+    6.5
+   ],
+   "to": [
+    9.5,
+    16,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      6,
+      2
+     ],
+     "texture": "#p"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      6,
+      2
+     ],
+     "texture": "#p"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      6,
+      2
+     ],
+     "texture": "#p"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      6,
+      2
+     ],
+     "texture": "#p"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      6,
+      2
+     ],
+     "texture": "#p"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      6,
+      2
+     ],
+     "texture": "#p"
+    }
+   }
+  }
+ ]
+}

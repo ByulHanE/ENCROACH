@@ -1,0 +1,282 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/logo_bramble",
+  "particle": "encroach:block/prop/logo_bramble"
+ },
+ "elements": [
+  {
+   "from": [
+    -15.0,
+    -15.0,
+    7.425
+   ],
+   "to": [
+    31.0,
+    -4.219,
+    8.144
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      3.75
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      3.75,
+      16.0,
+      7.5
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    -4.219,
+    -11.047,
+    8.144
+   ],
+   "to": [
+    -2.781,
+    -8.172,
+    8.575
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      7.5,
+      0.5,
+      8.5
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      0.5,
+      7.5,
+      1.0,
+      8.5
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      1.0,
+      7.5,
+      1.125,
+      8.5
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      1.125,
+      7.5,
+      1.25,
+      8.5
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      2.5,
+      7.5,
+      3.0,
+      7.625
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      3.0,
+      7.5,
+      3.5,
+      7.625
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    18.781,
+    -11.047,
+    8.144
+   ],
+   "to": [
+    20.219,
+    -8.172,
+    8.575
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.25,
+      7.5,
+      1.75,
+      8.5
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      1.75,
+      7.5,
+      2.25,
+      8.5
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      2.25,
+      7.5,
+      2.375,
+      8.5
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      2.375,
+      7.5,
+      2.5,
+      8.5
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      3.5,
+      7.5,
+      4.0,
+      7.625
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      4.0,
+      7.5,
+      4.5,
+      7.625
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout",
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.36,
+    0.36,
+    0.36
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    2,
+    0
+   ],
+   "scale": [
+    0.15,
+    0.15,
+    0.15
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.3,
+    0.3,
+    0.3
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.2,
+    0.2,
+    0.2
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.22,
+    0.22,
+    0.22
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.22,
+    0.22,
+    0.22
+   ]
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "encroach:onion"
+    }
+  ],
+  "result": {
+    "id": "encroach:onion_seeds",
+    "count": 2
+  }
+}

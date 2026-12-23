@@ -1,0 +1,24 @@
+{
+  "type": "encroach:stove",
+  "tool": "pot",
+  "ingredients": [
+    {
+      "item": "encroach:canned_meat"
+    },
+    {
+      "item": "minecraft:potato"
+    },
+    {
+      "item": "minecraft:carrot"
+    },
+    {
+      "item": "encroach:bottled_water"
+    }
+  ],
+  "result": {
+    "id": "encroach:meat_stew",
+    "count": 1
+  },
+  "time": 300,
+  "bowl": true
+}

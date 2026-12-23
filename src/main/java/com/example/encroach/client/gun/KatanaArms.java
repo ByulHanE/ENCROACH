@@ -1,0 +1,158 @@
+package com.example.encroach.client.gun;
+
+import com.example.encroach.client.PlayerJoints;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.player.PlayerRenderer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.player.PlayerModelPart;
+import org.joml.Matrix3f;
+import org.joml.Matrix4f;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RenderHandEvent;
+
+/**
+ * 잠식 근접무기 1인칭 관절 팔 (2026-12-20: 카타나 · 소방도끼 · 야구 방망이 → 잠식 근접무기 전부): TaCZ 가 손 뼈 자리에 곧은 팔을 그리는 대신
+ * (RenderHelper.renderFirstPersonArm → mixin), 잠식 관절 팔(PlayerJoints 위팔 · 아래팔)로 어깨(화면 밖 고정) → 팔꿈치(바깥 아래) →
+ * 손바닥(곧은 팔이 쥐던 자리 = 그 무기 1인칭 동작의 손 뼈)을 이음 — 동작마다 손 뼈를 그대로 따라감.
+ * 어깨 · 마디 길이 · 팔꿈치 방향은 바이저 손 1인칭 관절 팔과 같은 값.
+ * 손이 팔 길이보다 멀면 아래팔 · 손은 제 길이 그대로 두고 위팔(화면 밖 쪽)만 늘림. 동작이 손을 숨긴 틀(손 뼈 크기 0)은 팔을 안 그림.
+ */
+@EventBusSubscriber(modid = "encroach", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.GAME)
+public final class KatanaArms {
+    /**
+     * 손 그리기 바탕 (2026-12-21 택기어 — 1인칭 팔이 안 보이던 원인 수정).
+     * 1.21 의 손 그리기는 PoseStack 맨 아래에 "카메라 회전의 역행렬(+화면 흔들림)"을 깔고, 대신 모델뷰 행렬에 카메라 회전을 넣음.
+     * 예전 코드는 팔을 빈 PoseStack(단위 행렬)로 그려서 팔에 카메라 회전이 한 번 더 걸림 → 보는 방향에 따라 팔이 화면 밖으로 사라짐.
+     * 이제 손 그리기 사건 맨 처음의 바탕 행렬을 받아 두고, 카메라 공간 ↔ 그리기 공간을 그 행렬로 오감.
+     */
+    private static final Matrix4f BASE = new Matrix4f();
+    private static boolean baseSet;
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)
+    public static void captureBase(RenderHandEvent event) {
+        BASE.set(event.getPoseStack().last().pose());
+        baseSet = true;
+    }
+
+    private static final float UPPER = 0.45F, LOWER = 0.55F, PALM = 0.47F;   // 위팔 · 아래팔 길이, 팔꿈치 → 손바닥 (블록)
+    private static final Vector3f SHOULDER = new Vector3f(0.46F, -0.62F, -0.04F);
+    private static final Vector3f POLE = new Vector3f(0.8F, -0.6F, 0.0F);     // 팔꿈치가 빠지는 쪽 (바깥 아래)
+    /** 곧은 팔 (어깨 축 (∓5, 2, 0)px, 상자 가운데 x ∓1) 의 손바닥: 어깨 아래 4 + 5.1 px */
+    private static final float PALM_X = 6.0F, PALM_Y = 11.1F;
+
+
+    private KatanaArms() {}
+
+    /** @return true 면 그렸음 (TaCZ 곧은 팔은 안 그림) */
+    public static boolean draw(LocalPlayer p, HumanoidArm side, PoseStack ps, int light, MultiBufferSource buf) {
+        if (p == null) return false;
+        String wid = MeleeAnim.weaponId(p.getMainHandItem());
+        if (wid == null) return false;                                        // 잠식 근접무기만 (LR 기본 근접무기 = id 없음 → 곧은 팔) — 0.108 널 가드 유지
+        if (!(Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(p) instanceof PlayerRenderer r)) return false;
+        PlayerModel<AbstractClientPlayer> model = r.getModel();
+        boolean right = side == HumanoidArm.RIGHT;
+        float f = right ? 1.0F : -1.0F;
+        ModelPart arm = right ? model.rightArm : model.leftArm;
+        ModelPart sleeve = right ? model.rightSleeve : model.leftSleeve;
+        ModelPart armLow = PlayerJoints.lower(arm), sleeveLow = PlayerJoints.lower(sleeve);
+        if (armLow == null) return false;                                     // 관절 없는 몸이면 TaCZ 곧은 팔 그대로
+
+        // TaCZ 가 곧은 팔을 그릴 틀 → 카메라 공간으로 (바탕 행렬의 역) → 손바닥 자리 · 팔 비틀림 축
+        Matrix4f base = baseSet ? new Matrix4f(BASE) : new Matrix4f(RenderSystem.getModelViewMatrix()).invert();
+        Matrix4f m = new Matrix4f(base).invert().mul(ps.last().pose());
+        Vector3f hinge = m.transformDirection(new Vector3f(1.0F, 0.0F, 0.0F), new Vector3f());
+        if (hinge.lengthSquared() < 1.0E-6F) return true;                    // 이 틀은 동작이 손을 숨김 (손 뼈 크기 0) → 팔도 안 그림
+        hinge.normalize();
+        Vector3f h = m.transformPosition(new Vector3f(-PALM_X * f / 16.0F, PALM_Y / 16.0F, 0.0F), new Vector3f());
+
+        Vector3f s = new Vector3f(SHOULDER.x * f, SHOULDER.y, SHOULDER.z);
+        float dist = h.distance(s);
+        float up = UPPER, lo = LOWER;
+        Vector3f elbow;
+        if (dist >= UPPER + PALM - 1.0E-4F) {                                 // 멀면 곧게 펴고 위팔만 늘림 (아래팔 · 손은 제 길이)
+            Vector3f dir = new Vector3f(h).sub(s).normalize();
+            elbow = new Vector3f(h).sub(new Vector3f(dir).mul(PALM));
+            up = dist - PALM;
+        } else {
+            elbow = solveElbow(s, h, new Vector3f(POLE.x * f, POLE.y, POLE.z).add(s), UPPER, PALM);
+        }
+        Vector3f lowerDir = new Vector3f(h).sub(elbow).normalize();
+        Vector3f end = new Vector3f(lowerDir).mul(lo).add(elbow);
+
+        ResourceLocation skin = p.getSkin().texture();
+        VertexConsumer solid = buf.getBuffer(RenderType.entitySolid(skin));
+        VertexConsumer clear = buf.getBuffer(RenderType.entityTranslucent(skin));
+        boolean showSleeve = p.isModelPartShown(right ? PlayerModelPart.RIGHT_SLEEVE : PlayerModelPart.LEFT_SLEEVE);
+        int overlay = OverlayTexture.NO_OVERLAY;
+        PoseStack w = new PoseStack();                                        // TaCZ 손 그림과 같은 바탕 → 그 위는 카메라 공간
+        w.mulPose(base);
+
+        segment(w, s, elbow, hinge, up, 4.0F);                                // 위팔: 어깨 → 팔꿈치 (모델 4픽셀)
+        drawPart(w, arm, armLow, solid, light, overlay);
+        if (showSleeve) drawPart(w, sleeve, sleeveLow, clear, light, overlay);
+        w.popPose();
+        segment(w, elbow, end, hinge, lo, 6.0F);                              // 아래팔: 팔꿈치 → 손끝 (모델 6픽셀)
+        drawPart(w, armLow, null, solid, light, overlay);
+        if (showSleeve && sleeveLow != null) drawPart(w, sleeveLow, null, clear, light, overlay);
+        w.popPose();
+        return true;
+    }
+
+    /** 2-뼈: 어깨 s 에서 손바닥 h 로, 팔꿈치는 pole 쪽으로 */
+    private static Vector3f solveElbow(Vector3f s, Vector3f h, Vector3f pole, float up, float palm) {
+        Vector3f d = new Vector3f(h).sub(s);
+        float dist = Math.min(d.length(), up + palm - 1.0E-4F);
+        d.normalize();
+        float a = (float) Math.acos(Mth.clamp((up * up + dist * dist - palm * palm) / (2.0F * up * dist), -1.0F, 1.0F));
+        Vector3f q = new Vector3f(pole).sub(s);
+        q.sub(new Vector3f(d).mul(q.dot(d)));
+        if (q.lengthSquared() < 1.0E-8F) q.set(0.0F, -1.0F, 0.0F);
+        q.normalize();
+        return new Vector3f(d).mul(up * Mth.cos(a)).add(new Vector3f(q).mul(up * Mth.sin(a))).add(s);
+    }
+
+    /** from → to 를 모델 +y 로 잇는 좌표 (굵기 평소, 길이는 모델 px 를 len 에 맞춤) — popPose 는 부른 쪽에서 */
+    private static void segment(PoseStack ps, Vector3f from, Vector3f to, Vector3f hinge, float len, float px) {
+        Vector3f y = new Vector3f(to).sub(from).normalize();
+        Vector3f x = new Vector3f(hinge).sub(new Vector3f(y).mul(hinge.dot(y)));
+        if (x.lengthSquared() < 1.0E-8F) x.set(1.0F, 0.0F, 0.0F).sub(new Vector3f(y).mul(y.x));
+        x.normalize();
+        Vector3f z = new Vector3f(x).cross(y);
+        ps.pushPose();
+        ps.translate(from.x, from.y, from.z);
+        ps.mulPose(new Quaternionf().setFromNormalized(new Matrix3f(x, y, z)));
+        ps.scale(1.0F / 16.0F, len / px, 1.0F / 16.0F);
+    }
+
+    /** 모델 조각을 제자리 회전 · 위치 없이 그림 (child 는 잠깐 숨김) */
+    private static void drawPart(PoseStack ps, ModelPart part, ModelPart hideChild, VertexConsumer vc, int light, int overlay) {
+        PartPose saved = part.storePose();
+        boolean vis = part.visible, childVis = hideChild != null && hideChild.visible;
+        part.setPos(0.0F, 0.0F, 0.0F);
+        part.setRotation(0.0F, 0.0F, 0.0F);
+        part.visible = true;
+        if (hideChild != null) hideChild.visible = false;
+        part.render(ps, vc, light, overlay);
+        part.loadPose(saved);
+        part.visible = vis;
+        if (hideChild != null) hideChild.visible = childVis;
+    }
+}

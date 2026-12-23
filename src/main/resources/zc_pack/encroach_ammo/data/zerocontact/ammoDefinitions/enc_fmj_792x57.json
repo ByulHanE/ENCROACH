@@ -1,0 +1,13 @@
+{
+  "ammo_id": "tacz:792x57",
+  "variant": "enc_fmj_792x57",
+  "life": 70,
+  "friction": 0.015,
+  "gravity": 0.098,
+  "recoil_multiplier": 1.0,
+  "inaccuracy_multiplier": 1.0,
+  "penetration_class": 6,
+  "armor_damage": 0.12,
+  "flesh_damage": 9,
+  "stack_size": 40
+}

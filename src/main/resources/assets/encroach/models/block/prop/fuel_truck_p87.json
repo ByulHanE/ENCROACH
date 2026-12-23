@@ -1,0 +1,194 @@
+{
+ "loader": "neoforge:composite",
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/fuel_truck",
+  "particle": "encroach:block/prop/fuel_truck"
+ },
+ "children": {
+  "solid": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/fuel_truck",
+    "particle": "encroach:block/prop/fuel_truck"
+   },
+   "render_type": "minecraft:cutout",
+   "elements": [
+    {
+     "from": [
+      6,
+      0,
+      0
+     ],
+     "to": [
+      16,
+      16,
+      10
+     ],
+     "faces": {
+      "south": {
+       "uv": [
+        10.125,
+        0.375,
+        10.4375,
+        0.875
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        2.5,
+        3.375,
+        2.8125,
+        3.875
+       ],
+       "texture": "#t"
+      }
+     }
+    },
+    {
+     "from": [
+      3.5,
+      0,
+      0
+     ],
+     "to": [
+      6,
+      16,
+      8
+     ],
+     "faces": {
+      "south": {
+       "uv": [
+        11.9062,
+        3.2812,
+        11.9844,
+        3.7812
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        11.9844,
+        3.2812,
+        12.2344,
+        3.7812
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        2.4375,
+        4.2812,
+        2.6875,
+        4.7812
+       ],
+       "texture": "#t"
+      }
+     }
+    },
+    {
+     "from": [
+      7,
+      0,
+      10
+     ],
+     "to": [
+      16,
+      16,
+      13
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        3.5938,
+        3.3438,
+        3.875,
+        3.8438
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        3.875,
+        3.3438,
+        4.1562,
+        3.8438
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        5.0312,
+        3.3438,
+        5.125,
+        3.8438
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  },
+  "glass": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/fuel_truck",
+    "particle": "encroach:block/prop/fuel_truck"
+   },
+   "render_type": "minecraft:translucent",
+   "elements": [
+    {
+     "from": [
+      10,
+      0,
+      12
+     ],
+     "to": [
+      16,
+      10,
+      16
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        11.0313,
+        4.0,
+        11.2188,
+        4.3125
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        11.2188,
+        4.0,
+        11.4063,
+        4.3125
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        11.7188,
+        4.0,
+        11.8438,
+        4.3125
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        7.2188,
+        5.125,
+        7.4063,
+        5.25
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "box_cutter": "knife",
+ "sashimi": "knife",
+ "cleaver": "blade",
+ "machete": "blade",
+ "claw_hammer": "blade",
+ "pipe_wrench": "blade",
+ "frying_pan": "blade",
+ "wood_club": "blade",
+ "pipe_club": "blade",
+ "riot_baton": "blade",
+ "expandable_baton": "blade",
+ "sickle": "blade",
+ "boxing_gloves": "gloves",
+ "fire_axe": "heavy",
+ "sledgehammer": "heavy",
+ "shovel": "heavy_long",
+ "road_sign": "heavy_long",
+ "wood_plank": "bat",
+ "katana": "katana",
+ "pitchfork": "pole",
+ "wood_spear": "pole"
+}

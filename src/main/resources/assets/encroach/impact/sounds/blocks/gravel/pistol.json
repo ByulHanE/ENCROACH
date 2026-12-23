@@ -1,0 +1,38 @@
+{
+ "type": "block",
+ "blocks": [
+  "#encroach:impact/gravel"
+ ],
+ "hit": [
+  {
+   "sound": "encroach:ib.blocks.gravel.hit",
+   "volume": 0.8
+  },
+  {
+   "sound": "encroach:ib.bullets.ricochet.pistol",
+   "volume": 0.45,
+   "range": 5
+  }
+ ],
+ "pierce": [
+  {
+   "sound": "encroach:ib.blocks.gravel.hit",
+   "volume": 0.8
+  },
+  {
+   "sound": "encroach:ib.bullets.ricochet.pistol",
+   "volume": 0.45,
+   "range": 5
+  }
+ ],
+ "break": [
+  {
+   "sound": "encroach:ib.blocks.gravel.hit",
+   "volume": 0.8
+  },
+  {
+   "sound": "encroach:ib.blocks.sand.break",
+   "volume": 0.8
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/monument_arche",
+  "particle": "encroach:block/prop/monument_arche"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "to": [
+    16,
+    6,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.0,
+      4.8125,
+      2.0,
+      5.1875
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      10.0,
+      4.8125,
+      11.0,
+      5.1875
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      4.0,
+      2.375,
+      5.0,
+      3.3125
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      10.0,
+      2.375,
+      11.0,
+      3.3125
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    6,
+    3
+   ],
+   "to": [
+    16,
+    16,
+    14
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.875,
+      1.75,
+      1.875,
+      2.375
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      9.625,
+      1.75,
+      10.625,
+      2.375
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      9.625,
+      4.125,
+      10.625,
+      4.8125
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

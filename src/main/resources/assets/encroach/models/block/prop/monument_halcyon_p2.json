@@ -1,0 +1,100 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/monument_halcyon",
+  "particle": "encroach:block/prop/monument_halcyon"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "to": [
+    16,
+    6,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      3.0,
+      4.8125,
+      4.0,
+      5.1875
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      8.0,
+      4.8125,
+      9.0,
+      5.1875
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      2.0,
+      2.375,
+      3.0,
+      3.3125
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      8.0,
+      2.375,
+      9.0,
+      3.3125
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    6,
+    3
+   ],
+   "to": [
+    16,
+    16,
+    14
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2.875,
+      1.75,
+      3.875,
+      2.375
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      7.625,
+      1.75,
+      8.625,
+      2.375
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      7.625,
+      4.125,
+      8.625,
+      4.8125
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

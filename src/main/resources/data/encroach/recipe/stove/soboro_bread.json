@@ -1,0 +1,24 @@
+{
+  "type": "encroach:stove",
+  "tool": "pan",
+  "ingredients": [
+    {
+      "item": "encroach:dough"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "encroach:flour_bag"
+    }
+  ],
+  "result": {
+    "id": "encroach:soboro_bread",
+    "count": 2
+  },
+  "time": 280,
+  "bowl": false
+}

@@ -1,0 +1,13 @@
+{
+  "ammo_id": "tacz:50bmg",
+  "variant": "enc_fmj_50bmg",
+  "life": 90,
+  "friction": 0.03,
+  "gravity": 0.15,
+  "recoil_multiplier": 1.0,
+  "inaccuracy_multiplier": 1.0,
+  "penetration_class": 10,
+  "armor_damage": 0.12,
+  "flesh_damage": 28,
+  "stack_size": 20
+}

@@ -1,0 +1,1 @@
+{"parent":"block/block","ambientocclusion":false,"textures":{"t":"encroach:block/ic/ic_cable_reel","particle":"encroach:block/ic/ic_cable_reel"},"elements":[{"from":[0,0,0],"to":[3.52,3.52,16],"faces":{"east":{"uv":[4.3125,5.0,5.3125,5.2196],"texture":"#t"},"up":{"uv":[11.2179,3.5,11.4375,4.5],"texture":"#t"}}}],"render_type":"minecraft:cutout"}

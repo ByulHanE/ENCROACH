@@ -1,0 +1,164 @@
+{
+ "texture": "encroach:textures/cosmetic/sheep_hood.png",
+ "w": 64,
+ "h": 64,
+ "cubes": [
+  {
+   "bone": "head",
+   "from": [
+    -4,
+    -8,
+    -4
+   ],
+   "size": [
+    8,
+    8,
+    8
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "inflate": 0.6,
+   "group": "hood"
+  },
+  {
+   "bone": "head",
+   "from": [
+    -2.5,
+    -10.4,
+    -1.5
+   ],
+   "size": [
+    2,
+    2,
+    2
+   ],
+   "uv": [
+    32,
+    0
+   ],
+   "group": "puff"
+  },
+  {
+   "bone": "head",
+   "from": [
+    0.5,
+    -10.4,
+    -2
+   ],
+   "size": [
+    2,
+    2,
+    2
+   ],
+   "uv": [
+    40,
+    0
+   ],
+   "group": "puff"
+  },
+  {
+   "bone": "head",
+   "from": [
+    -1,
+    -10.4,
+    1
+   ],
+   "size": [
+    2,
+    2,
+    2
+   ],
+   "uv": [
+    48,
+    0
+   ],
+   "group": "puff"
+  },
+  {
+   "bone": "head",
+   "from": [
+    -6.4,
+    -7,
+    -1.5
+   ],
+   "size": [
+    2,
+    3,
+    3
+   ],
+   "uv": [
+    0,
+    16
+   ],
+   "group": "hood"
+  },
+  {
+   "bone": "head",
+   "from": [
+    4.4,
+    -7,
+    -1.5
+   ],
+   "size": [
+    2,
+    3,
+    3
+   ],
+   "uv": [
+    10,
+    16
+   ],
+   "group": "hood"
+  }
+ ],
+ "groups": [
+  {
+   "name": "hood",
+   "bone": "head",
+   "pivot": [
+    0,
+    -4,
+    0
+   ],
+   "anim": {
+    "spring": {
+     "walk": 3,
+     "up": 40,
+     "max": 5,
+     "k": 0.34,
+     "d": 0.14
+    }
+   }
+  },
+  {
+   "name": "puff",
+   "bone": "head",
+   "pivot": [
+    0,
+    -8.6,
+    0
+   ],
+   "parent": "hood",
+   "anim": {
+    "breathe": [
+     0.06,
+     0.12
+    ],
+    "scale": [
+     1,
+     -1,
+     1
+    ],
+    "spring": {
+     "walk": 8,
+     "up": 50,
+     "max": 10,
+     "k": 0.3,
+     "d": 0.12
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "minecraft:target",
+   "required": false
+  },
+  {
+   "id": "minecraft:chest",
+   "required": false
+  },
+  {
+   "id": "minecraft:sponge",
+   "required": false
+  },
+  {
+   "id": "minecraft:snow_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:tnt",
+   "required": false
+  },
+  {
+   "id": "minecraft:moss_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:dried_kelp_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:barrel",
+   "required": false
+  },
+  {
+   "id": "minecraft:beehive",
+   "required": false
+  },
+  {
+   "id": "minecraft:trapped_chest",
+   "required": false
+  },
+  {
+   "id": "minecraft:wet_sponge",
+   "required": false
+  },
+  {
+   "id": "minecraft:warped_wart_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:nether_wart_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:mushroom_stem",
+   "required": false
+  },
+  {
+   "id": "minecraft:brown_mushroom_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:red_mushroom_block",
+   "required": false
+  }
+ ]
+}

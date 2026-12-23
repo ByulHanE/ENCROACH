@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "encroach:block/prop/manhole_road_top",
+  "bottom": "encroach:block/prop/manhole_road_side",
+  "side": "encroach:block/prop/manhole_road_side"
+ }
+}

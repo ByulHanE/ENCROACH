@@ -1,0 +1,28 @@
+{
+ "type": "block",
+ "blocks": [
+  "#encroach:impact/snow"
+ ],
+ "hit": [
+  {
+   "particle": "minecraft:block %s ",
+   "count": 10,
+   "speed": 1.5,
+   "force": true
+  },
+  {
+   "particle": "encroach:ib_dust_snow 0.8 25",
+   "count": 1,
+   "speed": 0.4,
+   "force": true,
+   "duration": 5
+  },
+  {
+   "particle": "encroach:ib_dirt_dust 0.5 25",
+   "count": 1,
+   "speed": 0.4,
+   "duration": 5,
+   "force": true
+  }
+ ]
+}

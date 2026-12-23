@@ -1,0 +1,282 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/logo_borealis",
+  "particle": "encroach:block/prop/logo_borealis"
+ },
+ "elements": [
+  {
+   "from": [
+    -15.0,
+    -15.0,
+    7.425
+   ],
+   "to": [
+    31.0,
+    18.781,
+    8.144
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      8.0,
+      5.875
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      8.0,
+      0.0,
+      16.0,
+      5.875
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    -4.219,
+    0.453,
+    8.144
+   ],
+   "to": [
+    -2.781,
+    3.328,
+    8.575
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      5.875,
+      0.25,
+      6.375
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      0.25,
+      5.875,
+      0.5,
+      6.375
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      0.5,
+      5.875,
+      0.5625,
+      6.375
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      0.5625,
+      5.875,
+      0.625,
+      6.375
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      1.25,
+      5.875,
+      1.5,
+      5.9375
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      1.5,
+      5.875,
+      1.75,
+      5.9375
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    18.781,
+    0.453,
+    8.144
+   ],
+   "to": [
+    20.219,
+    3.328,
+    8.575
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.625,
+      5.875,
+      0.875,
+      6.375
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      0.875,
+      5.875,
+      1.125,
+      6.375
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      1.125,
+      5.875,
+      1.1875,
+      6.375
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      1.1875,
+      5.875,
+      1.25,
+      6.375
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      1.75,
+      5.875,
+      2.0,
+      5.9375
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      2.0,
+      5.875,
+      2.25,
+      5.9375
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout",
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.36,
+    0.36,
+    0.36
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    2,
+    0
+   ],
+   "scale": [
+    0.15,
+    0.15,
+    0.15
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.3,
+    0.3,
+    0.3
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.2,
+    0.2,
+    0.2
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.22,
+    0.22,
+    0.22
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.22,
+    0.22,
+    0.22
+   ]
+  }
+ }
+}

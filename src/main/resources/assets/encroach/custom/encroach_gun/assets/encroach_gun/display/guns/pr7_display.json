@@ -1,0 +1,113 @@
+{
+  "state_machine": "tacz:default_state_machine_v2",
+  "ads_preset": "tacz:renew",
+  "model": "encroach_gun:gun/pr7_geo",
+  "texture": "encroach_gun:gun/uv/pr7",
+  "hud": "encroach_gun:gun/hud/pr7",
+  "lod": {
+    "model": "encroach_gun:gun/lod/pr7",
+    "texture": "encroach_gun:gun/lod/pr7"
+  },
+  "slot": "encroach_gun:gun/slot/pr7",
+  "animation": "encroach_gun:pr7",
+  "use_default_animation": "rifle",
+  "third_person_animation": "default",
+  "transform": {
+    "scale": {
+      "thirdperson": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "ground": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "fixed": [
+        0.85,
+        0.85,
+        0.85
+      ]
+    }
+  },
+  "muzzle_flash": {
+    "type": "renew",
+    "texture": "tacz:flash/common_muzzle_flash",
+    "scale": 0.9,
+    "smoke_scale": 2.0,
+    "initial_speed_scale": 1.2
+  },
+  "iron_zoom": 4.0,
+  "model_fov": 60,
+  "zoom_model_fov": 30,
+  "shell": {
+    "initial_velocity": [
+      4,
+      2,
+      1
+    ],
+    "random_velocity": [
+      1,
+      1,
+      0.25
+    ],
+    "acceleration": [
+      0.0,
+      -10,
+      0.0
+    ],
+    "angular_velocity": [
+      360,
+      -1200,
+      90
+    ],
+    "living_time": 1.0
+  },
+  "sounds": {
+    "shoot": "tacz:m700/m700_shoot",
+    "shoot_3p": "tacz:m700/m700_shoot_3p",
+    "draw": "tacz:m700/m700_draw",
+    "put_away": "tacz:m700/m700_put_away",
+    "silence": "tacz:m700/m700_silence",
+    "silence_3p": "tacz:m700/m700_silence_3p",
+    "melee_push": "tacz:melee_stock/melee_stock_03",
+    "melee_stock": "tacz:melee_stock/melee_stock_01"
+  },
+  "offhand_show": {
+    "pos": [
+      -1,
+      20,
+      4
+    ],
+    "rotate": [
+      0,
+      0,
+      45
+    ],
+    "scale": [
+      0.45,
+      0.45,
+      0.45
+    ]
+  },
+  "hotbar_show": {
+    "0": {
+      "pos": [
+        -1,
+        16,
+        -2
+      ],
+      "rotate": [
+        0,
+        0,
+        20
+      ],
+      "scale": [
+        0.45,
+        0.45,
+        0.45
+      ]
+    }
+  }
+}

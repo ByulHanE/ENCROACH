@@ -1,0 +1,22 @@
+{
+  "type": "encroach:stove",
+  "tool": "pot",
+  "ingredients": [
+    {
+      "item": "encroach:bottled_water"
+    },
+    {
+      "item": "encroach:fresh_noodles"
+    },
+    {
+      "item": "encroach:jjajang_sauce"
+    }
+  ],
+  "result": {
+    "id": "encroach:jjajangmyeon",
+    "count": 1
+  },
+  "time": 220,
+  "bowl": true,
+  "ordered": true
+}

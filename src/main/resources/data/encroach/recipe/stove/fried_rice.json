@@ -1,0 +1,24 @@
+{
+  "type": "encroach:stove",
+  "tool": "pan",
+  "ingredients": [
+    {
+      "item": "encroach:cooked_rice"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "encroach:onion"
+    },
+    {
+      "item": "encroach:cooking_oil"
+    }
+  ],
+  "result": {
+    "id": "encroach:fried_rice",
+    "count": 1
+  },
+  "time": 220,
+  "bowl": true
+}

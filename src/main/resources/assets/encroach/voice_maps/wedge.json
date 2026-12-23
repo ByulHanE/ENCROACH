@@ -1,0 +1,1291 @@
+{
+ "format": 1,
+ "speaker": "wedge",
+ "note": "음성 ID · 상황 · 동작만(대사 · 소리 없음). 음성 ID = 외부 팩의 파일 이름(확장자 뺀 것). unsorted 는 AI 가 부르지 않음.",
+ "situations": {
+  "squad_suppress": {
+   "label": "분대 지시 · 제압",
+   "event": "wedge.voice.squad_suppress",
+   "motions": [
+    "signal"
+   ],
+   "lines": [
+    "wedge_squad_suppress_001",
+    "wedge_squad_suppress_002",
+    "wedge_squad_suppress_003",
+    "wedge_squad_suppress_004",
+    "wedge_squad_suppress_005",
+    "wedge_squad_suppress_006",
+    "wedge_squad_suppress_007",
+    "wedge_squad_suppress_008",
+    "wedge_squad_suppress_009",
+    "wedge_squad_suppress_010",
+    "wedge_squad_suppress_011",
+    "wedge_squad_suppress_012",
+    "wedge_squad_suppress_013",
+    "wedge_squad_suppress_014",
+    "wedge_squad_suppress_015"
+   ]
+  },
+  "scream": {
+   "label": "비언어 · 비명",
+   "event": "wedge.voice.scream",
+   "motions": [
+    "hurt"
+   ],
+   "lines": [
+    "wedge_scream_001",
+    "wedge_scream_002",
+    "wedge_scream_003"
+   ]
+  },
+  "groan": {
+   "label": "비언어 · 신음",
+   "event": "wedge.voice.groan",
+   "motions": [
+    "hurt"
+   ],
+   "lines": [
+    "wedge_groan_001",
+    "wedge_groan_002",
+    "wedge_groan_003",
+    "wedge_groan_004",
+    "wedge_groan_005",
+    "wedge_groan_006",
+    "wedge_groan_007",
+    "wedge_groan_008",
+    "wedge_groan_009",
+    "wedge_groan_010",
+    "wedge_groan_011",
+    "wedge_groan_012",
+    "wedge_groan_013",
+    "wedge_groan_014",
+    "wedge_groan_015",
+    "wedge_groan_016",
+    "wedge_groan_017",
+    "wedge_groan_018",
+    "wedge_groan_019",
+    "wedge_groan_020",
+    "wedge_groan_021",
+    "wedge_groan_022",
+    "wedge_groan_023",
+    "wedge_groan_024",
+    "wedge_groan_025",
+    "wedge_groan_026",
+    "wedge_groan_027",
+    "wedge_groan_028",
+    "wedge_groan_029",
+    "wedge_groan_030",
+    "wedge_groan_031",
+    "wedge_groan_032",
+    "wedge_groan_033",
+    "wedge_groan_034"
+   ]
+  },
+  "unsorted": {
+   "label": "미분류 — 자동 재생 안 함(검토 대기)",
+   "event": "",
+   "motions": [],
+   "lines": [
+    "wedge_nonverbal_unknown_001",
+    "wedge_nonverbal_unknown_002",
+    "wedge_nonverbal_unknown_003",
+    "wedge_nonverbal_unknown_004",
+    "wedge_nonverbal_unknown_005",
+    "wedge_nonverbal_unknown_006",
+    "wedge_nonverbal_unknown_007",
+    "wedge_nonverbal_unknown_008",
+    "wedge_nonverbal_unknown_009",
+    "wedge_nonverbal_unknown_010",
+    "wedge_nonverbal_unknown_011",
+    "wedge_nonverbal_unknown_012",
+    "wedge_nonverbal_unknown_013",
+    "wedge_nonverbal_unknown_014",
+    "wedge_nonverbal_unknown_015",
+    "wedge_nonverbal_unknown_016",
+    "wedge_nonverbal_unknown_017",
+    "wedge_nonverbal_unknown_018",
+    "wedge_nonverbal_unknown_019",
+    "wedge_nonverbal_unknown_020",
+    "wedge_nonverbal_unknown_021",
+    "wedge_nonverbal_unknown_022",
+    "wedge_nonverbal_unknown_023",
+    "wedge_nonverbal_unknown_024",
+    "wedge_nonverbal_unknown_025",
+    "wedge_nonverbal_unknown_026",
+    "wedge_nonverbal_unknown_027",
+    "wedge_nonverbal_unknown_028",
+    "wedge_nonverbal_unknown_029",
+    "wedge_nonverbal_unknown_030",
+    "wedge_nonverbal_unknown_031",
+    "wedge_nonverbal_unknown_032",
+    "wedge_nonverbal_unknown_033",
+    "wedge_nonverbal_unknown_034",
+    "wedge_nonverbal_unknown_035",
+    "wedge_nonverbal_unknown_036",
+    "wedge_nonverbal_unknown_037",
+    "wedge_nonverbal_unknown_038",
+    "wedge_nonverbal_unknown_039",
+    "wedge_nonverbal_unknown_040",
+    "wedge_nonverbal_unknown_041",
+    "wedge_nonverbal_unknown_042",
+    "wedge_nonverbal_unknown_043",
+    "wedge_nonverbal_unknown_044",
+    "wedge_nonverbal_unknown_045",
+    "wedge_nonverbal_unknown_046",
+    "wedge_nonverbal_unknown_047",
+    "wedge_nonverbal_unknown_048",
+    "wedge_nonverbal_unknown_049",
+    "wedge_nonverbal_unknown_050",
+    "wedge_nonverbal_unknown_051",
+    "wedge_nonverbal_unknown_052",
+    "wedge_nonverbal_unknown_053",
+    "wedge_nonverbal_unknown_054",
+    "wedge_nonverbal_unknown_055",
+    "wedge_nonverbal_unknown_056",
+    "wedge_nonverbal_unknown_057",
+    "wedge_nonverbal_unknown_058",
+    "wedge_nonverbal_unknown_059",
+    "wedge_nonverbal_unknown_060",
+    "wedge_nonverbal_unknown_061",
+    "wedge_nonverbal_unknown_062",
+    "wedge_nonverbal_unknown_063",
+    "wedge_nonverbal_unknown_064",
+    "wedge_nonverbal_unknown_065",
+    "wedge_nonverbal_unknown_066",
+    "wedge_nonverbal_unknown_067",
+    "wedge_nonverbal_unknown_068",
+    "wedge_nonverbal_unknown_069",
+    "wedge_nonverbal_unknown_070",
+    "wedge_nonverbal_unknown_071",
+    "wedge_nonverbal_unknown_072",
+    "wedge_nonverbal_unknown_073",
+    "wedge_nonverbal_unknown_074",
+    "wedge_nonverbal_unknown_075",
+    "wedge_nonverbal_unknown_076",
+    "wedge_nonverbal_unknown_077",
+    "wedge_nonverbal_unknown_078",
+    "wedge_nonverbal_unknown_079",
+    "wedge_nonverbal_unknown_080",
+    "wedge_nonverbal_unknown_081",
+    "wedge_nonverbal_unknown_082",
+    "wedge_nonverbal_unknown_083",
+    "wedge_nonverbal_unknown_084",
+    "wedge_nonverbal_unknown_085",
+    "wedge_nonverbal_unknown_086",
+    "wedge_nonverbal_unknown_087",
+    "wedge_nonverbal_unknown_088",
+    "wedge_nonverbal_unknown_089",
+    "wedge_nonverbal_unknown_090",
+    "wedge_nonverbal_unknown_091",
+    "wedge_nonverbal_unknown_092",
+    "wedge_nonverbal_unknown_093",
+    "wedge_nonverbal_unknown_094",
+    "wedge_nonverbal_unknown_095",
+    "wedge_nonverbal_unknown_096",
+    "wedge_nonverbal_unknown_097",
+    "wedge_nonverbal_unknown_098",
+    "wedge_nonverbal_unknown_099",
+    "wedge_nonverbal_unknown_100",
+    "wedge_nonverbal_unknown_101",
+    "wedge_nonverbal_unknown_102",
+    "wedge_nonverbal_unknown_103",
+    "wedge_nonverbal_unknown_104",
+    "wedge_nonverbal_unknown_105",
+    "wedge_nonverbal_unknown_106",
+    "wedge_nonverbal_unknown_107",
+    "wedge_nonverbal_unknown_108",
+    "wedge_nonverbal_unknown_109",
+    "wedge_nonverbal_unknown_110"
+   ]
+  },
+  "scream_groan": {
+   "label": "비언어 · 비명·신음",
+   "event": "wedge.voice.scream_groan",
+   "motions": [
+    "hurt"
+   ],
+   "lines": [
+    "wedge_scream_groan_001",
+    "wedge_scream_groan_002"
+   ]
+  },
+  "sigh": {
+   "label": "비언어 · 한숨",
+   "event": "wedge.voice.sigh",
+   "motions": [],
+   "lines": [
+    "wedge_sigh_001",
+    "wedge_sigh_002",
+    "wedge_sigh_003",
+    "wedge_sigh_004",
+    "wedge_sigh_005",
+    "wedge_sigh_006",
+    "wedge_sigh_007",
+    "wedge_sigh_008",
+    "wedge_sigh_009",
+    "wedge_sigh_010",
+    "wedge_sigh_011",
+    "wedge_sigh_012",
+    "wedge_sigh_013",
+    "wedge_sigh_014",
+    "wedge_sigh_015",
+    "wedge_sigh_016",
+    "wedge_sigh_017",
+    "wedge_sigh_018",
+    "wedge_sigh_019",
+    "wedge_sigh_020",
+    "wedge_sigh_021",
+    "wedge_sigh_022"
+   ]
+  },
+  "cough": {
+   "label": "비언어 · 기침",
+   "event": "wedge.voice.cough",
+   "motions": [
+    "cough"
+   ],
+   "lines": [
+    "wedge_cough_001",
+    "wedge_cough_002",
+    "wedge_cough_003",
+    "wedge_cough_004",
+    "wedge_cough_005",
+    "wedge_cough_006",
+    "wedge_cough_007",
+    "wedge_cough_008",
+    "wedge_cough_009",
+    "wedge_cough_010",
+    "wedge_cough_011",
+    "wedge_cough_012",
+    "wedge_cough_013",
+    "wedge_cough_014",
+    "wedge_cough_015",
+    "wedge_cough_016",
+    "wedge_cough_017",
+    "wedge_cough_018"
+   ]
+  },
+  "laugh": {
+   "label": "비언어 · 웃음",
+   "event": "wedge.voice.laugh",
+   "motions": [
+    "taunt_laugh"
+   ],
+   "lines": [
+    "wedge_laugh_001",
+    "wedge_laugh_002",
+    "wedge_laugh_003",
+    "wedge_laugh_004",
+    "wedge_laugh_005",
+    "wedge_laugh_006",
+    "wedge_laugh_007",
+    "wedge_laugh_008",
+    "wedge_laugh_009",
+    "wedge_laugh_010",
+    "wedge_laugh_011",
+    "wedge_laugh_012",
+    "wedge_laugh_013",
+    "wedge_laugh_014",
+    "wedge_laugh_015",
+    "wedge_laugh_016",
+    "wedge_laugh_017",
+    "wedge_laugh_018",
+    "wedge_laugh_019",
+    "wedge_laugh_020",
+    "wedge_laugh_021",
+    "wedge_laugh_022",
+    "wedge_laugh_023",
+    "wedge_laugh_024",
+    "wedge_laugh_025",
+    "wedge_laugh_026",
+    "wedge_laugh_027",
+    "wedge_laugh_028",
+    "wedge_laugh_029",
+    "wedge_laugh_030"
+   ]
+  },
+  "breath": {
+   "label": "비언어 · 숨소리",
+   "event": "wedge.voice.breath",
+   "motions": [],
+   "lines": [
+    "wedge_breath_001",
+    "wedge_breath_002",
+    "wedge_breath_003",
+    "wedge_breath_004",
+    "wedge_breath_005",
+    "wedge_breath_006",
+    "wedge_breath_007",
+    "wedge_breath_008",
+    "wedge_breath_009",
+    "wedge_breath_010",
+    "wedge_breath_011",
+    "wedge_breath_012"
+   ]
+  },
+  "burp": {
+   "label": "비언어 · 트림",
+   "event": "wedge.voice.burp",
+   "motions": [],
+   "lines": [
+    "wedge_burp_001",
+    "wedge_burp_002",
+    "wedge_burp_003",
+    "wedge_burp_004",
+    "wedge_burp_005",
+    "wedge_burp_006"
+   ]
+  },
+  "heavy_breath": {
+   "label": "비언어 · 숨 몰아쉼",
+   "event": "wedge.voice.heavy_breath",
+   "motions": [
+    "hurt"
+   ],
+   "lines": [
+    "wedge_heavy_breath_001",
+    "wedge_heavy_breath_002"
+   ]
+  },
+  "standby_report": {
+   "label": "대기 보고",
+   "event": "wedge.voice.standby_report",
+   "motions": [],
+   "lines": [
+    "wedge_standby_report_001",
+    "wedge_standby_report_002",
+    "wedge_standby_report_003",
+    "wedge_standby_report_004",
+    "wedge_standby_report_005",
+    "wedge_standby_report_006",
+    "wedge_standby_report_007",
+    "wedge_standby_report_008",
+    "wedge_standby_report_009",
+    "wedge_standby_report_010",
+    "wedge_standby_report_011",
+    "wedge_standby_report_012",
+    "wedge_standby_report_013",
+    "wedge_standby_report_014"
+   ]
+  },
+  "kill_confirm": {
+   "label": "처치 확인",
+   "event": "wedge.voice.kill_confirm",
+   "motions": [
+    "aim"
+   ],
+   "lines": [
+    "wedge_kill_confirm_001",
+    "wedge_kill_confirm_002",
+    "wedge_kill_confirm_003",
+    "wedge_kill_confirm_004",
+    "wedge_kill_confirm_005",
+    "wedge_kill_confirm_006",
+    "wedge_kill_confirm_007",
+    "wedge_kill_confirm_008",
+    "wedge_kill_confirm_009",
+    "wedge_kill_confirm_010",
+    "wedge_kill_confirm_011",
+    "wedge_kill_confirm_012",
+    "wedge_kill_confirm_013",
+    "wedge_kill_confirm_014",
+    "wedge_kill_confirm_015",
+    "wedge_kill_confirm_016",
+    "wedge_kill_confirm_017",
+    "wedge_kill_confirm_018",
+    "wedge_kill_confirm_019",
+    "wedge_kill_confirm_020",
+    "wedge_kill_confirm_021",
+    "wedge_kill_confirm_022",
+    "wedge_kill_confirm_023",
+    "wedge_kill_confirm_024",
+    "wedge_kill_confirm_025",
+    "wedge_kill_confirm_026",
+    "wedge_kill_confirm_027",
+    "wedge_kill_confirm_028"
+   ]
+  },
+  "grenade_warning": {
+   "label": "적 수류탄 경고",
+   "event": "wedge.voice.grenade_warning",
+   "motions": [
+    "run"
+   ],
+   "lines": [
+    "wedge_grenade_warning_001",
+    "wedge_grenade_warning_002",
+    "wedge_grenade_warning_003",
+    "wedge_grenade_warning_004",
+    "wedge_grenade_warning_005",
+    "wedge_grenade_warning_006",
+    "wedge_grenade_warning_007",
+    "wedge_grenade_warning_008",
+    "wedge_grenade_warning_009",
+    "wedge_grenade_warning_010",
+    "wedge_grenade_warning_011",
+    "wedge_grenade_warning_012",
+    "wedge_grenade_warning_013",
+    "wedge_grenade_warning_014",
+    "wedge_grenade_warning_015",
+    "wedge_grenade_warning_016",
+    "wedge_grenade_warning_017",
+    "wedge_grenade_warning_018"
+   ]
+  },
+  "hit_confirm": {
+   "label": "명중 확인 · 마무리 지시",
+   "event": "wedge.voice.hit_confirm",
+   "motions": [
+    "fire"
+   ],
+   "lines": [
+    "wedge_hit_confirm_001",
+    "wedge_hit_confirm_002",
+    "wedge_hit_confirm_003",
+    "wedge_hit_confirm_004",
+    "wedge_hit_confirm_005",
+    "wedge_hit_confirm_006",
+    "wedge_hit_confirm_007",
+    "wedge_hit_confirm_008",
+    "wedge_hit_confirm_009",
+    "wedge_hit_confirm_010",
+    "wedge_hit_confirm_011",
+    "wedge_hit_confirm_012",
+    "wedge_hit_confirm_013",
+    "wedge_hit_confirm_014",
+    "wedge_hit_confirm_015",
+    "wedge_hit_confirm_016",
+    "wedge_hit_confirm_017",
+    "wedge_hit_confirm_018"
+   ]
+  },
+  "taunt": {
+   "label": "도발",
+   "event": "wedge.voice.taunt",
+   "motions": [
+    "taunt_laugh"
+   ],
+   "lines": [
+    "wedge_taunt_001",
+    "wedge_taunt_002",
+    "wedge_taunt_003"
+   ]
+  },
+  "cover_move": {
+   "label": "엄호 · 이동",
+   "event": "wedge.voice.cover_move",
+   "motions": [
+    "signal"
+   ],
+   "lines": [
+    "wedge_cover_move_001",
+    "wedge_cover_move_002",
+    "wedge_cover_move_003",
+    "wedge_cover_move_004",
+    "wedge_cover_move_005",
+    "wedge_cover_move_006",
+    "wedge_cover_move_007",
+    "wedge_cover_move_008",
+    "wedge_cover_move_009",
+    "wedge_cover_move_010",
+    "wedge_cover_move_011",
+    "wedge_cover_move_012",
+    "wedge_cover_move_013",
+    "wedge_cover_move_014",
+    "wedge_cover_move_015",
+    "wedge_cover_move_016",
+    "wedge_cover_move_017",
+    "wedge_cover_move_018",
+    "wedge_cover_move_019",
+    "wedge_cover_move_020"
+   ]
+  },
+  "engage_order": {
+   "label": "교전 지시",
+   "event": "wedge.voice.engage_order",
+   "motions": [
+    "aim",
+    "signal"
+   ],
+   "lines": [
+    "wedge_engage_order_001",
+    "wedge_engage_order_002",
+    "wedge_engage_order_003",
+    "wedge_engage_order_004",
+    "wedge_engage_order_005",
+    "wedge_engage_order_006",
+    "wedge_engage_order_007",
+    "wedge_engage_order_008",
+    "wedge_engage_order_009",
+    "wedge_engage_order_010",
+    "wedge_engage_order_011",
+    "wedge_engage_order_012",
+    "wedge_engage_order_013",
+    "wedge_engage_order_014",
+    "wedge_engage_order_015",
+    "wedge_engage_order_016",
+    "wedge_engage_order_017",
+    "wedge_engage_order_018",
+    "wedge_engage_order_019",
+    "wedge_engage_order_020",
+    "wedge_engage_order_021",
+    "wedge_engage_order_022",
+    "wedge_engage_order_023",
+    "wedge_engage_order_024"
+   ]
+  },
+  "finishing_taunt": {
+   "label": "도발 · 마무리",
+   "event": "wedge.voice.finishing_taunt",
+   "motions": [
+    "aim"
+   ],
+   "lines": [
+    "wedge_finishing_taunt_001",
+    "wedge_finishing_taunt_002",
+    "wedge_finishing_taunt_003",
+    "wedge_finishing_taunt_004",
+    "wedge_finishing_taunt_005",
+    "wedge_finishing_taunt_006",
+    "wedge_finishing_taunt_007",
+    "wedge_finishing_taunt_008",
+    "wedge_finishing_taunt_009",
+    "wedge_finishing_taunt_010",
+    "wedge_finishing_taunt_011",
+    "wedge_finishing_taunt_012",
+    "wedge_finishing_taunt_013",
+    "wedge_finishing_taunt_014",
+    "wedge_finishing_taunt_015",
+    "wedge_finishing_taunt_016",
+    "wedge_finishing_taunt_017",
+    "wedge_finishing_taunt_018",
+    "wedge_finishing_taunt_019",
+    "wedge_finishing_taunt_020",
+    "wedge_finishing_taunt_021",
+    "wedge_finishing_taunt_022",
+    "wedge_finishing_taunt_023",
+    "wedge_finishing_taunt_024",
+    "wedge_finishing_taunt_025",
+    "wedge_finishing_taunt_026",
+    "wedge_finishing_taunt_027",
+    "wedge_finishing_taunt_028",
+    "wedge_finishing_taunt_029",
+    "wedge_finishing_taunt_030",
+    "wedge_finishing_taunt_031",
+    "wedge_finishing_taunt_032",
+    "wedge_finishing_taunt_033",
+    "wedge_finishing_taunt_034",
+    "wedge_finishing_taunt_035",
+    "wedge_finishing_taunt_036",
+    "wedge_finishing_taunt_037"
+   ]
+  },
+  "throw_callout": {
+   "label": "투척 알림",
+   "event": "wedge.voice.throw_callout",
+   "motions": [
+    "throw"
+   ],
+   "lines": [
+    "wedge_throw_callout_001",
+    "wedge_throw_callout_002",
+    "wedge_throw_callout_003",
+    "wedge_throw_callout_004",
+    "wedge_throw_callout_005",
+    "wedge_throw_callout_006",
+    "wedge_throw_callout_007",
+    "wedge_throw_callout_008",
+    "wedge_throw_callout_009",
+    "wedge_throw_callout_010",
+    "wedge_throw_callout_011",
+    "wedge_throw_callout_012",
+    "wedge_throw_callout_013"
+   ]
+  },
+  "ally_down": {
+   "label": "아군 사망",
+   "event": "wedge.voice.ally_down",
+   "motions": [
+    "aim"
+   ],
+   "lines": [
+    "wedge_ally_down_001",
+    "wedge_ally_down_002",
+    "wedge_ally_down_003",
+    "wedge_ally_down_004",
+    "wedge_ally_down_005",
+    "wedge_ally_down_006"
+   ]
+  },
+  "friendly_fire": {
+   "label": "아군 피격 · 오인 사격",
+   "event": "wedge.voice.friendly_fire",
+   "motions": [
+    "signal"
+   ],
+   "lines": [
+    "wedge_friendly_fire_001",
+    "wedge_friendly_fire_002",
+    "wedge_friendly_fire_003",
+    "wedge_friendly_fire_004",
+    "wedge_friendly_fire_005",
+    "wedge_friendly_fire_006",
+    "wedge_friendly_fire_007",
+    "wedge_friendly_fire_008",
+    "wedge_friendly_fire_009",
+    "wedge_friendly_fire_010",
+    "wedge_friendly_fire_011",
+    "wedge_friendly_fire_012",
+    "wedge_friendly_fire_013",
+    "wedge_friendly_fire_014",
+    "wedge_friendly_fire_015",
+    "wedge_friendly_fire_016",
+    "wedge_friendly_fire_017",
+    "wedge_friendly_fire_018",
+    "wedge_friendly_fire_019",
+    "wedge_friendly_fire_020",
+    "wedge_friendly_fire_021",
+    "wedge_friendly_fire_022",
+    "wedge_friendly_fire_023",
+    "wedge_friendly_fire_024",
+    "wedge_friendly_fire_025",
+    "wedge_friendly_fire_026",
+    "wedge_friendly_fire_027",
+    "wedge_friendly_fire_028",
+    "wedge_friendly_fire_029",
+    "wedge_friendly_fire_030",
+    "wedge_friendly_fire_031",
+    "wedge_friendly_fire_032",
+    "wedge_friendly_fire_033",
+    "wedge_friendly_fire_034"
+   ]
+  },
+  "gas_throw_callout": {
+   "label": "투척 알림 (가스)",
+   "event": "wedge.voice.gas_throw_callout",
+   "motions": [
+    "throw"
+   ],
+   "lines": [
+    "wedge_gas_throw_callout_001",
+    "wedge_gas_throw_callout_002",
+    "wedge_gas_throw_callout_003",
+    "wedge_gas_throw_callout_004",
+    "wedge_gas_throw_callout_005",
+    "wedge_gas_throw_callout_006",
+    "wedge_gas_throw_callout_007",
+    "wedge_gas_throw_callout_008",
+    "wedge_gas_throw_callout_009",
+    "wedge_gas_throw_callout_010",
+    "wedge_gas_throw_callout_011",
+    "wedge_gas_throw_callout_012"
+   ]
+  },
+  "retreat_cover": {
+   "label": "후퇴 · 엄폐",
+   "event": "wedge.voice.retreat_cover",
+   "motions": [
+    "run"
+   ],
+   "lines": [
+    "wedge_retreat_cover_001",
+    "wedge_retreat_cover_002",
+    "wedge_retreat_cover_003",
+    "wedge_retreat_cover_004",
+    "wedge_retreat_cover_005",
+    "wedge_retreat_cover_006",
+    "wedge_retreat_cover_007",
+    "wedge_retreat_cover_008",
+    "wedge_retreat_cover_009",
+    "wedge_retreat_cover_010",
+    "wedge_retreat_cover_011",
+    "wedge_retreat_cover_012",
+    "wedge_retreat_cover_013",
+    "wedge_retreat_cover_014",
+    "wedge_retreat_cover_015",
+    "wedge_retreat_cover_016",
+    "wedge_retreat_cover_017",
+    "wedge_retreat_cover_018",
+    "wedge_retreat_cover_019",
+    "wedge_retreat_cover_020",
+    "wedge_retreat_cover_021",
+    "wedge_retreat_cover_022",
+    "wedge_retreat_cover_023",
+    "wedge_retreat_cover_024",
+    "wedge_retreat_cover_025",
+    "wedge_retreat_cover_026",
+    "wedge_retreat_cover_027",
+    "wedge_retreat_cover_028",
+    "wedge_retreat_cover_029",
+    "wedge_retreat_cover_030",
+    "wedge_retreat_cover_031",
+    "wedge_retreat_cover_032",
+    "wedge_retreat_cover_033"
+   ]
+  },
+  "flank_charge": {
+   "label": "측면 · 돌격 지시",
+   "event": "wedge.voice.flank_charge",
+   "motions": [
+    "signal"
+   ],
+   "lines": [
+    "wedge_flank_charge_001",
+    "wedge_flank_charge_002",
+    "wedge_flank_charge_003",
+    "wedge_flank_charge_004",
+    "wedge_flank_charge_005",
+    "wedge_flank_charge_006",
+    "wedge_flank_charge_007",
+    "wedge_flank_charge_008",
+    "wedge_flank_charge_009",
+    "wedge_flank_charge_010",
+    "wedge_flank_charge_011",
+    "wedge_flank_charge_012",
+    "wedge_flank_charge_013",
+    "wedge_flank_charge_014",
+    "wedge_flank_charge_015",
+    "wedge_flank_charge_016",
+    "wedge_flank_charge_017",
+    "wedge_flank_charge_018",
+    "wedge_flank_charge_019",
+    "wedge_flank_charge_020",
+    "wedge_flank_charge_021",
+    "wedge_flank_charge_022",
+    "wedge_flank_charge_023"
+   ]
+  },
+  "combat_end": {
+   "label": "교전 종료",
+   "event": "wedge.voice.combat_end",
+   "motions": [],
+   "lines": [
+    "wedge_combat_end_001",
+    "wedge_combat_end_002",
+    "wedge_combat_end_003",
+    "wedge_combat_end_004",
+    "wedge_combat_end_005",
+    "wedge_combat_end_006",
+    "wedge_combat_end_007",
+    "wedge_combat_end_008",
+    "wedge_combat_end_009",
+    "wedge_combat_end_010",
+    "wedge_combat_end_011",
+    "wedge_combat_end_012",
+    "wedge_combat_end_013",
+    "wedge_combat_end_014",
+    "wedge_combat_end_015",
+    "wedge_combat_end_016",
+    "wedge_combat_end_017"
+   ]
+  },
+  "arm_injury": {
+   "label": "팔 부상",
+   "event": "wedge.voice.arm_injury",
+   "motions": [
+    "hurt"
+   ],
+   "lines": [
+    "wedge_arm_injury_001",
+    "wedge_arm_injury_002",
+    "wedge_arm_injury_003",
+    "wedge_arm_injury_004",
+    "wedge_arm_injury_005",
+    "wedge_arm_injury_006",
+    "wedge_arm_injury_007"
+   ]
+  },
+  "hold_position": {
+   "label": "위치 사수 지시",
+   "event": "wedge.voice.hold_position",
+   "motions": [
+    "signal"
+   ],
+   "lines": [
+    "wedge_hold_position_001",
+    "wedge_hold_position_002",
+    "wedge_hold_position_003",
+    "wedge_hold_position_004",
+    "wedge_hold_position_005",
+    "wedge_hold_position_006",
+    "wedge_hold_position_007",
+    "wedge_hold_position_008",
+    "wedge_hold_position_009",
+    "wedge_hold_position_010",
+    "wedge_hold_position_011",
+    "wedge_hold_position_012"
+   ]
+  },
+  "critical_injury": {
+   "label": "빈사 · 최후 발악",
+   "event": "wedge.voice.critical_injury",
+   "motions": [
+    "hurt"
+   ],
+   "lines": [
+    "wedge_critical_injury_001",
+    "wedge_critical_injury_002",
+    "wedge_critical_injury_003",
+    "wedge_critical_injury_004",
+    "wedge_critical_injury_005",
+    "wedge_critical_injury_006",
+    "wedge_critical_injury_007",
+    "wedge_critical_injury_008",
+    "wedge_critical_injury_009",
+    "wedge_critical_injury_010",
+    "wedge_critical_injury_011",
+    "wedge_critical_injury_012",
+    "wedge_critical_injury_013",
+    "wedge_critical_injury_014",
+    "wedge_critical_injury_015",
+    "wedge_critical_injury_016",
+    "wedge_critical_injury_017",
+    "wedge_critical_injury_018",
+    "wedge_critical_injury_019",
+    "wedge_critical_injury_020",
+    "wedge_critical_injury_021",
+    "wedge_critical_injury_022",
+    "wedge_critical_injury_023",
+    "wedge_critical_injury_024",
+    "wedge_critical_injury_025",
+    "wedge_critical_injury_026",
+    "wedge_critical_injury_027",
+    "wedge_critical_injury_028",
+    "wedge_critical_injury_029",
+    "wedge_critical_injury_030",
+    "wedge_critical_injury_031",
+    "wedge_critical_injury_032",
+    "wedge_critical_injury_033",
+    "wedge_critical_injury_034",
+    "wedge_critical_injury_035",
+    "wedge_critical_injury_036",
+    "wedge_critical_injury_037",
+    "wedge_critical_injury_038",
+    "wedge_critical_injury_039"
+   ]
+  },
+  "leg_injury": {
+   "label": "피격 · 다리 부상",
+   "event": "wedge.voice.leg_injury",
+   "motions": [
+    "hurt"
+   ],
+   "lines": [
+    "wedge_leg_injury_001",
+    "wedge_leg_injury_002",
+    "wedge_leg_injury_003",
+    "wedge_leg_injury_004",
+    "wedge_leg_injury_005",
+    "wedge_leg_injury_006",
+    "wedge_leg_injury_007",
+    "wedge_leg_injury_008",
+    "wedge_leg_injury_009",
+    "wedge_leg_injury_010",
+    "wedge_leg_injury_011",
+    "wedge_leg_injury_012",
+    "wedge_leg_injury_013",
+    "wedge_leg_injury_014",
+    "wedge_leg_injury_015",
+    "wedge_leg_injury_016",
+    "wedge_leg_injury_017",
+    "wedge_leg_injury_018",
+    "wedge_leg_injury_019"
+   ]
+  },
+  "secure_area": {
+   "label": "구역 확보 지시",
+   "event": "wedge.voice.secure_area",
+   "motions": [
+    "signal"
+   ],
+   "lines": [
+    "wedge_secure_area_001",
+    "wedge_secure_area_002",
+    "wedge_secure_area_003",
+    "wedge_secure_area_004",
+    "wedge_secure_area_005",
+    "wedge_secure_area_006",
+    "wedge_secure_area_007"
+   ]
+  },
+  "body_check": {
+   "label": "시체 확인",
+   "event": "wedge.voice.body_check",
+   "motions": [
+    "inspect"
+   ],
+   "lines": [
+    "wedge_body_check_001",
+    "wedge_body_check_002",
+    "wedge_body_check_003",
+    "wedge_body_check_004",
+    "wedge_body_check_005",
+    "wedge_body_check_006",
+    "wedge_body_check_007"
+   ]
+  },
+  "no_line_of_sight": {
+   "label": "시야 상실 · 사격 불가",
+   "event": "wedge.voice.no_line_of_sight",
+   "motions": [
+    "lean"
+   ],
+   "lines": [
+    "wedge_no_line_of_sight_001",
+    "wedge_no_line_of_sight_002",
+    "wedge_no_line_of_sight_003",
+    "wedge_no_line_of_sight_004",
+    "wedge_no_line_of_sight_005",
+    "wedge_no_line_of_sight_006",
+    "wedge_no_line_of_sight_007",
+    "wedge_no_line_of_sight_008",
+    "wedge_no_line_of_sight_009",
+    "wedge_no_line_of_sight_010",
+    "wedge_no_line_of_sight_011",
+    "wedge_no_line_of_sight_012",
+    "wedge_no_line_of_sight_013",
+    "wedge_no_line_of_sight_014"
+   ]
+  },
+  "alert_search": {
+   "label": "경계 · 수색",
+   "event": "wedge.voice.alert_search",
+   "motions": [],
+   "lines": [
+    "wedge_alert_search_001",
+    "wedge_alert_search_002",
+    "wedge_alert_search_003",
+    "wedge_alert_search_004",
+    "wedge_alert_search_005",
+    "wedge_alert_search_006",
+    "wedge_alert_search_007",
+    "wedge_alert_search_008",
+    "wedge_alert_search_009",
+    "wedge_alert_search_010",
+    "wedge_alert_search_011",
+    "wedge_alert_search_012",
+    "wedge_alert_search_013",
+    "wedge_alert_search_014",
+    "wedge_alert_search_015",
+    "wedge_alert_search_016",
+    "wedge_alert_search_017",
+    "wedge_alert_search_018"
+   ]
+  },
+  "search_mutter": {
+   "label": "수색 혼잣말",
+   "event": "wedge.voice.search_mutter",
+   "motions": [],
+   "lines": [
+    "wedge_search_mutter_001",
+    "wedge_search_mutter_002",
+    "wedge_search_mutter_003",
+    "wedge_search_mutter_004",
+    "wedge_search_mutter_005",
+    "wedge_search_mutter_006",
+    "wedge_search_mutter_007",
+    "wedge_search_mutter_008",
+    "wedge_search_mutter_009",
+    "wedge_search_mutter_010",
+    "wedge_search_mutter_011",
+    "wedge_search_mutter_012",
+    "wedge_search_mutter_013",
+    "wedge_search_mutter_014",
+    "wedge_search_mutter_015",
+    "wedge_search_mutter_016"
+   ]
+  },
+  "out_of_ammo": {
+   "label": "탄약 없음",
+   "event": "wedge.voice.out_of_ammo",
+   "motions": [
+    "reload"
+   ],
+   "lines": [
+    "wedge_out_of_ammo_001",
+    "wedge_out_of_ammo_002",
+    "wedge_out_of_ammo_003",
+    "wedge_out_of_ammo_004",
+    "wedge_out_of_ammo_005",
+    "wedge_out_of_ammo_006",
+    "wedge_out_of_ammo_007",
+    "wedge_out_of_ammo_008"
+   ]
+  },
+  "request_medical": {
+   "label": "치료품 요청",
+   "event": "wedge.voice.request_medical",
+   "motions": [
+    "heal"
+   ],
+   "lines": [
+    "wedge_request_medical_001",
+    "wedge_request_medical_002",
+    "wedge_request_medical_003",
+    "wedge_request_medical_004",
+    "wedge_request_medical_005",
+    "wedge_request_medical_006",
+    "wedge_request_medical_007",
+    "wedge_request_medical_008",
+    "wedge_request_medical_009",
+    "wedge_request_medical_010",
+    "wedge_request_medical_011",
+    "wedge_request_medical_012",
+    "wedge_request_medical_013"
+   ]
+  },
+  "request_weapon": {
+   "label": "무기 요청",
+   "event": "wedge.voice.request_weapon",
+   "motions": [],
+   "lines": [
+    "wedge_request_weapon_001",
+    "wedge_request_weapon_002",
+    "wedge_request_weapon_003",
+    "wedge_request_weapon_004"
+   ]
+  },
+  "refusal": {
+   "label": "거부",
+   "event": "wedge.voice.refusal",
+   "motions": [],
+   "lines": [
+    "wedge_refusal_001",
+    "wedge_refusal_002",
+    "wedge_refusal_003",
+    "wedge_refusal_004",
+    "wedge_refusal_005",
+    "wedge_refusal_006",
+    "wedge_refusal_007",
+    "wedge_refusal_008",
+    "wedge_refusal_009",
+    "wedge_refusal_010",
+    "wedge_refusal_011",
+    "wedge_refusal_012",
+    "wedge_refusal_013"
+   ]
+  },
+  "sound_detected": {
+   "label": "소리 감지",
+   "event": "wedge.voice.sound_detected",
+   "motions": [
+    "aim"
+   ],
+   "lines": [
+    "wedge_sound_detected_001",
+    "wedge_sound_detected_002",
+    "wedge_sound_detected_003",
+    "wedge_sound_detected_004",
+    "wedge_sound_detected_005"
+   ]
+  },
+  "hit_expletive": {
+   "label": "피격 · 욕설",
+   "event": "wedge.voice.hit_expletive",
+   "motions": [
+    "hurt"
+   ],
+   "lines": [
+    "wedge_hit_expletive_001",
+    "wedge_hit_expletive_002",
+    "wedge_hit_expletive_003",
+    "wedge_hit_expletive_004",
+    "wedge_hit_expletive_005",
+    "wedge_hit_expletive_006",
+    "wedge_hit_expletive_007",
+    "wedge_hit_expletive_008",
+    "wedge_hit_expletive_009",
+    "wedge_hit_expletive_010",
+    "wedge_hit_expletive_011"
+   ]
+  },
+  "enemy_spotted": {
+   "label": "적 발견 보고",
+   "event": "wedge.voice.enemy_spotted",
+   "motions": [
+    "aim",
+    "signal"
+   ],
+   "lines": [
+    "wedge_enemy_spotted_001",
+    "wedge_enemy_spotted_002",
+    "wedge_enemy_spotted_003",
+    "wedge_enemy_spotted_004",
+    "wedge_enemy_spotted_005",
+    "wedge_enemy_spotted_006",
+    "wedge_enemy_spotted_007",
+    "wedge_enemy_spotted_008",
+    "wedge_enemy_spotted_009",
+    "wedge_enemy_spotted_010",
+    "wedge_enemy_spotted_011",
+    "wedge_enemy_spotted_012",
+    "wedge_enemy_spotted_013",
+    "wedge_enemy_spotted_014",
+    "wedge_enemy_spotted_015",
+    "wedge_enemy_spotted_016",
+    "wedge_enemy_spotted_017",
+    "wedge_enemy_spotted_018",
+    "wedge_enemy_spotted_019",
+    "wedge_enemy_spotted_020",
+    "wedge_enemy_spotted_021",
+    "wedge_enemy_spotted_022",
+    "wedge_enemy_spotted_023",
+    "wedge_enemy_spotted_024",
+    "wedge_enemy_spotted_025",
+    "wedge_enemy_spotted_026",
+    "wedge_enemy_spotted_027",
+    "wedge_enemy_spotted_028",
+    "wedge_enemy_spotted_029",
+    "wedge_enemy_spotted_030",
+    "wedge_enemy_spotted_031",
+    "wedge_enemy_spotted_032",
+    "wedge_enemy_spotted_033",
+    "wedge_enemy_spotted_034",
+    "wedge_enemy_spotted_035",
+    "wedge_enemy_spotted_036",
+    "wedge_enemy_spotted_037",
+    "wedge_enemy_spotted_038",
+    "wedge_enemy_spotted_039",
+    "wedge_enemy_spotted_040",
+    "wedge_enemy_spotted_041",
+    "wedge_enemy_spotted_042",
+    "wedge_enemy_spotted_043",
+    "wedge_enemy_spotted_044",
+    "wedge_enemy_spotted_045",
+    "wedge_enemy_spotted_046",
+    "wedge_enemy_spotted_047",
+    "wedge_enemy_spotted_048",
+    "wedge_enemy_spotted_049",
+    "wedge_enemy_spotted_050",
+    "wedge_enemy_spotted_051",
+    "wedge_enemy_spotted_052",
+    "wedge_enemy_spotted_053",
+    "wedge_enemy_spotted_054",
+    "wedge_enemy_spotted_055",
+    "wedge_enemy_spotted_056",
+    "wedge_enemy_spotted_057",
+    "wedge_enemy_spotted_058",
+    "wedge_enemy_spotted_059",
+    "wedge_enemy_spotted_060",
+    "wedge_enemy_spotted_061",
+    "wedge_enemy_spotted_062",
+    "wedge_enemy_spotted_063",
+    "wedge_enemy_spotted_064",
+    "wedge_enemy_spotted_065",
+    "wedge_enemy_spotted_066",
+    "wedge_enemy_spotted_067",
+    "wedge_enemy_spotted_068"
+   ]
+  },
+  "weapon_malfunction": {
+   "label": "무기 고장",
+   "event": "wedge.voice.weapon_malfunction",
+   "motions": [
+    "jam_clear"
+   ],
+   "lines": [
+    "wedge_weapon_malfunction_001",
+    "wedge_weapon_malfunction_002",
+    "wedge_weapon_malfunction_003",
+    "wedge_weapon_malfunction_004",
+    "wedge_weapon_malfunction_005",
+    "wedge_weapon_malfunction_006",
+    "wedge_weapon_malfunction_007",
+    "wedge_weapon_malfunction_008",
+    "wedge_weapon_malfunction_009",
+    "wedge_weapon_malfunction_010",
+    "wedge_weapon_malfunction_011",
+    "wedge_weapon_malfunction_012",
+    "wedge_weapon_malfunction_013",
+    "wedge_weapon_malfunction_014",
+    "wedge_weapon_malfunction_015",
+    "wedge_weapon_malfunction_016"
+   ]
+  },
+  "reload": {
+   "label": "재장전",
+   "event": "wedge.voice.reload",
+   "motions": [
+    "reload"
+   ],
+   "lines": [
+    "wedge_reload_001",
+    "wedge_reload_002",
+    "wedge_reload_003",
+    "wedge_reload_004",
+    "wedge_reload_005",
+    "wedge_reload_006",
+    "wedge_reload_007",
+    "wedge_reload_008",
+    "wedge_reload_009",
+    "wedge_reload_010",
+    "wedge_reload_011",
+    "wedge_reload_012",
+    "wedge_reload_013",
+    "wedge_reload_014",
+    "wedge_reload_015",
+    "wedge_reload_016",
+    "wedge_reload_017",
+    "wedge_reload_018",
+    "wedge_reload_019"
+   ]
+  },
+  "response": {
+   "label": "응답",
+   "event": "wedge.voice.response",
+   "motions": [],
+   "lines": [
+    "wedge_response_001",
+    "wedge_response_002",
+    "wedge_response_003",
+    "wedge_response_004",
+    "wedge_response_005",
+    "wedge_response_006",
+    "wedge_response_007",
+    "wedge_response_008",
+    "wedge_response_009",
+    "wedge_response_010",
+    "wedge_response_011",
+    "wedge_response_012",
+    "wedge_response_013",
+    "wedge_response_014"
+   ]
+  },
+  "healing": {
+   "label": "치료 중",
+   "event": "wedge.voice.healing",
+   "motions": [
+    "heal"
+   ],
+   "lines": [
+    "wedge_healing_001",
+    "wedge_healing_002",
+    "wedge_healing_003",
+    "wedge_healing_004",
+    "wedge_healing_005",
+    "wedge_healing_006",
+    "wedge_healing_007",
+    "wedge_healing_008",
+    "wedge_healing_009",
+    "wedge_healing_010",
+    "wedge_healing_011",
+    "wedge_healing_012",
+    "wedge_healing_013"
+   ]
+  },
+  "stop_order": {
+   "label": "정지 명령",
+   "event": "wedge.voice.stop_order",
+   "motions": [
+    "aim"
+   ],
+   "lines": [
+    "wedge_stop_order_001",
+    "wedge_stop_order_002",
+    "wedge_stop_order_003",
+    "wedge_stop_order_004"
+   ]
+  }
+ }
+}

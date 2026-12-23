@@ -1,0 +1,59 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/logo_arche",
+  "particle": "encroach:block/prop/logo_arche"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0.5,
+    14.4
+   ],
+   "to": [
+    16,
+    16,
+    15.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.0,
+      3.9375,
+      6.0,
+      5.875
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      6.0,
+      3.9375,
+      8.0,
+      5.875
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      12.125,
+      3.9375,
+      12.25,
+      5.875
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      6.0,
+      5.875,
+      8.0,
+      6.0
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

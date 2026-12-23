@@ -1,0 +1,91 @@
+package com.example.encroach.entity.npc;
+
+/** tools/pmc_anim.py 가 만든 파일 — 직접 고치지 말 것. ACR 대원 동작 목록(길이·반복·실행 시점: 투척은 손을 떠나는 틱, 의약품은 효과가 들어가는 틱) */
+public enum PmcAction {
+    NONE(0, false, -1),
+    THROW_FRAG(26, false, 15),
+    THROW_RGN(19, false, 10),
+    THROW_FLASH(34, false, 18),
+    THROW_SMOKE(26, false, 15),
+    FLASHED(32, true, -1),
+    COUGH(40, true, -1),
+    MED_AI2(93, false, 88),
+    MED_CAR(121, false, 114),
+    MED_AMOX(145, false, 138),
+    MED_IBU(50, false, 44),
+    MED_BALM(112, false, 104),
+    MED_VASELINE(57, false, 52),
+    DOWNED(80, true, -1),
+    PICKUP(24, false, -1),
+    CARRY(20, true, -1),
+    CARRIED(24, true, -1),
+    DRAG(20, true, -1),
+    DRAGGED(20, true, -1),
+    TRANSFUSE(100, false, 96),
+    TRANSFUSED(40, true, -1),
+    GETUP(26, false, -1),
+    COWER(24, true, -1),
+    SURRENDER(30, true, -1),
+    PUNCH(12, false, 6),
+    WAVE(30, false, -1),
+    // ---- 캐러밴 상인 (tools/mobdocs/caravan_merchant/caravan_anim.py) ----
+    CARAVAN_UNPACK(64, false, 42),
+    CARAVAN_PACK(58, false, 14),
+    CARAVAN_WATCH(160, true, -1),
+    CARAVAN_OFFER(30, false, 12),
+    CARAVAN_ALERT(40, true, -1),
+    // ---- 갱단 (tools/mobdocs/gangs/gang_anim.py) ----
+    GANG_THREATEN(44, false, -1),
+    GANG_SKYSHOT(38, false, 14),
+    GANG_LOOT(60, true, -1),
+    GANG_POINT(32, false, 12),
+    GANG_CHOP(18, false, 8),
+    GANG_SWING(18, false, 8),
+    GANG_STAB(14, false, 6),
+    GANG_HEAVY(28, false, 14),
+    GANG_CROW_ARRIVE(40, false, -1),
+    GANG_CROW_CHECK(64, false, 48),
+    GANG_CROW_TAKE(36, false, 14),
+    GANG_CROW_VANISH(30, false, 10),
+    GANG_CROW_WAIT(80, true, -1),
+    GANG_WHEEL_BLOCK(56, false, -1),
+    GANG_WHEEL_HAGGLE(72, true, -1),
+    GANG_WHEEL_WAVE(34, false, -1),
+    GANG_WHEEL_SIGNAL(32, false, 20),
+    GANG_WHEEL_COVER(72, false, 32),
+    GANG_WHEEL_SNIPE(84, false, 22),
+    GANG_WHEEL_FIX(64, true, -1),
+    GANG_FANG_HORN(60, false, 14),
+    GANG_FANG_DRIVE(24, true, -1),
+    GANG_FANG_PRESS(32, true, -1),
+    GANG_FANG_THROW(30, false, 16),
+    GANG_FANG_SET_TRAP(70, false, 50),
+    GANG_FANG_LURK(80, true, -1),
+    GANG_FANG_FLINCH(26, false, -1),
+    GANG_VIGIL_WELCOME(48, false, -1),
+    GANG_VIGIL_PRAY(60, true, -1),
+    GANG_VIGIL_PREACH(64, true, -1),
+    GANG_VIGIL_BELL(40, false, 8),
+    GANG_VIGIL_UNCHAIN(60, false, 40),
+    GANG_VIGIL_THROW(26, false, 12),
+    GANG_VIGIL_BLESS(48, false, -1),
+    GANG_VIGIL_COLLAPSE(40, true, -1),
+    GANG_VIGIL_RISE(14, false, 8),
+    GANG_VIGIL_LUNGE(16, false, 7),
+    GANG_VIGIL_DRAW(18, false, 12),
+    GANG_VIGIL_SELFDESTRUCT(44, false, 40),
+    GANG_VIDA_SHRUG(46, false, -1),
+    GANG_VIDA_RELOAD(84, false, 66),
+    GANG_VIDA_SLIDE(26, false, 6),
+    GANG_VIDA_NADE(76, false, 54),
+    GANG_VIDA_FALL(26, false, -1);
+
+    public final int len; public final boolean loop; public final int mark;
+    PmcAction(int len, boolean loop, int mark) { this.len = len; this.loop = loop; this.mark = mark; }
+    public static PmcAction of(int i) { PmcAction[] v = values(); return i >= 0 && i < v.length ? v[i] : NONE; }
+    public boolean lying() { return this == DOWNED || this == CARRIED || this == DRAGGED || this == TRANSFUSED; }
+    public boolean med() { return name().startsWith("MED_"); }
+    public boolean caravan() { return name().startsWith("CARAVAN_"); }
+    public boolean gang() { return name().startsWith("GANG_"); }
+    public boolean throwing() { return name().startsWith("THROW_"); }
+}

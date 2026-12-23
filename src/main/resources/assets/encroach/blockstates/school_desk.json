@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "encroach:block/prop/school_desk",
+   "y": 0
+  },
+  "facing=east": {
+   "model": "encroach:block/prop/school_desk",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "encroach:block/prop/school_desk",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "encroach:block/prop/school_desk",
+   "y": 270
+  }
+ }
+}

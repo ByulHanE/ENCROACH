@@ -1,0 +1,112 @@
+{
+ "loader": "neoforge:composite",
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/guard_booth",
+  "particle": "encroach:block/prop/guard_booth"
+ },
+ "children": {
+  "solid": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/guard_booth",
+    "particle": "encroach:block/prop/guard_booth"
+   },
+   "render_type": "minecraft:cutout",
+   "elements": [
+    {
+     "from": [
+      0,
+      0,
+      2
+     ],
+     "to": [
+      14,
+      16,
+      16
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        0.0,
+        0.75,
+        1.75,
+        2.75
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        8.75,
+        0.75,
+        10.5,
+        2.75
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  },
+  "glass": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/guard_booth",
+    "particle": "encroach:block/prop/guard_booth"
+   },
+   "render_type": "minecraft:translucent",
+   "elements": [
+    {
+     "from": [
+      0,
+      0,
+      1.6
+     ],
+     "to": [
+      4,
+      16,
+      2
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        0.0,
+        8.5,
+        0.5,
+        10.5
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        1.5,
+        8.5,
+        2.0,
+        10.5
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        2.0,
+        8.5,
+        2.0625,
+        10.5
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        7.0,
+        13.375,
+        7.5,
+        13.4375
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

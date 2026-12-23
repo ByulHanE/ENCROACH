@@ -1,0 +1,316 @@
+{
+ "loader": "neoforge:composite",
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/car_hanger_red",
+  "particle": "encroach:block/prop/car_hanger_red"
+ },
+ "children": {
+  "solid": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/car_hanger_red",
+    "particle": "encroach:block/prop/car_hanger_red"
+   },
+   "render_type": "minecraft:cutout",
+   "elements": [
+    {
+     "from": [
+      3.6,
+      7,
+      4
+     ],
+     "to": [
+      5,
+      16,
+      6
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        5.75,
+        4.0625,
+        5.8438,
+        4.625
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        5.8438,
+        4.0625,
+        5.9375,
+        4.625
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        5.9375,
+        4.0625,
+        6.0625,
+        4.625
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        6.0625,
+        4.0625,
+        6.1875,
+        4.625
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        6.5938,
+        6.5,
+        6.6875,
+        6.625
+       ],
+       "texture": "#t"
+      }
+     }
+    },
+    {
+     "from": [
+      3.8,
+      7.4,
+      6
+     ],
+     "to": [
+      4.2,
+      16,
+      16
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        13.5,
+        4.0,
+        13.5312,
+        4.5312
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        14.375,
+        4.0,
+        15.0,
+        4.5312
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        0.0,
+        4.75,
+        0.625,
+        5.2812
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        11.4375,
+        0.0,
+        11.4688,
+        0.625
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        11.4688,
+        0.8125,
+        11.5,
+        1.4375
+       ],
+       "texture": "#t"
+      }
+     }
+    },
+    {
+     "from": [
+      4,
+      0,
+      0
+     ],
+     "to": [
+      4.4,
+      6.4,
+      16
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        13.75,
+        4.75,
+        13.7812,
+        5.1562
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        14.875,
+        4.75,
+        15.875,
+        5.1562
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        0.0,
+        5.2812,
+        1.0,
+        5.6875
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        4.8125,
+        0.0,
+        4.8438,
+        1.0
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        4.8438,
+        1.0625,
+        4.875,
+        2.0625
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  },
+  "glass": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/car_hanger_red",
+    "particle": "encroach:block/prop/car_hanger_red"
+   },
+   "render_type": "minecraft:translucent",
+   "elements": [
+    {
+     "from": [
+      3,
+      0,
+      0
+     ],
+     "to": [
+      4.2,
+      6,
+      16
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        6.25,
+        5.2812,
+        6.3281,
+        5.6562
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        7.4688,
+        5.2812,
+        8.4688,
+        5.6562
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        8.4688,
+        5.2812,
+        9.4688,
+        5.6562
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        4.5,
+        0.0,
+        4.5781,
+        1.0
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        4.5781,
+        1.0625,
+        4.6562,
+        2.0625
+       ],
+       "texture": "#t"
+      }
+     }
+    },
+    {
+     "from": [
+      4.2,
+      7,
+      6
+     ],
+     "to": [
+      16,
+      16,
+      6.6
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        7.3594,
+        4.0253,
+        8.0938,
+        4.5938
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        8.0938,
+        4.0253,
+        8.8282,
+        4.5938
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        9.5938,
+        4.0253,
+        9.625,
+        4.5938
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        9.4688,
+        6.625,
+        10.2032,
+        6.6562
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

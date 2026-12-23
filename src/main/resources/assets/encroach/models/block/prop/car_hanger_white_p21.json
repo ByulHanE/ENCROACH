@@ -1,0 +1,416 @@
+{
+ "loader": "neoforge:composite",
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/car_hanger_white",
+  "particle": "encroach:block/prop/car_hanger_white"
+ },
+ "children": {
+  "solid": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/car_hanger_white",
+    "particle": "encroach:block/prop/car_hanger_white"
+   },
+   "render_type": "minecraft:cutout",
+   "elements": [
+    {
+     "from": [
+      0,
+      14,
+      2
+     ],
+     "to": [
+      14,
+      16,
+      6
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        0.0,
+        6.375,
+        0.875,
+        6.5
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        2.625,
+        6.375,
+        3.5,
+        6.5
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        3.5,
+        6.375,
+        3.75,
+        6.5
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        7.5,
+        6.0625,
+        8.375,
+        6.3125
+       ],
+       "texture": "#t"
+      }
+     }
+    },
+    {
+     "from": [
+      13,
+      0,
+      2
+     ],
+     "to": [
+      16,
+      16,
+      6
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        10.5625,
+        0.0625,
+        10.75,
+        1.0625
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        10.75,
+        0.0625,
+        10.9375,
+        1.0625
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        10.9375,
+        0.0625,
+        11.1875,
+        1.0625
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        11.1875,
+        0.0625,
+        11.4375,
+        1.0625
+       ],
+       "texture": "#t"
+      }
+     }
+    },
+    {
+     "from": [
+      0,
+      0,
+      1
+     ],
+     "to": [
+      13,
+      7,
+      12
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        9.125,
+        4.75,
+        9.9375,
+        5.1875
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        11.5625,
+        4.75,
+        12.375,
+        5.1875
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        12.375,
+        4.75,
+        13.0625,
+        5.1875
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        2.4375,
+        4.0,
+        3.25,
+        4.6875
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        4.0625,
+        4.0,
+        4.875,
+        4.6875
+       ],
+       "texture": "#t"
+      }
+     }
+    },
+    {
+     "from": [
+      11.6,
+      0,
+      0
+     ],
+     "to": [
+      12,
+      6.4,
+      1
+     ],
+     "faces": {
+      "south": {
+       "uv": [
+        2.0938,
+        5.2812,
+        2.125,
+        5.6875
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        2.125,
+        5.2812,
+        2.1875,
+        5.6875
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        6.1875,
+        5.2812,
+        6.25,
+        5.6875
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        4.875,
+        2.0,
+        4.9062,
+        2.0625
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        4.9062,
+        0.0,
+        4.9375,
+        0.0625
+       ],
+       "texture": "#t"
+      }
+     }
+    },
+    {
+     "from": [
+      10.4,
+      0,
+      0
+     ],
+     "to": [
+      13.4,
+      0.6,
+      6
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        3.375,
+        5.6875,
+        3.5625,
+        5.725
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        3.5625,
+        5.6875,
+        3.75,
+        5.725
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        3.75,
+        5.6875,
+        4.125,
+        5.725
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        4.125,
+        5.6875,
+        4.5,
+        5.725
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        4.5,
+        5.6875,
+        4.6875,
+        6.0625
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  },
+  "glass": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/car_hanger_white",
+    "particle": "encroach:block/prop/car_hanger_white"
+   },
+   "render_type": "minecraft:translucent",
+   "elements": [
+    {
+     "from": [
+      0,
+      14,
+      2
+     ],
+     "to": [
+      1.5,
+      16,
+      6
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        12.4375,
+        0.6875,
+        12.5312,
+        0.8125
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        12.7188,
+        0.6875,
+        12.8125,
+        0.8125
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        12.8125,
+        0.6875,
+        13.0625,
+        0.8125
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        4.7812,
+        6.0625,
+        4.875,
+        6.3125
+       ],
+       "texture": "#t"
+      }
+     }
+    },
+    {
+     "from": [
+      11.8,
+      0,
+      0
+     ],
+     "to": [
+      13,
+      6,
+      1
+     ],
+     "faces": {
+      "south": {
+       "uv": [
+        10.6094,
+        5.2812,
+        10.6875,
+        5.6562
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        10.6875,
+        5.2812,
+        10.75,
+        5.6562
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        14.75,
+        5.2812,
+        14.8125,
+        5.6562
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        4.6562,
+        2.0,
+        4.7344,
+        2.0625
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        4.7344,
+        0.0,
+        4.8125,
+        0.0625
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

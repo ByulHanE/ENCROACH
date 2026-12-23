@@ -1,0 +1,13 @@
+{
+  "ammo_id": "tacz:338",
+  "variant": "enc_fmj_338",
+  "life": 80,
+  "friction": 0.015,
+  "gravity": 0.15,
+  "recoil_multiplier": 1.0,
+  "inaccuracy_multiplier": 1.0,
+  "penetration_class": 6,
+  "armor_damage": 0.12,
+  "flesh_damage": 15,
+  "stack_size": 30
+}

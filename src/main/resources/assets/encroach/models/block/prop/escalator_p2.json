@@ -1,0 +1,69 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/escalator",
+  "particle": "encroach:block/prop/escalator"
+ },
+ "elements": [
+  {
+   "from": [
+    0.4,
+    0,
+    4
+   ],
+   "to": [
+    2.6,
+    0.6,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      9.875,
+      12.7812,
+      10.0156,
+      12.8164
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      10.0156,
+      12.7812,
+      10.1562,
+      12.8164
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      10.1562,
+      12.7812,
+      10.9062,
+      12.8164
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      10.9062,
+      12.7812,
+      11.6562,
+      12.8164
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      5.25,
+      7.3438,
+      5.3906,
+      8.0938
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout"
+}

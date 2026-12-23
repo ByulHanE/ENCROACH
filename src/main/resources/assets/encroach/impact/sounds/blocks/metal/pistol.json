@@ -1,0 +1,29 @@
+{
+ "type": "block",
+ "blocks": [
+  "#encroach:impact/metals/metal",
+  "#encroach:impact/metal"
+ ],
+ "hit": [
+  {
+   "sound": "encroach:ib.blocks.metal.hit",
+   "volume": 0.8
+  },
+  {
+   "sound": "encroach:ib.bullets.ricochet.pistol",
+   "volume": 0.45,
+   "range": 5
+  }
+ ],
+ "pierce": [
+  {
+   "sound": "encroach:ib.blocks.metal.hit",
+   "volume": 0.8
+  },
+  {
+   "sound": "encroach:ib.bullets.ricochet.rifle",
+   "volume": 0.45,
+   "range": 5
+  }
+ ]
+}

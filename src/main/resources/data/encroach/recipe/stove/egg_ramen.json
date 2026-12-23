@@ -1,0 +1,21 @@
+{
+  "type": "encroach:stove",
+  "tool": "pot",
+  "ingredients": [
+    {
+      "item": "encroach:instant_ramen"
+    },
+    {
+      "item": "encroach:bottled_water"
+    },
+    {
+      "item": "minecraft:egg"
+    }
+  ],
+  "result": {
+    "id": "encroach:egg_ramen",
+    "count": 1
+  },
+  "time": 180,
+  "bowl": true
+}

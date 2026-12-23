@@ -1,0 +1,13 @@
+{
+  "ammo_id": "tacz:500mag",
+  "variant": "enc_ap_500mag",
+  "life": 45,
+  "friction": 0.0285,
+  "gravity": 0.1414,
+  "recoil_multiplier": 1.1,
+  "inaccuracy_multiplier": 1.05,
+  "penetration_class": 9,
+  "armor_damage": 0.12,
+  "flesh_damage": 10.4,
+  "stack_size": 30
+}

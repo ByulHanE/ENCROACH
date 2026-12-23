@@ -1,0 +1,17 @@
+{
+ "type": "block",
+ "blocks": [
+  "#encroach:impact/fabric"
+ ],
+ "hit": [
+  {
+   "sound": "encroach:ib.blocks.fabric.hit",
+   "volume": 0.8
+  },
+  {
+   "sound": "encroach:ib.bullets.ricochet.pistol",
+   "volume": 0.45,
+   "range": 3
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/airstair_truck",
+  "particle": "encroach:block/prop/airstair_truck"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    0,
+    10
+   ],
+   "to": [
+    5.4,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      3.625,
+      1.0,
+      3.7188,
+      2.0
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      7.4375,
+      1.0,
+      7.8125,
+      2.0
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      7.8125,
+      1.0,
+      8.1875,
+      2.0
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout"
+}

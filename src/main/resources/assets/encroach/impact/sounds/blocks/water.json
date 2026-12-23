@@ -1,0 +1,12 @@
+{
+ "type": "block",
+ "blocks": [
+  "minecraft:water"
+ ],
+ "hit": [
+  {
+   "sound": "encroach:ib.blocks.wood.hit",
+   "volume": 0.8
+  }
+ ]
+}

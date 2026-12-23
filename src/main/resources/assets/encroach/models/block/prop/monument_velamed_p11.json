@@ -1,0 +1,50 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/monument_velamed",
+  "particle": "encroach:block/prop/monument_velamed"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    3
+   ],
+   "to": [
+    14,
+    16,
+    14
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.75,
+      0.875,
+      1.75
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      10.625,
+      0.75,
+      11.5,
+      1.75
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      11.5,
+      0.75,
+      12.1875,
+      1.75
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

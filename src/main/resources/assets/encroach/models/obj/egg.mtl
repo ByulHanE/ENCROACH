@@ -1,0 +1,20 @@
+newmtl skin
+Kd 1 1 1
+map_Kd #skin
+
+newmtl inner
+Kd 1 1 1
+map_Kd #inner
+
+newmtl goo
+Kd 1 1 1
+map_Kd #goo
+
+newmtl embryo
+Kd 1 1 1
+map_Kd #embryo
+
+newmtl root
+Kd 1 1 1
+map_Kd #root
+

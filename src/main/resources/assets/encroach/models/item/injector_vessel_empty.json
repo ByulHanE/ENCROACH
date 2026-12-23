@@ -1,0 +1,4 @@
+{
+ "parent": "encroach:item/injector_vessel_3d_empty",
+ "render_type": "minecraft:translucent"
+}

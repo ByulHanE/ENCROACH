@@ -1,0 +1,10 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "lrtactical"
+    }
+  ],
+  "type": "encroach:bat_nailed",
+  "category": "equipment"
+}

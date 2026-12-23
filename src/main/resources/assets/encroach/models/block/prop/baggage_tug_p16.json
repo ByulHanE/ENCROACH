@@ -1,0 +1,119 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/baggage_tug",
+  "particle": "encroach:block/prop/baggage_tug"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    0,
+    8
+   ],
+   "to": [
+    5.4,
+    4,
+    9.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      13.5625,
+      0.0,
+      13.75,
+      0.5
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      13.75,
+      0.0,
+      13.9375,
+      0.5
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      13.9375,
+      0.0,
+      14.125,
+      0.5
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      14.125,
+      0.0,
+      14.3125,
+      0.5
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      13.375,
+      11.4688,
+      13.5625,
+      11.6562
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    3.4,
+    4,
+    0
+   ],
+   "to": [
+    16,
+    5.4,
+    10
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      3.1562,
+      11.7188,
+      4.7344,
+      11.9062
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      11.4424,
+      11.7188,
+      12.6875,
+      11.9062
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      6.5,
+      1.9424,
+      8.0781,
+      3.1875
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      9.6562,
+      0.0,
+      11.2343,
+      1.2451
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout"
+}

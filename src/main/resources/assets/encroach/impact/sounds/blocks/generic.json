@@ -1,0 +1,14 @@
+{
+ "type": "block",
+ "hit": [
+  {
+   "sound": "encroach:ib.generic.impact",
+   "volume": 0.8
+  },
+  {
+   "sound": "encroach:ib.bullets.ricochet.pistol",
+   "volume": 0.45,
+   "range": 3
+  }
+ ]
+}

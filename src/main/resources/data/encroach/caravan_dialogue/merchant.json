@@ -1,0 +1,453 @@
+{
+ "entry": [
+  {
+   "if": "hostile",
+   "node": "greet_hostile"
+  },
+  {
+   "if": "distrust",
+   "node": "greet_distrust"
+  },
+  {
+   "if": "first",
+   "node": "greet_first"
+  },
+  {
+   "if": "ally",
+   "node": "greet_ally"
+  },
+  {
+   "if": "trust",
+   "node": "greet_trust"
+  },
+  {
+   "if": "rain",
+   "node": "greet_rain"
+  },
+  {
+   "node": "greet_again"
+  }
+ ],
+ "hub": [
+  {
+   "text": "dlg.caravan.p.shop",
+   "next": "shop"
+  },
+  {
+   "text": "dlg.caravan.p.job",
+   "next": "jobs"
+  },
+  {
+   "text": "dlg.caravan.p.road",
+   "next": "rumor"
+  },
+  {
+   "text": "dlg.caravan.p.who",
+   "next": "who1",
+   "if": "fewvisits"
+  },
+  {
+   "text": "dlg.caravan.p.rob",
+   "next": "rob_confirm",
+   "red": true
+  },
+  {
+   "text": "dlg.caravan.p.bye",
+   "next": "bye"
+  }
+ ],
+ "rumors": [
+  "rumor_bridge",
+  "rumor_scream",
+  "rumor_hospital",
+  "rumor_reservoir",
+  "rumor_next",
+  "rumor_guns",
+  "rumor_redmoon",
+  "rumor_water",
+  "rumor_ration",
+  "rumor_mark"
+ ],
+ "nodes": {
+  "greet_hostile": {
+   "shot": "A",
+   "lines": [
+    "dlg.caravan.greet.hostile"
+   ],
+   "choices": [
+    {
+     "text": "dlg.caravan.p.hostile_leave",
+     "next": "bye_cold"
+    },
+    {
+     "text": "dlg.caravan.p.rob",
+     "next": "rob_confirm",
+     "red": true
+    }
+   ]
+  },
+  "greet_distrust": {
+   "shot": "A",
+   "lines": [
+    [
+     "dlg.caravan.greet.distrust.1",
+     "dlg.caravan.greet.distrust.2"
+    ]
+   ],
+   "choices": [
+    {
+     "text": "dlg.caravan.p.shop_only",
+     "next": "shop"
+    },
+    {
+     "text": "dlg.caravan.p.rob",
+     "next": "rob_confirm",
+     "red": true
+    },
+    {
+     "text": "dlg.caravan.p.leave",
+     "next": "bye_cold"
+    }
+   ]
+  },
+  "greet_first": {
+   "shot": "A",
+   "lines": [
+    "dlg.caravan.greet.first.1",
+    "dlg.caravan.greet.first.2"
+   ],
+   "choices": "hub"
+  },
+  "greet_ally": {
+   "shot": "A",
+   "lines": [
+    [
+     "dlg.caravan.greet.ally.1",
+     "dlg.caravan.greet.ally.2"
+    ]
+   ],
+   "choices": "hub"
+  },
+  "greet_trust": {
+   "shot": "A",
+   "lines": [
+    [
+     "dlg.caravan.greet.trust.1",
+     "dlg.caravan.greet.trust.2"
+    ]
+   ],
+   "choices": "hub"
+  },
+  "greet_rain": {
+   "shot": "A",
+   "lines": [
+    "dlg.caravan.greet.rain"
+   ],
+   "choices": "hub"
+  },
+  "greet_again": {
+   "shot": "A",
+   "lines": [
+    [
+     "dlg.caravan.greet.again.1",
+     "dlg.caravan.greet.again.2",
+     "dlg.caravan.greet.again.3"
+    ]
+   ],
+   "choices": "hub"
+  },
+  "shop": {
+   "shot": "A",
+   "lines": [
+    [
+     "dlg.caravan.shop.1",
+     "dlg.caravan.shop.2"
+    ]
+   ],
+   "choices": [],
+   "action": "shop",
+   "close": true
+  },
+  "jobs": {
+   "shot": "A",
+   "lines": [
+    "dlg.caravan.jobs.soon.1",
+    "dlg.caravan.jobs.soon.2"
+   ],
+   "choices": [
+    {
+     "text": "dlg.caravan.p.ok",
+     "next": "hub"
+    }
+   ]
+  },
+  "hub": {
+   "shot": "A",
+   "lines": [
+    [
+     "dlg.caravan.hub.1",
+     "dlg.caravan.hub.2",
+     "dlg.caravan.hub.3"
+    ]
+   ],
+   "choices": "hub"
+  },
+  "who1": {
+   "shot": "C",
+   "lines": [
+    "dlg.caravan.who.1"
+   ],
+   "choices": [
+    {
+     "text": "dlg.caravan.p.pack",
+     "next": "who2"
+    },
+    {
+     "text": "dlg.caravan.p.i_see",
+     "next": "hub"
+    }
+   ]
+  },
+  "who2": {
+   "shot": "D",
+   "lines": [
+    "dlg.caravan.who.2",
+    "dlg.caravan.who.3"
+   ],
+   "choices": "hub"
+  },
+  "rumor_bridge": {
+   "shot": "A",
+   "lines": [
+    "dlg.caravan.rumor.bridge"
+   ],
+   "choices": [
+    {
+     "text": "dlg.caravan.p.more",
+     "next": "rumor"
+    },
+    {
+     "text": "dlg.caravan.p.thanks",
+     "next": "hub"
+    }
+   ]
+  },
+  "rumor_scream": {
+   "shot": "A",
+   "lines": [
+    "dlg.caravan.rumor.scream"
+   ],
+   "choices": [
+    {
+     "text": "dlg.caravan.p.more",
+     "next": "rumor"
+    },
+    {
+     "text": "dlg.caravan.p.thanks",
+     "next": "hub"
+    }
+   ]
+  },
+  "rumor_hospital": {
+   "shot": "A",
+   "lines": [
+    "dlg.caravan.rumor.hospital"
+   ],
+   "choices": [
+    {
+     "text": "dlg.caravan.p.more",
+     "next": "rumor"
+    },
+    {
+     "text": "dlg.caravan.p.thanks",
+     "next": "hub"
+    }
+   ]
+  },
+  "rumor_reservoir": {
+   "shot": "C",
+   "lines": [
+    "dlg.caravan.rumor.reservoir"
+   ],
+   "choices": [
+    {
+     "text": "dlg.caravan.p.more",
+     "next": "rumor"
+    },
+    {
+     "text": "dlg.caravan.p.thanks",
+     "next": "hub"
+    }
+   ]
+  },
+  "rumor_next": {
+   "shot": "A",
+   "lines": [
+    "dlg.caravan.rumor.next"
+   ],
+   "choices": [
+    {
+     "text": "dlg.caravan.p.more",
+     "next": "rumor"
+    },
+    {
+     "text": "dlg.caravan.p.thanks",
+     "next": "hub"
+    }
+   ]
+  },
+  "rumor_guns": {
+   "shot": "A",
+   "lines": [
+    "dlg.caravan.rumor.guns"
+   ],
+   "choices": [
+    {
+     "text": "dlg.caravan.p.more",
+     "next": "rumor"
+    },
+    {
+     "text": "dlg.caravan.p.thanks",
+     "next": "hub"
+    }
+   ]
+  },
+  "rumor_redmoon": {
+   "shot": "A",
+   "lines": [
+    "dlg.caravan.rumor.redmoon"
+   ],
+   "choices": [
+    {
+     "text": "dlg.caravan.p.more",
+     "next": "rumor"
+    },
+    {
+     "text": "dlg.caravan.p.thanks",
+     "next": "hub"
+    }
+   ]
+  },
+  "rumor_water": {
+   "shot": "A",
+   "lines": [
+    "dlg.caravan.rumor.water"
+   ],
+   "choices": [
+    {
+     "text": "dlg.caravan.p.more",
+     "next": "rumor"
+    },
+    {
+     "text": "dlg.caravan.p.thanks",
+     "next": "hub"
+    }
+   ]
+  },
+  "rumor_ration": {
+   "shot": "A",
+   "lines": [
+    "dlg.caravan.rumor.ration"
+   ],
+   "choices": [
+    {
+     "text": "dlg.caravan.p.more",
+     "next": "rumor"
+    },
+    {
+     "text": "dlg.caravan.p.thanks",
+     "next": "hub"
+    }
+   ]
+  },
+  "rumor_mark": {
+   "shot": "C",
+   "lines": [
+    "dlg.caravan.rumor.mark"
+   ],
+   "choices": [
+    {
+     "text": "dlg.caravan.p.more",
+     "next": "rumor"
+    },
+    {
+     "text": "dlg.caravan.p.thanks",
+     "next": "hub"
+    }
+   ]
+  },
+  "rob_confirm": {
+   "shot": "E",
+   "lines": [
+    "dlg.caravan.rob.confirm.1",
+    "dlg.caravan.rob.confirm.2"
+   ],
+   "choices": [
+    {
+     "text": "dlg.caravan.p.rob_go",
+     "next": "rob_go",
+     "red": true
+    },
+    {
+     "text": "dlg.caravan.p.rob_back",
+     "next": "rob_back"
+    }
+   ]
+  },
+  "rob_go": {
+   "shot": "E",
+   "lines": [
+    "dlg.caravan.rob.go"
+   ],
+   "choices": [],
+   "action": "rob",
+   "close": true
+  },
+  "rob_back": {
+   "shot": "D",
+   "lines": [
+    "dlg.caravan.rob.back"
+   ],
+   "choices": [
+    {
+     "text": "dlg.caravan.p.shop",
+     "next": "shop"
+    },
+    {
+     "text": "dlg.caravan.p.leave2",
+     "next": "bye_cold"
+    }
+   ]
+  },
+  "bye": {
+   "shot": "A",
+   "lines": [
+    [
+     "dlg.caravan.bye.1",
+     "dlg.caravan.bye.2"
+    ]
+   ],
+   "choices": [],
+   "action": "close",
+   "close": true
+  },
+  "bye_cold": {
+   "shot": "A",
+   "lines": [
+    "dlg.caravan.bye.cold"
+   ],
+   "choices": [],
+   "action": "close",
+   "close": true
+  },
+  "interrupt": {
+   "shot": "E",
+   "lines": [
+    "dlg.caravan.interrupt"
+   ],
+   "choices": [],
+   "action": "close",
+   "close": true
+  }
+ }
+}

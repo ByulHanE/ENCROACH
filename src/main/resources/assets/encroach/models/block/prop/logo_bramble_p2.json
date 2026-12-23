@@ -1,0 +1,101 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/logo_bramble",
+  "particle": "encroach:block/prop/logo_bramble"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0.5,
+    14.4
+   ],
+   "to": [
+    16,
+    15.5,
+    15.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.0,
+      0.0,
+      8.0,
+      3.75
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      8.0,
+      3.75,
+      12.0,
+      7.5
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    15.0,
+    6.0,
+    15.4
+   ],
+   "to": [
+    16,
+    10.0,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.5,
+      7.5,
+      1.75,
+      8.5
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      1.75,
+      7.5,
+      2.0,
+      8.5
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      2.375,
+      7.5,
+      2.5,
+      8.5
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      3.5,
+      7.5,
+      3.75,
+      7.625
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      4.0,
+      7.5,
+      4.25,
+      7.625
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout"
+}

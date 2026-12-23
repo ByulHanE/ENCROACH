@@ -1,0 +1,82 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/wrecked_ambulance",
+  "particle": "encroach:block/prop/wrecked_ambulance"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    9.68
+   ],
+   "to": [
+    16,
+    1.6,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.2018,
+      7.2656,
+      6.2045,
+      7.3663
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      10.4518,
+      4.9062,
+      11.4545,
+      5.2992
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    1.6,
+    9.68
+   ],
+   "to": [
+    16,
+    3.0,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      3.0924,
+      9.7031,
+      4.0951,
+      9.7969
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      0.6392,
+      7.2656,
+      1.642,
+      7.6586
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      2.9205,
+      8.0914,
+      3.9232,
+      8.4844
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

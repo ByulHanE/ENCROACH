@@ -1,0 +1,121 @@
+{
+ "loader": "neoforge:composite",
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/bus_stop",
+  "particle": "encroach:block/prop/bus_stop"
+ },
+ "children": {
+  "solid": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/bus_stop",
+    "particle": "encroach:block/prop/bus_stop"
+   },
+   "render_type": "minecraft:cutout",
+   "elements": [
+    {
+     "from": [
+      0,
+      12,
+      0
+     ],
+     "to": [
+      16,
+      14,
+      16
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        10.5,
+        5.5,
+        12.5,
+        5.75
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        2.0,
+        6.125,
+        4.0,
+        6.375
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        2.0,
+        3.5,
+        4.0,
+        5.5
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        8.0,
+        3.5,
+        10.0,
+        5.5
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  },
+  "glass": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/bus_stop",
+    "particle": "encroach:block/prop/bus_stop"
+   },
+   "render_type": "minecraft:translucent",
+   "elements": [
+    {
+     "from": [
+      0,
+      0,
+      13.2
+     ],
+     "to": [
+      16,
+      11,
+      14
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        4.702,
+        0.0,
+        6.7042,
+        1.375
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        10.1082,
+        0.0,
+        12.1105,
+        1.375
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        7.452,
+        6.375,
+        9.4542,
+        6.4688
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

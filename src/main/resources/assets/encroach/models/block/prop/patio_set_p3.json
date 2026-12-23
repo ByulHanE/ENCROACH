@@ -1,0 +1,68 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/patio_set",
+  "particle": "encroach:block/prop/patio_set"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    0,
+    3
+   ],
+   "to": [
+    3,
+    1,
+    13
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2.75,
+      10.8125,
+      2.875,
+      10.9375
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      2.875,
+      10.8125,
+      3.0,
+      10.9375
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      3.0,
+      10.8125,
+      4.25,
+      10.9375
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      4.25,
+      10.8125,
+      5.5,
+      10.9375
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      15.2812,
+      9.0,
+      15.4062,
+      10.25
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "parent": "block/block",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "particle": "encroach:block/ic_light_frame",
+  "t": "encroach:block/ic_light_on",
+  "f": "encroach:block/ic_light_frame"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    14.6,
+    4
+   ],
+   "to": [
+    14,
+    16,
+    12
+   ],
+   "faces": {
+    "down": {
+     "texture": "#f"
+    },
+    "up": {
+     "texture": "#f"
+    },
+    "north": {
+     "texture": "#f"
+    },
+    "south": {
+     "texture": "#f"
+    },
+    "west": {
+     "texture": "#f"
+    },
+    "east": {
+     "texture": "#f"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    14,
+    5
+   ],
+   "to": [
+    13,
+    14.6,
+    11
+   ],
+   "faces": {
+    "down": {
+     "texture": "#t",
+     "uv": [
+      3,
+      5,
+      13,
+      11
+     ]
+    },
+    "north": {
+     "texture": "#t",
+     "uv": [
+      3,
+      0,
+      13,
+      1
+     ]
+    },
+    "south": {
+     "texture": "#t",
+     "uv": [
+      3,
+      0,
+      13,
+      1
+     ]
+    },
+    "west": {
+     "texture": "#t",
+     "uv": [
+      3,
+      0,
+      13,
+      1
+     ]
+    },
+    "east": {
+     "texture": "#t",
+     "uv": [
+      3,
+      0,
+      13,
+      1
+     ]
+    }
+   },
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15
+   }
+  }
+ ]
+}

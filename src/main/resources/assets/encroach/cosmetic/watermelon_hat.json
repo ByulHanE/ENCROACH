@@ -1,0 +1,127 @@
+{
+ "texture": "encroach:textures/cosmetic/watermelon_hat.png",
+ "w": 64,
+ "h": 64,
+ "cubes": [
+  {
+   "bone": "head",
+   "from": [
+    -4,
+    -8,
+    -4
+   ],
+   "size": [
+    8,
+    4,
+    8
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "inflate": 0.55,
+   "group": "hat"
+  },
+  {
+   "bone": "head",
+   "from": [
+    -4,
+    -5,
+    -4
+   ],
+   "size": [
+    8,
+    1,
+    8
+   ],
+   "uv": [
+    32,
+    0
+   ],
+   "inflate": 0.75,
+   "group": "hat"
+  },
+  {
+   "bone": "head",
+   "from": [
+    -0.5,
+    -10.6,
+    -0.5
+   ],
+   "size": [
+    1,
+    2,
+    1
+   ],
+   "uv": [
+    0,
+    12
+   ],
+   "group": "stem"
+  },
+  {
+   "bone": "head",
+   "from": [
+    0.5,
+    -10.6,
+    -0.5
+   ],
+   "size": [
+    2,
+    2,
+    0
+   ],
+   "uv": [
+    4,
+    12
+   ],
+   "group": "stem"
+  }
+ ],
+ "groups": [
+  {
+   "name": "hat",
+   "bone": "head",
+   "pivot": [
+    0,
+    -4.6,
+    0
+   ],
+   "anim": {
+    "spring": {
+     "walk": 3,
+     "up": 40,
+     "max": 5,
+     "k": 0.34,
+     "d": 0.14
+    }
+   }
+  },
+  {
+   "name": "stem",
+   "bone": "head",
+   "pivot": [
+    0,
+    -8.6,
+    0
+   ],
+   "parent": "hat",
+   "anim": {
+    "spring": {
+     "walk": 14,
+     "fwd": -80,
+     "up": 90,
+     "max": 30,
+     "k": 0.3,
+     "d": 0.12
+    },
+    "wiggle": [
+     4,
+     0,
+     6,
+     0.14
+    ]
+   }
+  }
+ ]
+}

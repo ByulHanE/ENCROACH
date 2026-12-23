@@ -1,0 +1,43 @@
+{
+  "sort": 15,
+  "name": "encroach_gun.melee.wood_club.name",
+  "tooltip": "encroach_gun.melee.wood_club.desc",
+  "type": "lrtactical:normal",
+  "base_item": "lrtactical:melee",
+  "data": {
+    "attributes": {
+      "generic.attack_damage": 3.8
+    },
+    "draw_time": 14,
+    "put_away_time": 10,
+    "max_durability": 150,
+    "enchantment_value": 10,
+    "attack": {
+      "attack_left": {
+        "factor": 1.0,
+        "knockback": 0.3,
+        "cooldown": 11,
+        "delay": 4,
+        "durability_damage": 1,
+        "hitbox": {
+          "type": "cone",
+          "max_range": 3.0,
+          "max_angle": 90,
+          "exclude_self": true
+        }
+      },
+      "attack_right": {
+        "factor": 1.5,
+        "knockback": 1.0,
+        "cooldown": 22,
+        "delay": 7,
+        "durability_damage": 1,
+        "hitbox": {
+          "type": "ray",
+          "max_range": 3.0,
+          "penetration": 0
+        }
+      }
+    }
+  }
+}

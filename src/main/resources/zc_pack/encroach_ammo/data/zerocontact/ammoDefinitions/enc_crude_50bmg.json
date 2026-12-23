@@ -1,0 +1,13 @@
+{
+  "ammo_id": "tacz:50bmg",
+  "variant": "enc_crude_50bmg",
+  "life": 76,
+  "friction": 0.036,
+  "gravity": 0.1937,
+  "recoil_multiplier": 0.98,
+  "inaccuracy_multiplier": 1.3,
+  "penetration_class": 4,
+  "armor_damage": 0.04,
+  "flesh_damage": 42.0,
+  "stack_size": 20
+}

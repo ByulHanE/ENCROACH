@@ -1,0 +1,211 @@
+﻿잠식 — 캐러밴 상인 음성 대본 [ElevenLabs 보이스 디자인 테스트용]
+============================================================
+
+[1] 보이스 디자인에 넣을 '목소리 설명' — v3 [12/11: 발음 · 억양 안정]
+
+※ v2 에서 억양이 과하고 AI 같았던 부분 → '서울 표준어 원어민 · 또박또박 · 억양 폭 작게 · 연극적이지 않게'를 명시
+※ 설정: Guidance scale 28~33% / 대사 만들 때 모델 Eleven v4 · 언어 한국어 · Stability 55~60% · Similarity 60~65% · 오디오 효과 끔
+
+■ A안 — 기본 [추천 · v5: 마디마다 힘 있게]
+An ordinary native Korean man in his early 40s from Seoul, speaking natural standard Seoul Korean with clear, precise pronunciation. Medium pitch, not deep, with a clean, open, non-nasal tone and natural chest resonance; plain and unpretentious, not trying to sound cool. Firm, confident and energetic delivery with good projection; every phrase is spoken with clear intent and natural stress on key words, alert and engaged, never sleepy or mumbling. Moderate pitch range, sentence endings fall firmly and never rise or sing. Conversational, like a real street trader talking face to face, not acting, narrating or announcing. Studio-quality recording, close-mic, noise-free, artifact-free.
+[평범한 40대 초반 서울 출신 한국 남성, 서울 표준어 · 또렷한 발음, 중간 음높이 · 콧소리 없음 · 꾸밈없음 / 단단하고 자신감 있게 힘 있는 발성, 마디마다 분명한 의도와 핵심 단어에 자연스러운 강세, 깨어 있고 졸리거나 웅얼거리지 않음, 억양 폭 중간, 말끝은 단호하게 내림 / 실제 노점 상인이 마주 보고 말하듯 / 스튜디오 음질]
+
+■ B안 — 더 낮고 무뚝뚝한
+A native Korean man in his early 50s, speaking standard Seoul Korean with crisp, careful articulation. Deep, calm, mature voice with minimal pitch variation and a flat, matter-of-fact delivery; short sentences, falling endings, no exaggerated emotion. Sounds like a real, tired but steady trader, not a voice actor. Perfect audio quality, close-mic, noise-free.
+[50대 초반, 서울 표준어 · 또박또박, 깊고 차분, 음높이 변화 최소, 사무적이고 평탄한 말투, 말끝 내림, 과장 없음, 성우 같지 않게 / 완벽한 음질]
+
+※ 쓰지 말 말: raspy · gravelly · gritty · smoke · dust · wasteland · post-apocalyptic · dramatic · expressive · theatrical · deep · low · husky · authoritative · narrator [억양이 과해지거나 무게 잡는 톤 · 잡음이 섞이기 쉬움]
+※ 방독면 낀 먹먹한 소리는 파일을 받은 뒤 제가 효과로 입혀 드릴게요
+
+[2] '미리 듣기 문장' [Text to preview — 100자 이상 필요, 아래를 그대로 붙여넣기]
+
+처음 보는 얼굴이네. 총은 내려놓고 얘기하자고. 난 이 길 따라 장사하는 사람이야. 골라 봐, 값은 흥정 안 해. 요즘 밤에 비명 지르는 놈이 늘었어. 소리 나는 쪽으론 가지 마. …농담이지? 뒤에 저 친구들 안 보여? 살아남아. 손님이 줄면 나도 굶어.
+
+→ 후보 3개를 들어 보고 마음에 드는 걸 저장한 뒤, 아래 대사를 한 줄씩 생성해 파일로 받으면 돼요.
+→ 받은 파일 이름은 각 줄 앞의 파일 이름으로 바꿔 주시면 제가 그대로 모드에 연결해요 [mp3 · wav 둘 다 괜찮아요].
+
+[3] 대사 목록 — 따옴표 안을 [태그] 까지 통째로 붙여넣기
+※ 12/12: 태그는 영어로 문장 '앞'에 둠 — ElevenLabs 는 태그 뒤에 오는 말에만 말투를 입히고, 영어 태그를 가장 잘 알아들음
+※ 태그가 잘 안 먹으면 Stability 를 40~50% 로 조금 내려 보기 (높으면 태그를 무시하고 평탄하게 읽음)
+※ '연기 참고' 줄은 한국어 설명이라 붙여넣지 않음
+
+■ 인사
+ 1. caravan_greet_hostile
+    "[low, cold, threatening] 꺼져. 호위 부르기 전에."
+    연기 참고: 낮고 차갑게, 위협
+ 2. caravan_greet_distrust_1
+    "[wary, curt] 볼일만 보고 가. 표는 미리 꺼내 두고."
+    연기 참고: 경계, 무뚝뚝
+ 3. caravan_greet_distrust_2
+    "[wary, curt] …너구나. 손은 내가 보이는 데 둬."
+    연기 참고: 경계, 무뚝뚝
+ 4. caravan_greet_first_1
+    "[half-wary, sly] 처음 보는 얼굴이네. 총은 내려놓고 얘기하자고."
+    연기 참고: 반쯤 경계, 능청
+ 5. caravan_greet_first_2
+    "[half-wary, sly] 난 이 길 따라 장사하는 사람이야."
+    연기 참고: 반쯤 경계, 능청
+    ※ 화면 자막: 난 [상인 이름]. 길 따라 장사하는 사람이야.  → 이름 · 숫자는 자막에만 나오고 목소리는 위 문장으로
+ 6. caravan_greet_ally_1
+    "[glad, warm, smiling] 살아 있었구나! 네 덕에 길이 좀 편해졌어."
+    연기 참고: 반가움, 웃음기
+    ※ 화면 자막: [플레이어 이름]! 살아 있었구나. 네 덕에 길이 좀 편해졌어.  → 이름 · 숫자는 자막에만 나오고 목소리는 위 문장으로
+ 7. caravan_greet_ally_2
+    "[glad, warm, smiling] 왔구나. 너한텐 제일 좋은 물건부터 꺼내 놨어."
+    연기 참고: 반가움, 웃음기
+    ※ 화면 자막: 왔구나, [플레이어 이름]. 너한텐 제일 좋은 물건부터 꺼내 놨어.  → 이름 · 숫자는 자막에만 나오고 목소리는 위 문장으로
+ 8. caravan_greet_trust_1
+    "[relaxed, friendly] 또 왔군. 너라면 좋은 물건 먼저 보여 주지."
+    연기 참고: 편하게, 친근
+    ※ 화면 자막: 또 왔군, [플레이어 이름]. 너라면 좋은 물건 먼저 보여 주지.  → 이름 · 숫자는 자막에만 나오고 목소리는 위 문장으로
+ 9. caravan_greet_trust_2
+    "[relaxed, friendly] 마침 잘 왔어. 얘기할 사람이 필요했거든."
+    연기 참고: 편하게, 친근
+    ※ 화면 자막: [플레이어 이름], 마침 잘 왔어. 얘기할 사람이 필요했거든.  → 이름 · 숫자는 자막에만 나오고 목소리는 위 문장으로
+10. caravan_greet_rain
+    "[grumbling, sighs] 비 오는 날 장사는 공치는 날인데… [warmly] 와 줬네."
+    연기 참고: 한숨 섞어 투덜, 끝은 반갑게
+    ※ 화면 자막: 비 오는 날 장사는 공치는 날인데… 와 줬네, [플레이어 이름].  → 이름 · 숫자는 자막에만 나오고 목소리는 위 문장으로
+11. caravan_greet_again_1
+    "[casual, light] 또 왔군. 오늘은 해독제가 좀 들어왔는데."
+    연기 참고: 가볍게
+    ※ 화면 자막: 또 왔군, [플레이어 이름]. 오늘은 해독제가 좀 들어왔는데.  → 이름 · 숫자는 자막에만 나오고 목소리는 위 문장으로
+12. caravan_greet_again_2
+    "[casual, light] 어, 또 왔네. 이쯤 되면 단골이라 해야 하나."
+    연기 참고: 가볍게
+    ※ 화면 자막: 어, [플레이어 이름]. [N]번째 장이네. 단골이라 해야 하나.  → 이름 · 숫자는 자막에만 나오고 목소리는 위 문장으로
+13. caravan_greet_again_3
+    "[casual, light] 왔어? 길은 괜찮았고?"
+    연기 참고: 가볍게
+
+■ 거래 · 일거리
+14. caravan_shop_1
+    "[easygoing trader] 골라 봐. 값은 흥정 안 해."
+    연기 참고: 장사꾼 말투, 여유
+15. caravan_shop_2
+    "[easygoing trader] 천천히 봐. 다 팔리면 끝이야."
+    연기 참고: 장사꾼 말투, 여유
+16. caravan_jobs_soon_1
+    "[hesitant, then matter-of-fact] …있긴 한데, 아직 정리가 안 됐어."
+    연기 참고: 머뭇거리다 담담하게
+17. caravan_jobs_soon_2
+    "[hesitant, then matter-of-fact] 다음 장엔 맡길 일이 있을 거야. 그때 다시 물어봐."
+    연기 참고: 머뭇거리다 담담하게
+18. caravan_hub_1
+    "[short, unhurried] 또 볼일 있어?"
+    연기 참고: 짧게, 재촉 없이
+19. caravan_hub_2
+    "[short, unhurried] 그래서, 뭐가 필요해?"
+    연기 참고: 짧게, 재촉 없이
+20. caravan_hub_3
+    "[short, unhurried] 말해 봐."
+    연기 참고: 짧게, 재촉 없이
+
+■ 상인 이야기
+21. caravan_who_1
+    "[calm, a little lonely] 그냥 장사꾼이야. 이 길 저 길 다니면서 필요한 걸 필요한 사람한테."
+    연기 참고: 담담, 약간 쓸쓸
+22. caravan_who_2
+    "[calm, a little lonely] 무겁지. 그래도 이게 내 가게야."
+    연기 참고: 담담, 약간 쓸쓸
+23. caravan_who_3
+    "[calm, a little lonely] 내려놓을 데가 없으면 메고 다니는 수밖에."
+    연기 참고: 담담, 약간 쓸쓸
+
+■ 소문
+24. caravan_rumor_bridge
+    "[lowered voice, confidential] 북쪽 다리는 무너졌대. 돌아가려면 강 하류 쪽으로 가."
+    연기 참고: 목소리 낮춰 귀띔하듯
+25. caravan_rumor_scream
+    "[lowered voice, confidential] 요즘 밤에 비명 지르는 놈이 늘었어. 소리 나는 쪽으론 가지 마."
+    연기 참고: 목소리 낮춰 귀띔하듯
+26. caravan_rumor_hospital
+    "[lowered voice, confidential] 도시 한가운데 병원엔 아직 약이 남아 있다더라. 대신 들어간 사람이 안 나왔대."
+    연기 참고: 목소리 낮춰 귀띔하듯
+27. caravan_rumor_reservoir
+    "[lowered voice, confidential] 라디오에서 저수지 쪽 대피소 방송 들었어? …난 아직 못 믿겠어."
+    연기 참고: 목소리 낮춰 귀띔하듯
+28. caravan_rumor_next
+    "[lowered voice, confidential] 다음 장은 아마 길이 덜 막힌 쪽일 거야. 라디오 잘 들어 둬."
+    연기 참고: 목소리 낮춰 귀띔하듯
+    ※ 화면 자막: 다음 장은 아마 [방향] 쪽일 거야. 길이 덜 막혔거든.  → 이름 · 숫자는 자막에만 나오고 목소리는 위 문장으로
+29. caravan_rumor_guns
+    "[lowered voice, confidential] 총소리 내지 마. 무장한 놈들이 소리 듣고 몰려와. 감염체보다 그쪽이 더 귀찮아."
+    연기 참고: 목소리 낮춰 귀띔하듯
+30. caravan_rumor_redmoon
+    "[lowered voice, confidential] 붉은 달 뜨는 밤엔 나도 장 안 열어. 그날은 아무 데도 가지 마."
+    연기 참고: 목소리 낮춰 귀띔하듯
+31. caravan_rumor_water
+    "[lowered voice, confidential] 정수기 하나 있으면 반은 산 거야. 물 때문에 죽는 사람이 제일 많아."
+    연기 참고: 목소리 낮춰 귀띔하듯
+32. caravan_rumor_ration
+    "[lowered voice, confidential] 배급소 사람들, 요즘 표 받는 게 깐깐해졌어. 위에서 뭐가 바뀌었나 봐."
+    연기 참고: 목소리 낮춰 귀띔하듯
+33. caravan_rumor_mark
+    "[lowered voice, confidential] 이 화살표? …그건 나중에 얘기하자."
+    연기 참고: 목소리 낮춰 귀띔하듯
+
+■ 약탈
+34. caravan_rob_confirm_1
+    "[startled] …농담이지? [suddenly cold] 뒤에 저 친구들 안 보여?"
+    연기 참고: 당황 → 바로 굳은 목소리
+35. caravan_rob_confirm_2
+    "[cold, firm] 지금 돌아서면 못 들은 걸로 할게."
+    연기 참고: 당황 → 바로 굳은 목소리
+36. caravan_rob_go
+    "[through gritted teeth] …후회할 거야. [shouting] 쏴!"
+    연기 참고: 이를 악물고, 마지막 '쏴!'는 크게 외침
+37. caravan_rob_back
+    "[relieved, dry sneer] 재미없는 농담이네. 볼일 봤으면 가 봐."
+    연기 참고: 안도 섞인 냉소
+
+■ 작별 · 끊김
+38. caravan_bye_1
+    "[warmly] 살아남아. 손님이 줄면 나도 굶어."
+    연기 참고: 따뜻하게
+39. caravan_bye_2
+    "[warmly] 몸조심해. 다음 장에서 보자."
+    연기 참고: 따뜻하게
+40. caravan_bye_cold
+    "[short, cold] …그래, 가."
+    연기 참고: 짧고 차갑게
+41. caravan_interrupt
+    "[urgent, shouting] 잠깐, 놈들이야!"
+    연기 참고: 다급하게 외침
+
+■ 장터 외침 (대화창 밖)
+42. caravan_bark_greet
+    "[calling out to passersby] 어서 와. 총은 내려놓고 얘기하자고."
+    연기 참고: 외치듯 호객
+43. caravan_bark_thanks
+    "[satisfied] 좋은 물건 골랐어. 다음 장에서도 보자고."
+    연기 참고: 만족
+44. caravan_bark_poor
+    "[flatly, curt] 표가 모자라는데. 외상은 안 해."
+    연기 참고: 딱 잘라
+45. caravan_bark_closing
+    "[shouting, calling out] 슬슬 짐 싼다! 살 거면 지금이야."
+    연기 참고: 크게 외침, 호객
+46. caravan_bark_threat
+    "[angry, loud] 이봐, 손대면 거래는 끝이야!"
+    연기 참고: 화남, 크게
+47. caravan_bark_warn
+    "[low warning] 거기 손대지 마. 한 번은 봐준다."
+    연기 참고: 낮게 경고
+48. caravan_bark_refuse
+    "[icy] 너하곤 장사 안 해. 저번 일 잊었어?"
+    연기 참고: 냉랭
+49. caravan_bark_help
+    "[catching breath, grateful] 덕분에 살았어. 이번 장은 좀 깎아 주지."
+    연기 참고: 숨 고르며 고마움
+    ※ 화면 자막: 덕분에 살았어. 이번 장은 [N]% 깎아 주지.  → 이름 · 숫자는 자막에만 나오고 목소리는 위 문장으로
+50. caravan_bark_armed_thanks
+    "[out of breath, rough, grateful] 놈들을 쫓아냈군. 이건 공짜야, 받아."
+    연기 참고: 전투 직후, 거친 숨 + 고마움
+
+총 50줄 (장터 작별 외침은 38번 파일을 같이 씀)
+
+[4] 테스트 팁
+- 처음엔 1(위협) · 7(반가움) · 25(귀띔) · 36(외침) · 41(다급) · 45(호객)번처럼 감정이 다른 줄 몇 개만 만들어 목소리가 한국어로 자연스러운지 먼저 확인
+- 같은 문장도 생성할 때마다 조금씩 달라요. 마음에 들 때까지 다시 생성
+- 무료 플랜 파일은 비상업 · 출처 표기 조건이 있어요. 모드를 배포할 거면 최종본은 유료 플랜에서 받기

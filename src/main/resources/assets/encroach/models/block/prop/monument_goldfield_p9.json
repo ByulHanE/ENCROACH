@@ -1,0 +1,41 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/monument_goldfield",
+  "particle": "encroach:block/prop/monument_goldfield"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    3
+   ],
+   "to": [
+    16,
+    16,
+    14
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.875,
+      0.75,
+      2.875,
+      1.75
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      8.625,
+      0.75,
+      9.625,
+      1.75
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

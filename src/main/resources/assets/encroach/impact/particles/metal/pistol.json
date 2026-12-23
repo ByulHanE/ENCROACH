@@ -1,0 +1,35 @@
+{
+ "type": "block",
+ "blocks": [
+  "#encroach:impact/metals/metal",
+  "#encroach:impact/metal"
+ ],
+ "hit": [
+  {
+   "particle": "encroach:ib_flash_impact %s 0.6 5",
+   "count": 1,
+   "speed": 0.5,
+   "force": true
+  },
+  {
+   "particle": "encroach:ib_metal_spark 0 0 0",
+   "count": 10,
+   "speed": 2,
+   "force": true
+  }
+ ],
+ "pierce": [
+  {
+   "particle": "encroach:ib_flash_impact %s 0.6 5",
+   "count": 1,
+   "speed": 0.5,
+   "force": true
+  },
+  {
+   "particle": "encroach:ib_metal_spark 0 0 0",
+   "count": 10,
+   "speed": 2,
+   "force": true
+  }
+ ]
+}

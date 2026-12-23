@@ -1,0 +1,97 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/shipping_container",
+  "particle": "encroach:block/prop/shipping_container"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    13.5,
+    16
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      0.9245,
+      6.0,
+      1.924,
+      6.8438
+     ],
+     "texture": "#t",
+     "tintindex": 0
+    },
+    "up": {
+     "uv": [
+      0.5,
+      0.9245,
+      1.4375,
+      1.924
+     ],
+     "texture": "#t",
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    13.5,
+    0
+   ],
+   "to": [
+    2,
+    15,
+    16
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      14.0,
+      9.2188,
+      15.0,
+      9.3125
+     ],
+     "texture": "#t",
+     "tintindex": 0
+    },
+    "west": {
+     "uv": [
+      1.0,
+      9.3125,
+      2.0,
+      9.4062
+     ],
+     "texture": "#t",
+     "tintindex": 0
+    },
+    "up": {
+     "uv": [
+      0.0,
+      1.0,
+      0.125,
+      2.0
+     ],
+     "texture": "#t",
+     "tintindex": 0
+    },
+    "down": {
+     "uv": [
+      0.125,
+      4.0,
+      0.25,
+      5.0
+     ],
+     "texture": "#t",
+     "tintindex": 0
+    }
+   }
+  }
+ ]
+}

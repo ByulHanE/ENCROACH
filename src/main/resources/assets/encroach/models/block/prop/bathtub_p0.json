@@ -1,0 +1,148 @@
+{
+ "loader": "neoforge:composite",
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/bathtub",
+  "particle": "encroach:block/prop/bathtub"
+ },
+ "children": {
+  "solid": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/bathtub",
+    "particle": "encroach:block/prop/bathtub"
+   },
+   "render_type": "minecraft:cutout",
+   "elements": [
+    {
+     "from": [
+      1,
+      0,
+      1
+     ],
+     "to": [
+      15,
+      9,
+      16
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        12.5,
+        0.0,
+        16.0,
+        2.25
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        7.25,
+        7.5,
+        11.0,
+        9.75
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        0.0,
+        9.75,
+        3.75,
+        12.0
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        0.0,
+        0.0,
+        3.5,
+        3.75
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        3.5,
+        3.75,
+        7.0,
+        7.5
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  },
+  "glass": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/bathtub",
+    "particle": "encroach:block/prop/bathtub"
+   },
+   "render_type": "minecraft:translucent",
+   "elements": [
+    {
+     "from": [
+      2.5,
+      6,
+      2.5
+     ],
+     "to": [
+      13.5,
+      7,
+      16
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        13.0,
+        9.75,
+        15.75,
+        10.0
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        6.125,
+        12.0,
+        9.5,
+        12.25
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        0.0,
+        12.25,
+        3.375,
+        12.5
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        7.0,
+        0.0,
+        9.75,
+        3.375
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        9.75,
+        3.375,
+        12.5,
+        6.75
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

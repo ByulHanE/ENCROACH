@@ -1,0 +1,109 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/logo_lumentra",
+  "particle": "encroach:block/prop/logo_lumentra"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    14.4
+   ],
+   "to": [
+    16,
+    16,
+    15.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.0,
+      1.9375,
+      8.0,
+      3.9375
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      8.0,
+      1.9375,
+      10.0,
+      3.9375
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      0.125,
+      7.8125,
+      0.25,
+      9.8125
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    15.0,
+    6.0,
+    15.4
+   ],
+   "to": [
+    16,
+    10.0,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.375,
+      5.875,
+      0.5,
+      6.375
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      0.5,
+      5.875,
+      0.625,
+      6.375
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      0.8125,
+      5.875,
+      0.875,
+      6.375
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      8.0,
+      11.75,
+      8.125,
+      11.8125
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      8.25,
+      11.75,
+      8.375,
+      11.8125
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

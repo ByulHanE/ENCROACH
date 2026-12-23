@@ -1,0 +1,18 @@
+{
+  "type": "encroach:stove",
+  "tool": "pan",
+  "ingredients": [
+    {
+      "item": "minecraft:potato"
+    },
+    {
+      "item": "encroach:cooking_oil"
+    }
+  ],
+  "result": {
+    "id": "minecraft:baked_potato",
+    "count": 1
+  },
+  "time": 160,
+  "bowl": false
+}

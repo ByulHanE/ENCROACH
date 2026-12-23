@@ -1,0 +1,316 @@
+{
+ "loader": "neoforge:composite",
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/auto_door",
+  "particle": "encroach:block/prop/auto_door"
+ },
+ "children": {
+  "solid": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/auto_door",
+    "particle": "encroach:block/prop/auto_door"
+   },
+   "render_type": "minecraft:cutout",
+   "elements": [
+    {
+     "from": [
+      0,
+      8,
+      4
+     ],
+     "to": [
+      16,
+      16,
+      12
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        12.9062,
+        5.0,
+        14.9062,
+        6.0
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        0.0,
+        9.875,
+        2.0,
+        10.875
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        7.0,
+        9.875,
+        8.0,
+        10.875
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        8.0,
+        9.875,
+        10.0,
+        10.875
+       ],
+       "texture": "#t"
+      },
+      "down": {
+       "uv": [
+        0.0,
+        10.875,
+        2.0,
+        11.875
+       ],
+       "texture": "#t"
+      }
+     }
+    },
+    {
+     "from": [
+      0,
+      0,
+      4
+     ],
+     "to": [
+      2,
+      8,
+      12
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        0.0,
+        0.0,
+        0.25,
+        1.0
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        0.25,
+        0.0,
+        0.5,
+        1.0
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        0.5,
+        0.0,
+        1.5,
+        1.0
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        1.5,
+        0.0,
+        2.5,
+        1.0
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        6.0,
+        10.875,
+        6.25,
+        11.875
+       ],
+       "texture": "#t"
+      }
+     }
+    },
+    {
+     "from": [
+      15,
+      0,
+      5
+     ],
+     "to": [
+      16,
+      8,
+      11
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        5.0536,
+        0.0,
+        5.1875,
+        1.0
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        5.1875,
+        0.0,
+        5.3214,
+        1.0
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        6.125,
+        0.0,
+        6.875,
+        1.0
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        7.0,
+        10.875,
+        7.1339,
+        11.625
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  },
+  "glass": {
+   "parent": "minecraft:block/block",
+   "textures": {
+    "t": "encroach:block/prop/auto_door",
+    "particle": "encroach:block/prop/auto_door"
+   },
+   "render_type": "minecraft:translucent",
+   "elements": [
+    {
+     "from": [
+      2,
+      0,
+      6.6
+     ],
+     "to": [
+      15,
+      8,
+      7.6
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        8.75,
+        0.0,
+        10.375,
+        1.0
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        10.375,
+        0.0,
+        12.0,
+        1.0
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        12.0,
+        0.0,
+        12.125,
+        1.0
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        12.125,
+        0.0,
+        12.25,
+        1.0
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        4.8125,
+        11.875,
+        6.4375,
+        12.0
+       ],
+       "texture": "#t"
+      }
+     }
+    },
+    {
+     "from": [
+      2,
+      0,
+      8.6
+     ],
+     "to": [
+      15,
+      8,
+      9.6
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        12.25,
+        0.0,
+        13.875,
+        1.0
+       ],
+       "texture": "#t"
+      },
+      "south": {
+       "uv": [
+        13.875,
+        0.0,
+        15.5,
+        1.0
+       ],
+       "texture": "#t"
+      },
+      "east": {
+       "uv": [
+        15.5,
+        0.0,
+        15.625,
+        1.0
+       ],
+       "texture": "#t"
+      },
+      "west": {
+       "uv": [
+        15.625,
+        0.0,
+        15.75,
+        1.0
+       ],
+       "texture": "#t"
+      },
+      "up": {
+       "uv": [
+        8.0625,
+        11.875,
+        9.6875,
+        12.0
+       ],
+       "texture": "#t"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

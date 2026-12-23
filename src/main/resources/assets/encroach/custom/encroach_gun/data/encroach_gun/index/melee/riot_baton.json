@@ -1,0 +1,43 @@
+{
+  "sort": 17,
+  "name": "encroach_gun.melee.riot_baton.name",
+  "tooltip": "encroach_gun.melee.riot_baton.desc",
+  "type": "lrtactical:normal",
+  "base_item": "lrtactical:melee",
+  "data": {
+    "attributes": {
+      "generic.attack_damage": 3.65
+    },
+    "draw_time": 14,
+    "put_away_time": 10,
+    "max_durability": 300,
+    "enchantment_value": 10,
+    "attack": {
+      "attack_left": {
+        "factor": 1.0,
+        "knockback": 0.3,
+        "cooldown": 10,
+        "delay": 4,
+        "durability_damage": 1,
+        "hitbox": {
+          "type": "cone",
+          "max_range": 3.0,
+          "max_angle": 90,
+          "exclude_self": true
+        }
+      },
+      "attack_right": {
+        "factor": 1.5,
+        "knockback": 1.0,
+        "cooldown": 20,
+        "delay": 7,
+        "durability_damage": 1,
+        "hitbox": {
+          "type": "ray",
+          "max_range": 3.0,
+          "penetration": 0
+        }
+      }
+    }
+  }
+}

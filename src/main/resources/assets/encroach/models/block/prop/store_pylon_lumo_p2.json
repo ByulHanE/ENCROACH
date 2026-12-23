@@ -1,0 +1,92 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/store_pylon_lumo",
+  "particle": "encroach:block/prop/store_pylon_lumo"
+ },
+ "elements": [
+  {
+   "from": [
+    14,
+    0,
+    6
+   ],
+   "to": [
+    16,
+    10,
+    10
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      8.25,
+      0.0,
+      8.5,
+      1.25
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      8.5,
+      0.0,
+      8.75,
+      1.25
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      9.5,
+      0.0,
+      10.0,
+      1.25
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      13.0,
+      0.0,
+      13.25,
+      0.5
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    10,
+    7
+   ],
+   "to": [
+    16,
+    16,
+    9
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2.0,
+      4.0,
+      4.0,
+      4.75
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      4.0,
+      4.0,
+      6.0,
+      4.75
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout"
+}

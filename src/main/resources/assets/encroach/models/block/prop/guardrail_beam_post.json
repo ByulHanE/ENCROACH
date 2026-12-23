@@ -1,0 +1,147 @@
+{
+ "render_type": "minecraft:cutout",
+ "ambientocclusion": false,
+ "textures": {
+  "b": "encroach:block/prop/link_beam",
+  "p": "encroach:block/prop/link_post",
+  "particle": "encroach:block/prop/link_beam"
+ },
+ "elements": [
+  {
+   "from": [
+    7.1,
+    0,
+    7.2
+   ],
+   "to": [
+    8.9,
+    11,
+    8.8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.1,
+      5,
+      8.9,
+      16
+     ],
+     "texture": "#p"
+    },
+    "south": {
+     "uv": [
+      7.1,
+      5,
+      8.9,
+      16
+     ],
+     "texture": "#p"
+    },
+    "east": {
+     "uv": [
+      7.2,
+      5,
+      8.8,
+      16
+     ],
+     "texture": "#p"
+    },
+    "west": {
+     "uv": [
+      7.2,
+      5,
+      8.8,
+      16
+     ],
+     "texture": "#p"
+    },
+    "up": {
+     "uv": [
+      7.1,
+      7.2,
+      8.9,
+      8.8
+     ],
+     "texture": "#p"
+    },
+    "down": {
+     "uv": [
+      7.1,
+      7.2,
+      8.9,
+      8.8
+     ],
+     "texture": "#p"
+    }
+   }
+  },
+  {
+   "from": [
+    6.8,
+    6.2,
+    6.6
+   ],
+   "to": [
+    9.2,
+    11.2,
+    9.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.8,
+      4.8,
+      9.2,
+      9.8
+     ],
+     "texture": "#p"
+    },
+    "south": {
+     "uv": [
+      6.8,
+      4.8,
+      9.2,
+      9.8
+     ],
+     "texture": "#p"
+    },
+    "east": {
+     "uv": [
+      6.6,
+      4.8,
+      9.4,
+      9.8
+     ],
+     "texture": "#p"
+    },
+    "west": {
+     "uv": [
+      6.6,
+      4.8,
+      9.4,
+      9.8
+     ],
+     "texture": "#p"
+    },
+    "up": {
+     "uv": [
+      6.8,
+      6.6,
+      9.2,
+      9.4
+     ],
+     "texture": "#p"
+    },
+    "down": {
+     "uv": [
+      6.8,
+      6.6,
+      9.2,
+      9.4
+     ],
+     "texture": "#p"
+    }
+   }
+  }
+ ]
+}

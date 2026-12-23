@@ -1,0 +1,33 @@
+
+# [TacGear] 전술 장비 — build.ps1 이 빌드 직전에 자동으로 붙임 (같은 jar 안의 두 번째 모드)
+[[accessTransformers]]
+file="META-INF/accesstransformer.cfg"
+
+[[mods]]
+modId="encroach_tacgear"
+version="${mod_version}"
+displayName="Encroach TacGear"
+description='''
+전술 장비: 헬멧, 야간투시경, 방탄 조끼, 길리슈트, 배낭, 붕대, 쌍안경.
+'''
+
+[[dependencies.encroach_tacgear]]
+    modId="neoforge"
+    type="required"
+    versionRange="${neo_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.encroach_tacgear]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.encroach_tacgear]]
+    modId="geckolib"
+    type="required"
+    versionRange="[4.7,)"
+    ordering="AFTER"
+    side="BOTH"

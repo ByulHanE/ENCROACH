@@ -1,0 +1,388 @@
+{
+ "texture": "encroach:textures/cosmetic/lemon_dress.png",
+ "w": 64,
+ "h": 64,
+ "cubes": [
+  {
+   "bone": "body",
+   "from": [
+    -4.5,
+    0.05,
+    -3.0
+   ],
+   "size": [
+    2,
+    1,
+    2
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "group": "leaf0"
+  },
+  {
+   "bone": "body",
+   "from": [
+    -2.75,
+    0.05,
+    -3.0
+   ],
+   "size": [
+    2,
+    1,
+    2
+   ],
+   "uv": [
+    8,
+    0
+   ],
+   "group": "leaf1"
+  },
+  {
+   "bone": "body",
+   "from": [
+    -1.0,
+    0.05,
+    -3.0
+   ],
+   "size": [
+    2,
+    1,
+    2
+   ],
+   "uv": [
+    16,
+    0
+   ],
+   "group": "leaf2"
+  },
+  {
+   "bone": "body",
+   "from": [
+    0.75,
+    0.05,
+    -3.0
+   ],
+   "size": [
+    2,
+    1,
+    2
+   ],
+   "uv": [
+    24,
+    0
+   ],
+   "group": "leaf3"
+  },
+  {
+   "bone": "body",
+   "from": [
+    2.5,
+    0.05,
+    -3.0
+   ],
+   "size": [
+    2,
+    1,
+    2
+   ],
+   "uv": [
+    32,
+    0
+   ],
+   "group": "leaf4"
+  },
+  {
+   "bone": "waist",
+   "from": [
+    -5,
+    0,
+    -3.3
+   ],
+   "size": [
+    10,
+    5,
+    1
+   ],
+   "uv": [
+    40,
+    0
+   ],
+   "group": "sk_front"
+  },
+  {
+   "bone": "waist",
+   "from": [
+    -5,
+    0,
+    2.3
+   ],
+   "size": [
+    10,
+    5,
+    1
+   ],
+   "uv": [
+    0,
+    6
+   ],
+   "group": "sk_back"
+  },
+  {
+   "bone": "waist",
+   "from": [
+    -5.5,
+    0,
+    -2.5
+   ],
+   "size": [
+    1,
+    5,
+    5
+   ],
+   "uv": [
+    22,
+    6
+   ],
+   "grow": [
+    0.0,
+    0.0,
+    -0.2
+   ],
+   "group": "sk_right"
+  },
+  {
+   "bone": "waist",
+   "from": [
+    4.5,
+    0,
+    -2.5
+   ],
+   "size": [
+    1,
+    5,
+    5
+   ],
+   "uv": [
+    34,
+    6
+   ],
+   "grow": [
+    0.0,
+    0.0,
+    -0.2
+   ],
+   "group": "sk_left"
+  }
+ ],
+ "groups": [
+  {
+   "name": "leaf0",
+   "bone": "body",
+   "pivot": [
+    -3.5,
+    -0.2,
+    -2.4
+   ],
+   "anim": {
+    "wiggle": [
+     6,
+     0,
+     0,
+     0.14,
+     0
+    ],
+    "spring": {
+     "walk": 6,
+     "max": 10
+    }
+   }
+  },
+  {
+   "name": "leaf1",
+   "bone": "body",
+   "pivot": [
+    -1.75,
+    -0.2,
+    -2.4
+   ],
+   "anim": {
+    "wiggle": [
+     6,
+     0,
+     0,
+     0.14,
+     1
+    ],
+    "spring": {
+     "walk": 6,
+     "max": 10
+    }
+   }
+  },
+  {
+   "name": "leaf2",
+   "bone": "body",
+   "pivot": [
+    0.0,
+    -0.2,
+    -2.4
+   ],
+   "anim": {
+    "wiggle": [
+     6,
+     0,
+     0,
+     0.14,
+     2
+    ],
+    "spring": {
+     "walk": 6,
+     "max": 10
+    }
+   }
+  },
+  {
+   "name": "leaf3",
+   "bone": "body",
+   "pivot": [
+    1.75,
+    -0.2,
+    -2.4
+   ],
+   "anim": {
+    "wiggle": [
+     6,
+     0,
+     0,
+     0.14,
+     3
+    ],
+    "spring": {
+     "walk": 6,
+     "max": 10
+    }
+   }
+  },
+  {
+   "name": "leaf4",
+   "bone": "body",
+   "pivot": [
+    3.5,
+    -0.2,
+    -2.4
+   ],
+   "anim": {
+    "wiggle": [
+     6,
+     0,
+     0,
+     0.14,
+     4
+    ],
+    "spring": {
+     "walk": 6,
+     "max": 10
+    }
+   }
+  },
+  {
+   "name": "sk_front",
+   "bone": "waist",
+   "pivot": [
+    0,
+    0,
+    -2.8
+   ],
+   "anim": {
+    "spring": {
+     "fwd": -70,
+     "walk": 14,
+     "max": 25,
+     "k": 0.3,
+     "d": 0.14
+    },
+    "wiggle": [
+     1,
+     0,
+     1,
+     0.15
+    ]
+   }
+  },
+  {
+   "name": "sk_back",
+   "bone": "waist",
+   "pivot": [
+    0,
+    0,
+    2.8
+   ],
+   "anim": {
+    "spring": {
+     "fwd": 100,
+     "walk": -14,
+     "max": 30,
+     "k": 0.3,
+     "d": 0.14
+    },
+    "wiggle": [
+     1,
+     0,
+     1,
+     0.15
+    ]
+   }
+  },
+  {
+   "name": "sk_right",
+   "bone": "waist",
+   "pivot": [
+    -5,
+    0,
+    0
+   ],
+   "anim": {
+    "spring": {
+     "sway": 16,
+     "side": 50,
+     "max": 20,
+     "k": 0.3,
+     "d": 0.14
+    },
+    "wiggle": [
+     1,
+     0,
+     1,
+     0.15
+    ]
+   }
+  },
+  {
+   "name": "sk_left",
+   "bone": "waist",
+   "pivot": [
+    5,
+    0,
+    0
+   ],
+   "anim": {
+    "spring": {
+     "sway": -16,
+     "side": 50,
+     "max": 20,
+     "k": 0.3,
+     "d": 0.14
+    },
+    "wiggle": [
+     1,
+     0,
+     1,
+     0.15
+    ]
+   }
+  }
+ ],
+ "outfit": "encroach:textures/cosmetic/lemon_dress_outfit.png"
+}

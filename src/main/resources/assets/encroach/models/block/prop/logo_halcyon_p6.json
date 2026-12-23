@@ -1,0 +1,109 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/logo_halcyon",
+  "particle": "encroach:block/prop/logo_halcyon"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    14.4
+   ],
+   "to": [
+    16,
+    15.5,
+    15.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.0,
+      0.0,
+      8.0,
+      1.9375
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      2.0,
+      3.875,
+      4.0,
+      5.8125
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      2.0,
+      7.75,
+      4.0,
+      7.875
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    3.0,
+    0,
+    15.4
+   ],
+   "to": [
+    5.0,
+    2.0,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      10.25,
+      3.875,
+      10.5,
+      4.125
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      10.5,
+      3.875,
+      10.75,
+      4.125
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      10.75,
+      3.875,
+      10.8125,
+      4.125
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      10.8125,
+      3.875,
+      10.875,
+      4.125
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      10.0,
+      7.875,
+      10.25,
+      7.9375
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

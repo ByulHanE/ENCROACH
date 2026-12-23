@@ -1,0 +1,13 @@
+{
+  "ammo_id": "tacz:30_06",
+  "variant": "enc_ap_30_06",
+  "life": 70,
+  "friction": 0.0186,
+  "gravity": 0.1594,
+  "recoil_multiplier": 1.1,
+  "inaccuracy_multiplier": 1.05,
+  "penetration_class": 12,
+  "armor_damage": 0.3,
+  "flesh_damage": 5.9,
+  "stack_size": 40
+}

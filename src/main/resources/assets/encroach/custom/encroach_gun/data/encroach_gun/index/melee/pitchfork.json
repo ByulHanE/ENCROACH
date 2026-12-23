@@ -1,0 +1,46 @@
+{
+  "sort": 40,
+  "name": "encroach_gun.melee.pitchfork.name",
+  "tooltip": "encroach_gun.melee.pitchfork.desc",
+  "type": "lrtactical:normal",
+  "base_item": "lrtactical:melee",
+  "data": {
+    "attributes": {
+      "generic.attack_damage": 4.4,
+      "minecraft:generic.movement_speed": {
+        "amount": -0.08,
+        "operation": "percent"
+      }
+    },
+    "draw_time": 20,
+    "put_away_time": 14,
+    "max_durability": 220,
+    "enchantment_value": 12,
+    "attack": {
+      "attack_left": {
+        "factor": 1.0,
+        "knockback": 0.4,
+        "cooldown": 18,
+        "delay": 7,
+        "durability_damage": 1,
+        "hitbox": {
+          "type": "ray",
+          "max_range": 4.5,
+          "penetration": 1
+        }
+      },
+      "attack_right": {
+        "factor": 1.5,
+        "knockback": 1.0,
+        "cooldown": 32,
+        "delay": 12,
+        "durability_damage": 2,
+        "hitbox": {
+          "type": "ray",
+          "max_range": 4.5,
+          "penetration": 1
+        }
+      }
+    }
+  }
+}

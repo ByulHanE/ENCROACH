@@ -1,0 +1,119 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "encroach:block/prop/store_pylon_ziplo",
+  "particle": "encroach:block/prop/store_pylon_ziplo"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    6
+   ],
+   "to": [
+    2,
+    16,
+    10
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      8.5,
+      1.25,
+      8.75,
+      3.25
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      9.25,
+      1.25,
+      9.5,
+      3.25
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      9.5,
+      1.25,
+      10.0,
+      3.25
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      14.25,
+      0.0,
+      14.5,
+      0.5
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    4
+   ],
+   "to": [
+    6,
+    1.5,
+    12
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      8.0,
+      4.75,
+      8.75,
+      4.9375
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      10.25,
+      4.75,
+      11.0,
+      4.9375
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      11.0,
+      4.75,
+      12.0,
+      4.9375
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      11.25,
+      0.0,
+      12.0,
+      1.0
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      12.75,
+      0.0,
+      13.5,
+      1.0
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout"
+}

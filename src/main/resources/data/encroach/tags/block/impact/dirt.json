@@ -1,0 +1,53 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "minecraft:dirt",
+   "required": false
+  },
+  {
+   "id": "minecraft:coarse_dirt",
+   "required": false
+  },
+  {
+   "id": "minecraft:rooted_dirt",
+   "required": false
+  },
+  {
+   "id": "minecraft:podzol",
+   "required": false
+  },
+  {
+   "id": "minecraft:soul_soil",
+   "required": false
+  },
+  {
+   "id": "minecraft:mycelium",
+   "required": false
+  },
+  {
+   "id": "minecraft:farmland",
+   "required": false
+  },
+  {
+   "id": "minecraft:dirt_path",
+   "required": false
+  },
+  {
+   "id": "minecraft:netherrack",
+   "required": false
+  },
+  {
+   "id": "minecraft:warped_nylium",
+   "required": false
+  },
+  {
+   "id": "minecraft:crimson_nylium",
+   "required": false
+  },
+  {
+   "id": "minecraft:packed_mud",
+   "required": false
+  }
+ ]
+}

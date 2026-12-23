@@ -1,0 +1,8 @@
+{
+  "name": "encroach_gun.gun.purge_rifle.name",
+  "display": "encroach_gun:purge_rifle_display",
+  "data": "encroach_gun:purge_rifle_data",
+  "tooltip": "encroach_gun.gun.purge_rifle.desc",
+  "type": "sniper",
+  "sort": 100
+}

@@ -1,0 +1,18 @@
+{
+  "type": "encroach:stove",
+  "tool": "pot",
+  "ingredients": [
+    {
+      "item": "encroach:cup_noodle"
+    },
+    {
+      "item": "encroach:bottled_water"
+    }
+  ],
+  "result": {
+    "id": "encroach:cooked_cup_noodle",
+    "count": 1
+  },
+  "time": 100,
+  "bowl": false
+}

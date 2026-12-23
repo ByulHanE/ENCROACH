@@ -1,0 +1,43 @@
+{
+  "sort": 31,
+  "name": "encroach_gun.melee.sashimi.name",
+  "tooltip": "encroach_gun.melee.sashimi.desc",
+  "type": "lrtactical:normal",
+  "base_item": "lrtactical:melee",
+  "data": {
+    "attributes": {
+      "generic.attack_damage": 3.7
+    },
+    "draw_time": 14,
+    "put_away_time": 10,
+    "max_durability": 120,
+    "enchantment_value": 12,
+    "attack": {
+      "attack_left": {
+        "factor": 1.0,
+        "knockback": 0.1,
+        "cooldown": 10,
+        "delay": 4,
+        "durability_damage": 1,
+        "hitbox": {
+          "type": "cone",
+          "max_range": 3.2,
+          "max_angle": 70,
+          "exclude_self": true
+        }
+      },
+      "attack_right": {
+        "factor": 1.6,
+        "knockback": 0.2,
+        "cooldown": 24,
+        "delay": 9,
+        "durability_damage": 2,
+        "hitbox": {
+          "type": "ray",
+          "max_range": 3.5,
+          "penetration": 0
+        }
+      }
+    }
+  }
+}

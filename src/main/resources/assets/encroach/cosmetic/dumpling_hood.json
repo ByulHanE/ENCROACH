@@ -1,0 +1,126 @@
+{
+ "texture": "encroach:textures/cosmetic/dumpling_hood.png",
+ "w": 64,
+ "h": 64,
+ "cubes": [
+  {
+   "bone": "head",
+   "from": [
+    -4,
+    -8,
+    -4
+   ],
+   "size": [
+    8,
+    8,
+    8
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "inflate": 0.6,
+   "group": "hood"
+  },
+  {
+   "bone": "head",
+   "from": [
+    -2.0,
+    -9.6,
+    -2.0
+   ],
+   "size": [
+    4,
+    1,
+    4
+   ],
+   "uv": [
+    32,
+    0
+   ],
+   "group": "knot"
+  },
+  {
+   "bone": "head",
+   "from": [
+    -1.0,
+    -10.6,
+    -1.0
+   ],
+   "size": [
+    2,
+    1,
+    2
+   ],
+   "uv": [
+    48,
+    0
+   ],
+   "group": "knot"
+  },
+  {
+   "bone": "head",
+   "from": [
+    -0.5,
+    -11.4,
+    -0.5
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "uv": [
+    56,
+    0
+   ],
+   "group": "knot"
+  }
+ ],
+ "groups": [
+  {
+   "name": "hood",
+   "bone": "head",
+   "pivot": [
+    0,
+    -4,
+    0
+   ],
+   "anim": {
+    "spring": {
+     "walk": 3,
+     "up": 40,
+     "max": 5,
+     "k": 0.34,
+     "d": 0.14
+    }
+   }
+  },
+  {
+   "name": "knot",
+   "bone": "head",
+   "pivot": [
+    0,
+    -8.8,
+    0
+   ],
+   "parent": "hood",
+   "anim": {
+    "spring": {
+     "walk": 14,
+     "fwd": -70,
+     "up": 110,
+     "max": 26,
+     "k": 0.3,
+     "d": 0.12
+    },
+    "wiggle": [
+     0,
+     10,
+     0,
+     0.08
+    ]
+   }
+  }
+ ]
+}
