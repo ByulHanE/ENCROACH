@@ -127,6 +127,7 @@ public class InfectedVillagerModel<T extends Entity> extends HierarchicalModel<T
             this.animate(a.hurtAnimationState(), InfectedVillagerAnimations.HURT, ageInTicks);
             this.animate(a.deathAnimationState(), InfectedVillagerAnimations.DEATH, ageInTicks);
         }
+        com.example.encroach.ai.feed.client.CorpseFeedClient.animate(this, entity, ageInTicks);   // 감염체 시체 먹기 모션
     }
 
     @Override

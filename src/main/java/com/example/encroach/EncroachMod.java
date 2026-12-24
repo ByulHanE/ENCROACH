@@ -63,6 +63,7 @@ public class EncroachMod {
         com.example.encroach.item.RegionMapLoot.init();                       // 루트 함수 encroach:region_map (요구 #187)
         com.example.encroach.food.AgeFood.FUNCTIONS.register(modBus);         // 루트 함수 encroach:age_food
         com.example.encroach.farming.Farming.init(modBus);                    // 농사 오염: 정수 필터 · 작물 오염 (12/7)
+        com.example.encroach.ai.feed.CorpseFeeding.init(modBus);              // 감염체 시체 먹기 AI · 모션 (12/23)
         com.example.encroach.entity.npc.NpcMind.init();                    // 사람 NPC 사기: 죽음 · 처치 (12/11)
         com.example.encroach.quarantine.Blockade.init();                     // 방역 봉쇄선: 라디오 예보 → 검문소 · 검문 (12/11, 포자 폭풍 대신)
         com.example.encroach.crow.CrowMod.init(modBus);                     // 갱단 2 까마귀 우편: 표식 블록 · 만남 · 거래 대화 (12/11)

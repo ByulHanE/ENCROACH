@@ -132,6 +132,10 @@ public final class EncroachClient {
             event.registerEntityRenderer(t.get(), PmcRenderer::new);   // 갱단 잿빛 이빨 (12/11)
         event.registerEntityRenderer(ModEntities.CITIZEN.get(), PmcRenderer::new);
         event.registerEntityRenderer(ModEntities.TRADER.get(), PmcRenderer::new);
+        event.registerEntityRenderer(ModEntities.THROWN_SPEAR.get(), com.example.encroach.client.ThrownSpearRenderer::new);   // 던진 나무 창
+        event.registerEntityRenderer(ModEntities.VIDA_CORPSE.get(), com.example.encroach.client.npc.VidaCorpseRenderer::new);   // 비다 시체
+        event.registerEntityRenderer(ModEntities.VIDA_GRENADE.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);   // 비다 수류탄 (ThrowableItemProjectile)
+        event.registerEntityRenderer(ModEntities.FLARE_PROJECTILE.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);   // 조명탄 (ThrowableItemProjectile)
     }
 
     /** 추가 OBJ 모델 · 잠식 탄 그림 불러오기 */

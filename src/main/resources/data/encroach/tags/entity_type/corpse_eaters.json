@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "encroach:infected_human",
+    "encroach:infected_villager",
+    "encroach:soldier_zombie",
+    "encroach:hazmat_zombie"
+  ]
+}

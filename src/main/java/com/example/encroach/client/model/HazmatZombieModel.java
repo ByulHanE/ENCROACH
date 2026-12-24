@@ -117,6 +117,7 @@ public class HazmatZombieModel<T extends Entity> extends HierarchicalModel<T> {
             this.animate(a.hurtAnimationState(), HazmatZombieAnimations.HURT, ageInTicks);
             this.animate(a.deathAnimationState(), HazmatZombieAnimations.DEATH, ageInTicks);
         }
+        com.example.encroach.ai.feed.client.CorpseFeedClient.animate(this, entity, ageInTicks);   // 감염체 시체 먹기 모션
     }
 
     @Override
