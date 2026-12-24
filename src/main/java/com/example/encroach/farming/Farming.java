@@ -36,7 +36,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * 농사 (12/7): 잠식 채소 6종 씨앗 · 작물 + 정수 필터 (예전 이름 정화조).
+ * 농사 오염 (12/7): 정수 필터 + 작물 오염 (바닐라 작물 포함).
  * 이 세계의 물은 오염돼 있어서, 켜진 정수 필터 둘레 — 가로 10칸 · 위아래 4칸 — 가 아닌 곳의 작물(바닐라 작물 포함)은
  *  · 자라는 속도 절반 (성장 기회의 50% 를 건너뜀)
  *  · 다 자란 작물을 수확하면 먹을 것마다 35% 확률로 오염 (먹으면 식중독 · 감염 — core.Contamination)
@@ -47,19 +47,6 @@ public final class Farming {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(EncroachMod.MOD_ID);
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, EncroachMod.MOD_ID);
 
-    public static final String[] VEG = {"onion", "garlic", "green_onion", "tomato", "lettuce", "bok_choy"};
-    public static final Map<String, DeferredBlock<VegCropBlock>> CROPS = new LinkedHashMap<>();
-    public static final Map<String, DeferredItem<Item>> SEEDS = new LinkedHashMap<>();
-    static {
-        for (String v : VEG) {
-            String seedId = v + "_seeds";
-            DeferredBlock<VegCropBlock> b = BLOCKS.register(v + "_crop", () -> new VegCropBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)
-                    .mapColor(MapColor.PLANT).noCollission().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.DESTROY),
-                    () -> SEEDS.get(v).get()));
-            CROPS.put(v, b);
-            SEEDS.put(v, ModItems.ITEMS.register(seedId, () -> new ItemNameBlockItem(CROPS.get(v).get(), new Item.Properties())));
-        }
-    }
     /** 물 블록이 닿으면 켜지는 정수 필터 (12/7) */
     static BlockBehaviour.Properties filterProps() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5F, 6.0F).sound(SoundType.METAL).noOcclusion().requiresCorrectToolForDrops();
@@ -94,10 +81,6 @@ public final class Farming {
         ItemStack s = e.getItemStack();
         if (s.is(PURIFIER_ITEM.get()))
             e.getToolTip().add(net.minecraft.network.chat.Component.translatable("tooltip.encroach.water_purifier").withStyle(net.minecraft.ChatFormatting.AQUA));
-        else for (DeferredItem<Item> sd : SEEDS.values()) if (s.is(sd.get())) {
-            e.getToolTip().add(net.minecraft.network.chat.Component.translatable("tooltip.encroach.farm_dirty").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
-            e.getToolTip().add(net.minecraft.network.chat.Component.translatable("tooltip.encroach.farm_greenhouse").withStyle(net.minecraft.ChatFormatting.DARK_GRAY)); break;
-        }
     }
 
     // ---------------------------------------------------------------- 정수 필터 목록

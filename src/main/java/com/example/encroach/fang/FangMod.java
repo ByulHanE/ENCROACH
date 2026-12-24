@@ -350,10 +350,10 @@ public final class FangMod {
         if (h == null || h.opened) { p.displayClientMessage(Component.translatable("fang.encroach.crate_empty").withStyle(ChatFormatting.GRAY), true); return; }
         h.opened = true; d.setDirty();
         RandomSource r = l.random;
-        String[] food = {"canned_beans", "canned_meat", "hardtack", "energy_bar", "canned_tuna"};
+        Item[] food = {Items.BREAD, Items.COOKED_BEEF, Items.BAKED_POTATO, Items.DRIED_KELP, Items.APPLE};
         int nf = 2 + r.nextInt(3), nw = 1 + r.nextInt(2);
-        for (int i = 0; i < nf; i++) drop(l, pos, item(food[r.nextInt(food.length)], Items.BREAD));
-        for (int i = 0; i < nw; i++) drop(l, pos, item("bottled_water", Items.POTION));
+        for (int i = 0; i < nf; i++) drop(l, pos, food[r.nextInt(food.length)]);
+        for (int i = 0; i < nw; i++) drop(l, pos, item("purified_water", Items.POTION));
         l.playSound(null, pos, SoundEvents.BARREL_OPEN, SoundSource.BLOCKS, 1.0F, 0.8F);
         if (h.state == FangData.WAIT && able(p) && !h.spared.contains(p.getUUID())) begin(l, d, h, p, l.getGameTime());
     }

@@ -45,7 +45,7 @@ public final class FangDialogue {
 
     static boolean isWater(ItemStack st) {
         String id = BuiltInRegistries.ITEM.getKey(st.getItem()).toString();
-        return id.equals("encroach:bottled_water") || id.equals("encroach:purified_water");
+        return id.equals("encroach:purified_water");
     }
     static final Predicate<ItemStack> FOOD = st -> !isWater(st) && st.has(DataComponents.FOOD) && com.example.encroach.body.Medical.def(st) == null;
     static final Predicate<ItemStack> WATER = FangDialogue::isWater;

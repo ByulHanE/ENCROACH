@@ -243,7 +243,7 @@ public final class Skills {
     private static void onCraft(PlayerEvent.ItemCraftedEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         ItemStack r = e.getCrafting();
-        if (r.isEmpty() || com.example.encroach.food.Foods.isDish(r)) return;               // 요리는 요리 기술로 (food.Foods)
+        if (r.isEmpty()) return;
         boolean mod = EncroachMod.MOD_ID.equals(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(r.getItem()).getNamespace());
         xp(p, Skill.CRAFTING, SkillConfig.XP_CRAFT.get() * (mod ? 3 : 1));
         if (r.getMaxStackSize() > 1 && p.getRandom().nextDouble() < level(p, Skill.CRAFTING) * SkillConfig.CRAFT_BONUS.get()) {
@@ -253,15 +253,18 @@ public final class Skills {
         }
     }
 
-    /** 요리: 음식을 구워 꺼낼 때 경험치 (조합대 요리는 food.Foods) */
+    /** 요리 스킬은 평소 비활성 — kitchen_diary 모드가 있을 때만 활성 */
+    private static boolean cookingActive() { return net.neoforged.fml.ModList.get().isLoaded("kitchen_diary"); }
+
+    /** 요리: 음식을 구워 꺼낼 때 경험치 (kitchen_diary 있을 때만) */
     private static void onSmelt(PlayerEvent.ItemSmeltedEvent e) {
-        if (e.getEntity() instanceof ServerPlayer p && e.getSmelting().has(DataComponents.FOOD))
+        if (e.getEntity() instanceof ServerPlayer p && e.getSmelting().has(DataComponents.FOOD) && cookingActive())
             xp(p, Skill.COOKING, SkillConfig.XP_COOK.get() * Math.max(1, e.getSmelting().getCount()));
     }
 
-    /** 요리: 먹은 음식이 더 많이 참 */
+    /** 요리: 먹은 음식이 더 많이 참 (kitchen_diary 있을 때만) */
     private static void onEat(LivingEntityUseItemEvent.Finish e) {
-        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        if (!(e.getEntity() instanceof ServerPlayer p) || !cookingActive()) return;
         FoodProperties fp = e.getItem().getFoodProperties(p);
         int lv = level(p, Skill.COOKING);
         if (fp == null || lv <= 0) return;

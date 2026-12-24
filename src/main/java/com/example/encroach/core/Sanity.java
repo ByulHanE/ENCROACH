@@ -2,7 +2,6 @@ package com.example.encroach.core;
 
 import com.example.encroach.EncroachMod;
 import com.example.encroach.SanityConfig;
-import com.example.encroach.cooking.CampStoveBlock;
 import com.example.encroach.effect.ModEffects;
 import com.example.encroach.entity.infected.InfectedHumanEntity;
 import com.example.encroach.entity.npc.PmcEntity;
@@ -220,7 +219,6 @@ public final class Sanity {
         for (BlockPos q : BlockPos.betweenClosed(c.offset(-r, -2, -r), c.offset(r, 2, r))) {
             BlockState b = l.getBlockState(q);
             if (b.is(BlockTags.CAMPFIRES) && b.getValue(BlockStateProperties.LIT)) return true;
-            if (b.getBlock() instanceof CampStoveBlock && b.getValue(CampStoveBlock.LIT)) return true;
         }
         return false;
     }

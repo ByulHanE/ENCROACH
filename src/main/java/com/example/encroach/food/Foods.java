@@ -1,16 +1,11 @@
 package com.example.encroach.food;
 
-import com.example.encroach.EncroachMod;
 import com.example.encroach.core.Contamination;
-import com.example.encroach.item.FoodItem;
 import com.example.encroach.item.ModItems;
-import com.example.encroach.skill.Skill;
-import com.example.encroach.skill.Skills;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -30,26 +25,24 @@ import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 
 /**
  * 음식 부패 (좀보이드식).
- *  - 신선식품(설정의 perishables + 이 모드의 신선식품·요리)에는 '만든 시각'이 붙음 (encroach:fresh). 처음 가방에 들어올 때 찍힘
+ *  - 신선식품(설정 perishables 목록의 음식 — 바닐라·다른 모드 음식 포함)에는 '만든 시각'이 붙음 (encroach:fresh). 처음 가방에 들어올 때 찍힘
  *    상자에서 나온 음식은 이미 얼마간 묵은 상태(aged)로 찍힐 수 있음 (루트 함수 encroach:age_food)
  *  - 보관 기간의 60%가 지나면 '시들함'(영양 −25%), 다 지나면 '상한 ○○'(먹으면 식중독)으로 바뀜
- *  - 통조림·포장 식품은 상하지 않음. 요리는 요리 기술 레벨만큼 오래 감
+ *  - 통조림·포장 식품처럼 목록에 없는 음식은 상하지 않음
  *  만든 시각은 일정 단위로 묶어서(stampBucket) 비슷한 때 얻은 같은 음식끼리는 겹쳐짐
  */
 public final class Foods {
     private Foods() {}
 
-    /** 만든 시각(made, -1 = 아직 안 찍힘), 요리 솜씨 보너스(bonus, 보관 기간 +%), 찍힐 때 이미 지난 비율(aged) */
+    /** 만든 시각(made, -1 = 아직 안 찍힘), 보관 기간 보너스(bonus, +%), 찍힐 때 이미 지난 비율(aged) */
     public record Fresh(long made, int bonus, float aged) {
         public static final Codec<Fresh> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.LONG.optionalFieldOf("made", -1L).forGetter(Fresh::made),
@@ -64,55 +57,17 @@ public final class Foods {
         modBus.addListener(ModConfigEvent.Reloading.class, e -> reset());
         NeoForge.EVENT_BUS.addListener(Foods::onTick);
         NeoForge.EVENT_BUS.addListener(Foods::onEat);
-        NeoForge.EVENT_BUS.addListener(Foods::onCraft);
         NeoForge.EVENT_BUS.addListener(Foods::onTooltip);
     }
 
     // ================================================================== 설정값
     private static Map<Item, Double> LIFE;
-    private static final Map<String, float[]> VALUES = new HashMap<>();
-    private static final Map<Item, FoodProperties> PROPS = new HashMap<>();
 
-    private static synchronized void reset() { LIFE = null; VALUES.clear(); PROPS.clear(); }
-
-    private static synchronized Map<String, float[]> values() {
-        if (VALUES.isEmpty()) {
-            try {
-                for (String s : FoodConfig.FOODS.get()) {
-                    String[] kv = s.split("=", 2), v = kv[1].split(",");
-                    VALUES.put(kv[0].trim(), new float[]{Float.parseFloat(v[0].trim()), Float.parseFloat(v[1].trim()), v.length > 2 ? Float.parseFloat(v[2].trim()) : -1});
-                }
-            } catch (Exception ignored) {}
-            if (VALUES.isEmpty()) VALUES.put("", new float[0]);
-        }
-        return VALUES;
-    }
-
-    /** 이 모드 음식의 실제 허기·포만 (설정값 반영). 먹는 시간·효과·남는 그릇은 그대로 */
-    public static synchronized FoodProperties props(FoodItem it) {
-        return PROPS.computeIfAbsent(it, k -> {
-            FoodProperties base = it.components().get(DataComponents.FOOD);
-            float[] v = values().get(it.def.id());
-            if (base == null || v == null || v.length < 2) return base;
-            int n = Math.max(0, Math.round(v[0]));
-            return new FoodProperties(n, n * v[1] * 2.0F, base.canAlwaysEat(), base.eatSeconds(), base.usingConvertsTo(), base.effects());
-        });
-    }
+    private static synchronized void reset() { LIFE = null; }
 
     private static synchronized Map<Item, Double> life() {
         if (LIFE == null) {
             Map<Item, Double> m = new HashMap<>();
-            for (FoodDefs.Def d : FoodDefs.ALL) {
-                Item it = BuiltInRegistries.ITEM.get(EncroachMod.id(d.id()));
-                float[] v = values().get(d.id());
-                double days = v != null && v.length > 2 && v[2] >= 0 ? v[2] : d.days();
-                if (d.kind() != FoodDefs.Kind.SEALED && days > 0) m.put(it, days);
-            }
-            for (String s : FoodDefs.INGREDIENTS) {                                        // 먹을 수 없는 요리 재료 중 상하는 것
-                String[] kv = s.split("=", 2);
-                double days = Double.parseDouble(kv[1]);
-                if (days > 0) m.put(BuiltInRegistries.ITEM.get(EncroachMod.id(kv[0])), days);
-            }
             try {
                 for (String s : FoodConfig.PERISHABLES.get()) {
                     String[] kv = s.split("=", 2);
@@ -168,20 +123,16 @@ public final class Foods {
         return r;
     }
 
-    public static boolean isDish(ItemStack s) { return s.getItem() instanceof FoodItem f && f.def.kind() == FoodDefs.Kind.DISH; }
-
     // ================================================================== 이벤트
     /** 가방 검사: 찍기 + 다 지난 것은 상한 음식으로 */
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % FoodConfig.CHECK_EVERY.get() != 0 || !FoodConfig.ENABLED.get()) return;
         long now = p.level().getGameTime();
-        Pending pd = PENDING.get(p.getUUID());
-        if (pd != null && now > pd.until) { PENDING.remove(p.getUUID()); pd = null; }
         Inventory inv = p.getInventory();
         for (int i = 0; i < inv.getContainerSize(); i++) {
             ItemStack s = inv.getItem(i);
             if (!perishable(s)) continue;
-            stamp(s, now, pd != null && pd.item == s.getItem() ? pd.bonus : 0);
+            stamp(s, now, 0);
             if (age(s, now) >= 1.0F) inv.setItem(i, spoil(s));
         }
     }
@@ -205,34 +156,12 @@ public final class Foods {
         }
     }
 
-    /** 쉬프트 클릭으로 만든 요리는 이벤트의 묶음이 실제로 가방에 들어간 묶음과 달라서, 다음 검사 때 보너스를 붙임 */
-    private record Pending(Item item, int bonus, long until) {}
-    private static final Map<UUID, Pending> PENDING = new HashMap<>();
-
-    /** 요리: 요리 기술 경험치 + 레벨만큼 보관 기간 보너스 */
-    private static void onCraft(PlayerEvent.ItemCraftedEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !isDish(e.getCrafting())) return;
-        Skills.xp(p, Skill.COOKING, FoodConfig.XP_DISH.get());
-        int bonus = (int) Math.round(Skills.level(p, Skill.COOKING) * FoodConfig.COOK_FRESH.get() * 100);
-        long now = p.level().getGameTime();
-        stamp(e.getCrafting(), now, bonus);
-        PENDING.put(p.getUUID(), new Pending(e.getCrafting().getItem(), bonus, now + 40));
-    }
-
     // ================================================================== 설명
     private static void onTooltip(ItemTooltipEvent e) {
         ItemStack s = e.getItemStack();
         List<Component> tip = e.getToolTip();
         if (s.is(ModItems.SPOILED_FOOD.get())) {
             tip.add(Component.translatable("tooltip.encroach.food.spoiled").withStyle(ChatFormatting.DARK_RED));
-            return;
-        }
-        String how = s.getDescriptionId() + ".how";                                     // 세계 요리 재료: 만드는 법·얻는 곳
-        if (s.getDescriptionId().startsWith("item.encroach.") && net.minecraft.locale.Language.getInstance().has(how))
-            tip.add(Component.translatable(how).withStyle(ChatFormatting.DARK_AQUA));
-        if (s.getItem() instanceof FoodItem f && f.def.kind() == FoodDefs.Kind.SEALED) {
-            tip.add(Component.translatable("tooltip.encroach.food.sealed").withStyle(ChatFormatting.GRAY));
-            if (f.def.ret() == FoodDefs.Ret.CAN) tip.add(Component.translatable("tooltip.encroach.food.can").withStyle(ChatFormatting.DARK_GRAY));
             return;
         }
         if (!perishable(s)) return;

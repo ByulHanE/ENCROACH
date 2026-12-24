@@ -39,7 +39,7 @@ public final class SurvivalConfig {
     public static final ModConfigSpec.DoubleValue ST_LOW_MUL = d("lowRegen", "에너지 · 수분 부족 하나당 차는 속도 배율", 0.5, 0, 1);
     public static final ModConfigSpec.DoubleValue ST_ADRENALINE = d("adrenalineDrain", "아드레날린 효과 중 닳는 양 배율", 0.3, 0, 1);
     public static final ModConfigSpec.ConfigValue<List<? extends String>> ST_ITEMS = B.comment("먹거나 마시면 지구력이 차는 아이템 \"id=양\"")
-            .defineListAllowEmpty("items", List.of("encroach:energy_drink=60", "encroach:chocolate_bar=20", "encroach:energy_bar=25"), o -> o instanceof String);
+            .defineListAllowEmpty("items", List.of(), o -> o instanceof String);
     static { B.pop(); }
 
     // ---------------------------------------------------------------- 파쿠르 (요구 #237 — ParCool! 참고, 지구력과 연동)
@@ -83,14 +83,9 @@ public final class SurvivalConfig {
     public static final ModConfigSpec.DoubleValue HY_POTION = d("otherPotion", "그 밖의 포션", 10, -10000, 10000);
     public static final ModConfigSpec.ConfigValue<List<? extends String>> HY_DRINKS = B.comment("먹거나 마시면 수분이 바뀌는 아이템 \"id=양\" (음수 = 목마르게 함, 짠 음식 등)")
             .defineListAllowEmpty("drinks", List.of(
-                    "encroach:bottled_water=45", "encroach:soda_can=25", "encroach:energy_drink=20",
                     "minecraft:milk_bucket=25", "minecraft:honey_bottle=12",
                     "minecraft:mushroom_stew=10", "minecraft:beetroot_soup=12", "minecraft:rabbit_stew=10", "minecraft:suspicious_stew=10",
-                    "minecraft:melon_slice=5", "minecraft:sweet_berries=2", "minecraft:glow_berries=2", "minecraft:apple=3",
-                    "encroach:meat_stew=10", "encroach:bean_soup=12", "encroach:fish_soup=12", "encroach:mixed_stew=8",
-                    "encroach:cooked_ramen=8", "encroach:egg_ramen=8", "encroach:cooked_cup_noodle=8", "encroach:kimchi_jjigae=12", "encroach:mala_tang=10",
-                    "encroach:canned_peaches=8", "encroach:tomato=4", "encroach:lettuce=3",
-                    "encroach:potato_chips=-6", "encroach:hardtack=-4", "encroach:canned_meat=-3", "encroach:mre=-3", "encroach:instant_ramen=-5"),
+                    "minecraft:melon_slice=5", "minecraft:sweet_berries=2", "minecraft:glow_berries=2", "minecraft:apple=3"),
                     o -> o instanceof String);
     public static final ModConfigSpec.BooleanValue HY_SOURCE = B.comment("빈손으로 물(물 블록)을 우클릭해서 떠 마시기").define("drinkFromWater", true);
     public static final ModConfigSpec.DoubleValue HY_SOURCE_AMOUNT = d("sourceAmount", "물 블록에서 한 번 마실 때", 8, 0, 10000);

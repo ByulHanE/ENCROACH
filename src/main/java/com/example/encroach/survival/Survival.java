@@ -79,14 +79,8 @@ public final class Survival {
         return m;
     }
     /** 12/7 에 추가한 음식의 수분·지구력 기본값 (설정 drinks / items 에 같은 id 를 적으면 그 값이 우선) */
-    static final java.util.Map<String, Float> EXTRA_DRINKS = java.util.Map.ofEntries(
-            java.util.Map.entry("encroach:canned_green_tea", 40F), java.util.Map.entry("encroach:hot_rod", 15F), java.util.Map.entry("encroach:cola", 22F),
-            java.util.Map.entry("encroach:milk_carton", 30F), java.util.Map.entry("encroach:vodka", -12F), java.util.Map.entry("encroach:whiskey", -10F),
-            java.util.Map.entry("encroach:canned_beer", 10F), java.util.Map.entry("encroach:canned_tomato_soup", 12F), java.util.Map.entry("encroach:canned_beef_stew", 6F),
-            java.util.Map.entry("encroach:canned_herring", -3F), java.util.Map.entry("encroach:canned_duck_pate", -2F), java.util.Map.entry("encroach:beef_jerky", -8F),
-            java.util.Map.entry("encroach:braised_fish", 6F), java.util.Map.entry("encroach:baguette", -3F));
-    static final java.util.Map<String, Float> EXTRA_STAMINA = java.util.Map.of(
-            "encroach:hot_rod", 80F, "encroach:cola", 15F, "encroach:beef_jerky", 15F, "encroach:canned_green_tea", 10F);
+    static final java.util.Map<String, Float> EXTRA_DRINKS = java.util.Map.of();
+    static final java.util.Map<String, Float> EXTRA_STAMINA = java.util.Map.of();
     public static float drinkValue(ItemStack st) {
         var src = SurvivalConfig.HY_DRINKS.get();
         if (src != drinkSrc) { drinks = parse(src); drinkSrc = src; }

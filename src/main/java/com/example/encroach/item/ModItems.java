@@ -169,15 +169,9 @@ public final class ModItems {
     public static final DeferredItem<net.minecraft.world.item.BlockItem> SPORE_BLOOM = ITEMS.registerSimpleBlockItem(com.example.encroach.block.ModBlocks.SPORE_BLOOM);
     public static final DeferredItem<net.minecraft.world.item.BlockItem> PUS_PUDDLE = ITEMS.registerSimpleBlockItem(com.example.encroach.block.ModBlocks.PUS_PUDDLE);
 
-    // ── 음식 (food.FoodDefs): 통조림·밀봉 식량, 생활 음식, 요리 + 빈 깡통·상한 음식 (버너·조리도구·재료는 cooking.Cooking)
-    public static final DeferredItem<Item> EMPTY_CAN = ITEMS.register("empty_can", () -> new Item(new Item.Properties().stacksTo(64)));
+    // ── 상한 음식 (food.Foods 부패 결과)
     public static final DeferredItem<SpoiledFoodItem> SPOILED_FOOD = ITEMS.register("spoiled_food", () -> new SpoiledFoodItem(new Item.Properties().stacksTo(64)
             .food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(2).saturationModifier(0.1F).build())));
-    public static final java.util.Map<String, DeferredItem<FoodItem>> FOODS = new java.util.LinkedHashMap<>();
-    static {
-        for (com.example.encroach.food.FoodDefs.Def d : com.example.encroach.food.FoodDefs.ALL)
-            FOODS.put(d.id(), ITEMS.register(d.id(), () -> new FoodItem(d, new Item.Properties().stacksTo(d.stack()).food(FoodItem.base(d, EMPTY_CAN.get())))));
-    }
 
     /** 방독면 · 필터 (12/11) — 캐러밴 상인 방독면과 같은 모양, 포자 흡입 · 포자 구름을 막음 */
 
@@ -195,6 +189,7 @@ public final class ModItems {
                 out.accept(DETOX_INJECTION.get());
                 out.accept(FIRST_AID_KIT.get());
                 out.accept(PURIFIED_WATER.get());
+                out.accept(com.example.encroach.farming.Farming.PURIFIER_ITEM.get());                   // 정수기 (농사/정수)
                 for (ItemStack s : com.example.encroach.artifact.Artifacts.creative()) out.accept(s);   // 아티팩트 (12/7)
                 out.accept(CIGARETTE_PACK.get());
                 out.accept(LIGHTER.get());
@@ -212,28 +207,9 @@ public final class ModItems {
                 out.accept(PURGE_SERUM.get());
             })
             .build());
-    /** 탭 1-2: 식량 (통조림·생활 음식·요리·버너) */
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB_FOOD = TABS.register("food", () -> CreativeModeTab.builder()
-            .title(Component.translatable("itemGroup.encroach.food")).withTabsBefore(TAB.getKey())
-            .icon(() -> new ItemStack(FOODS.get("canned_beans").get()))
-            .displayItems((params, out) -> {
-                out.accept(com.example.encroach.cooking.Cooking.STOVE_ITEM.get());
-                out.accept(com.example.encroach.cooking.Cooking.POT.get());
-                out.accept(com.example.encroach.cooking.Cooking.PAN.get());
-                out.accept(com.example.encroach.cooking.Cooking.BUTANE.get());
-                out.accept(com.example.encroach.cooking.Cooking.RICE.get());
-                out.accept(com.example.encroach.cooking.Cooking.FLOUR.get());
-                out.accept(com.example.encroach.cooking.Cooking.OIL.get());
-                for (DeferredItem<Item> f : com.example.encroach.cooking.Cooking.INGR.values()) out.accept(f.get());
-                out.accept(com.example.encroach.farming.Farming.PURIFIER_ITEM.get());                       // 농사 (12/7)
-                for (DeferredItem<Item> f : com.example.encroach.farming.Farming.SEEDS.values()) out.accept(f.get());
-                for (DeferredItem<FoodItem> f : FOODS.values()) out.accept(f.get());
-                out.accept(EMPTY_CAN.get());
-            })
-            .build());
     /** 탭 2: 생명체 소환 알 (감염체·세력 NPC) */
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB_MOBS = TABS.register("mobs", () -> CreativeModeTab.builder()
-            .title(Component.translatable("itemGroup.encroach.mobs")).withTabsBefore(TAB_FOOD.getKey())
+            .title(Component.translatable("itemGroup.encroach.mobs")).withTabsBefore(TAB.getKey())
             .icon(() -> new ItemStack(INFECTED_HUMAN_EGG.get()))
             .displayItems((params, out) -> {
                 out.accept(INFECTED_HUMAN_EGG.get());

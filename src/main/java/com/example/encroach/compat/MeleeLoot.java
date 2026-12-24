@@ -40,7 +40,6 @@ public final class MeleeLoot {
                 {"city_warehouse", "machete", "4"}, {"acr_supply", "machete", "5"},
                 {"city_warehouse", "claw_hammer", "6"}, {"city_house", "claw_hammer", "3"}, {"city_government", "claw_hammer", "3"},
                 {"city_warehouse", "pipe_wrench", "5"}, {"city_government", "pipe_wrench", "3"},
-                {"city_house", "frying_pan", "3"}, {"city_apartment", "frying_pan", "3"},
                 {"city_warehouse", "sledgehammer", "3"}, {"city_government", "sledgehammer", "2"},
                 {"city_warehouse", "boxing_gloves", "2"}, {"city_house", "boxing_gloves", "1"}, {"city_apartment", "boxing_gloves", "1"},
                 {"city_warehouse", "sickle", "4"}, {"city_house", "sickle", "2"},

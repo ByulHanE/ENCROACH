@@ -34,15 +34,6 @@ public final class Trades {
     }
 
     private static ItemStack st(String id, int n) {
-        if ("encroach:frying_pan".equals(id)) {                                   // LR 있으면 근접무기 프라이팬 (요리 겸용, 요구 #305)
-            Item m = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("lrtactical", "melee"));
-            if (m != Items.AIR) {
-                ItemStack p = new ItemStack(m, n);
-                net.minecraft.nbt.CompoundTag t = new net.minecraft.nbt.CompoundTag(); t.putString("MeleeWeaponId", "encroach_gun:frying_pan");
-                p.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(t));
-                return p;
-            }
-        }
         Item it = BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));
         return it == Items.AIR ? ItemStack.EMPTY : new ItemStack(it, n);
     }
@@ -70,34 +61,20 @@ public final class Trades {
         List<Offer> l = new ArrayList<>();
         if (kind == 0) {                                                         // 배급소: 매일(마크 하루) 품목을 무작위로 새로 고름 (12/7)
             String[][] food = {{"minecraft:bread", "3", "2", "12"}, {"minecraft:baked_potato", "4", "2", "10"}, {"minecraft:cooked_beef", "2", "3", "8"},
-                    {"minecraft:dried_kelp", "8", "1", "12"}, {"encroach:canned_beans", "2", "3", "10"}, {"encroach:canned_tuna", "2", "3", "8"},
-                    {"encroach:canned_meat", "1", "3", "6"}, {"encroach:hardtack", "4", "2", "10"}, {"encroach:bottled_water", "3", "2", "12"},
-                    {"encroach:cup_noodle", "2", "2", "8"}, {"encroach:mre", "1", "6", "4"}, {"encroach:instant_ramen", "2", "2", "10"},
-                    {"encroach:canned_peaches", "2", "4", "4"}, {"encroach:energy_bar", "3", "4", "6"},
-                    {"encroach:canned_tomato_soup", "2", "3", "8"}, {"encroach:canned_beef_stew", "1", "4", "6"}, {"encroach:canned_herring", "2", "3", "8"},
-                    {"encroach:canned_duck_pate", "1", "4", "4"}, {"encroach:beef_jerky", "2", "3", "6"}, {"encroach:milk_carton", "1", "2", "6"},
-                    {"encroach:canned_green_tea", "2", "2", "8"}, {"encroach:cola", "2", "2", "8"}};                       // 12/7 추가 음식
-            String[][] cook = {{"encroach:camp_stove", "1", "15", "2"}, {"encroach:butane_canister", "1", "4", "6"}, {"encroach:rice_bag", "1", "3", "6"},
-                    {"encroach:flour_bag", "1", "3", "4"}, {"encroach:cooking_oil", "1", "2", "6"}, {"encroach:onion", "3", "1", "8"}};
-            String[][] world = {{"garlic", "3", "1"}, {"green_onion", "3", "1"}, {"tomato", "3", "1"}, {"tofu", "2", "1"}, {"kimchi", "2", "2"},   // 세계 요리 재료
-                    {"cheese", "2", "2"}, {"soy_sauce", "1", "2"}, {"vinegar", "1", "2"}, {"mala_sauce", "1", "3"}, {"chunjang", "1", "3"},
-                    {"glass_noodles", "1", "2"}, {"dry_pasta", "1", "2"}, {"lettuce", "2", "1"}, {"bok_choy", "2", "1"}, {"potato_starch", "1", "2"}};
+                    {"minecraft:dried_kelp", "8", "1", "12"} 
+                    
+                    
+                    
+                    
+                    
+                    };                       // 12/7 추가 음식
             String[][] misc = {{"encroach:mycelium_suppressant", "1", "8", "4"}, {"encroach:antidote", "1", "20", "2"}, {"minecraft:torch", "16", "2", "8"},
                     {"minecraft:arrow", "16", "4", "6"}, {"minecraft:iron_ingot", "2", "5", "6"}, {"encroach:purified_water", "2", "3", "6"}};
-            String[][] buy = {{"minecraft:rotten_flesh", "16", "1", "10"}, {"encroach:empty_can", "8", "1", "10"}, {"minecraft:bone", "8", "1", "10"},
+            String[][] buy = {{"minecraft:rotten_flesh", "16", "1", "10"}, {"minecraft:bone", "8", "1", "10"},
                     {"minecraft:string", "8", "1", "8"}, {"minecraft:leather", "4", "2", "8"}, {"minecraft:wheat", "16", "1", "8"},
                     {"minecraft:iron_ingot", "4", "3", "6"}};
             pick(l, food, 5 + r.nextInt(3), false, r);
-            pick(l, cook, 2 + r.nextInt(2), false, r);
-            List<String[]> wp = new ArrayList<>(List.of(world));
-            for (int i = 0, n = 3 + r.nextInt(3); i < n && !wp.isEmpty(); i++) {
-                String[] o = wp.remove(r.nextInt(wp.size()));
-                add(l, "encroach:" + o[0], Integer.parseInt(o[1]), Integer.parseInt(o[2]), false, 5);
-            }
             pick(l, misc, 2 + r.nextInt(2), false, r);
-            String[][] seeds = new String[com.example.encroach.farming.Farming.VEG.length][];                // 채소 씨앗 2~3가지 (농사, 12/7)
-            for (int i = 0; i < seeds.length; i++) seeds[i] = new String[]{"encroach:" + com.example.encroach.farming.Farming.VEG[i] + "_seeds", "4", "2", "6"};
-            pick(l, seeds, 2 + r.nextInt(2), false, r);
             if (r.nextFloat() < 0.35F) add(l, "encroach:water_purifier", 1, 22, false, 1);
             if (r.nextFloat() < 0.3F) add(l, "minecraft:golden_apple", 1, 30, false, 1);
             pick(l, buy, 4 + r.nextInt(2), true, r);
@@ -108,11 +85,11 @@ public final class Trades {
                     {"minecraft:lantern", "2", "3"}, {"minecraft:gunpowder", "4", "4"}, {"minecraft:spyglass", "1", "10"}, {"minecraft:ender_pearl", "1", "15"},
                     {"minecraft:leather_chestplate", "1", "6"}, {"minecraft:iron_helmet", "1", "14"}, {"minecraft:cooked_porkchop", "3", "3"},
                     {"encroach:regen_stimulant", "1", "25"}, {"encroach:mycelium_suppressant", "1", "9"}, {"minecraft:map", "1", "4"},
-                    {"encroach:energy_drink", "2", "4"}, {"encroach:chocolate_bar", "3", "3"}, {"encroach:canned_peaches", "2", "4"},
-                    {"encroach:mre", "2", "10"}, {"encroach:energy_bar", "3", "4"}, {"encroach:camp_stove", "1", "12"},
-                    {"encroach:cooking_pot", "1", "8"}, {"encroach:frying_pan", "1", "8"}, {"encroach:butane_canister", "2", "7"}, {"encroach:sausage", "3", "4"},
-                    {"encroach:hot_rod", "2", "5"}, {"encroach:vodka", "1", "8"}, {"encroach:whiskey", "1", "10"}, {"encroach:canned_beer", "3", "4"},   // 12/7
-                    {"encroach:beef_jerky", "3", "4"}, {"encroach:canned_duck_pate", "2", "5"}};
+                    
+                    
+                    
+                    // 12/7
+                    };
             List<String[]> p = new ArrayList<>(List.of(pool));
             int n = 5 + r.nextInt(3);
             for (int i = 0; i < n && !p.isEmpty(); i++) {

@@ -471,65 +471,6 @@
       ]
     },
     {
-      "rolls": {
-        "type": "minecraft:uniform",
-        "min": 0,
-        "max": 2
-      },
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "encroach:mre",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "name": "encroach:hardtack",
-          "weight": 4,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "encroach:bottled_water",
-          "weight": 5,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "encroach:canned_beans",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "name": "encroach:energy_bar",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "name": "encroach:canned_beef_stew",
-          "weight": 2
-        }
-      ]
-    },
-    {
       "rolls": 1,
       "conditions": [
         {

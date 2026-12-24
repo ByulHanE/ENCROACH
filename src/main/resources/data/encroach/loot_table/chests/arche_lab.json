@@ -328,45 +328,6 @@
       ]
     },
     {
-      "rolls": {
-        "type": "minecraft:uniform",
-        "min": 0,
-        "max": 1
-      },
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "encroach:energy_drink",
-          "weight": 4
-        },
-        {
-          "type": "minecraft:item",
-          "name": "encroach:energy_bar",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "name": "encroach:cup_noodle",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "name": "encroach:bottled_water",
-          "weight": 4
-        },
-        {
-          "type": "minecraft:item",
-          "name": "encroach:hot_rod",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "name": "encroach:canned_green_tea",
-          "weight": 2
-        }
-      ]
-    },
-    {
       "rolls": 1,
       "conditions": [
         {

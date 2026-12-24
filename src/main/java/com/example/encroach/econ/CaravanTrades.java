@@ -31,12 +31,12 @@ public final class CaravanTrades {
     public static List<Trades.Offer> roll(RandomSource r, int markupPct, int jitter, int camp_x, int camp_z) {
         List<Trades.Offer> l = new ArrayList<>();
         float mult = 1F + markupPct / 100F;
-        String[][] basics = {{"encroach:bottled_water", "3", "4"}, {"encroach:canned_beans", "2", "4"}, {"encroach:canned_meat", "2", "5"}, {"encroach:canned_tuna", "2", "4"},
-                {"encroach:mre", "1", "9"}, {"encroach:energy_bar", "3", "5"}, {"encroach:canned_peaches", "2", "5"}, {"encroach:canned_beef_stew", "2", "6"},
-                {"encroach:hardtack", "4", "3"}, {"encroach:beef_jerky", "3", "5"}};
+        String[][] basics = {
+                
+                };
         String[][] meds = {{"encroach:first_aid_kit", "1", "14"}, {"encroach:concentrated_antidote", "1", "28"}, {"encroach:purge_serum", "1", "36"},
                 {"encroach:mycelium_suppressant", "2", "16"}, {"encroach:detox_injection", "1", "22"}, {"encroach:regen_stimulant", "1", "30"}};
-        String[][] gear = {{"encroach:camp_stove", "1", "15"}, {"encroach:butane_canister", "3", "10"},
+        String[][] gear = {
                 {"encroach_tacgear:gas_mask", "1", "34"}, {"encroach_tacgear:gas_mask_filter", "3", "8"}};                                     // 12/11 방독면
         pick(l, basics, 3 + r.nextInt(2), false, r, mult, jitter);
         pick(l, meds, 2 + r.nextInt(2), false, r, mult, jitter);

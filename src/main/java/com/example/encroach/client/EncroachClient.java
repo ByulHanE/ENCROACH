@@ -29,10 +29,9 @@ public final class EncroachClient {
     public static final ModelLayerLocation CORPSE_BONES_LAYER = new ModelLayerLocation(EncroachMod.id("corpse_bones"), "main");
     // 바다 감염체 + 보스: 모델 레이어 (createBodyLayer 로 뼈대·UV 를 만들고, 렌더러가 bakeLayer 로 받아 씀)
 
-    /** 휴대용 가스버너 조리 화면 */
+    /** 메뉴 화면 등록 */
     @SubscribeEvent
     public static void screens(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event) {
-        event.register(com.example.encroach.cooking.Cooking.STOVE_MENU.get(), com.example.encroach.client.gui.StoveScreen::new);
         event.register(com.example.encroach.gear.Gear.MENU.get(), com.example.encroach.client.gui.GearScreen::new);   // 요구 #255 격자 인벤토리
     }
 
