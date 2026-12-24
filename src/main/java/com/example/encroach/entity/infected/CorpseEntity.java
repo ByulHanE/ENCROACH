@@ -102,7 +102,7 @@ public class CorpseEntity extends Entity {
     public boolean isBursting() { return this.entityData.get(BURST) > 0; }
     public int reviveTicks() { return this.entityData.get(REVIVE); }
     /** 어머니가 재탄생시킬 수 있는 상태인가 */
-    public boolean revivable() { return !isBones() && !isBursting() && this.isAlive() && eaterId() < 0 && !sourceType().is(com.example.encroach.core.ModTags.INFECTED); }   // 감염체 시체는 탐식자 먹이로만
+    public boolean revivable() { return false; }   // 시체가 감염체로 되살아나는 기능 제거
 
     // ---------------------------------------------------------------- 탐식자 (먹기)
     public int eaterId() { return this.entityData.get(EATER); }
@@ -143,9 +143,9 @@ public class CorpseEntity extends Entity {
         if (e >= 0 && e != m.getId()) release();                                            // 낮은 쪽이 먹던 중이면 놓게 함
     }
     public boolean reservedByOther(Entity m) { return resId >= 0 && resId != m.getId() && this.level().getGameTime() < resUntil; }
-    /** 재탄생에 쓸 수 있는가 (어머니): 먹던 몹이 우선순위가 낮으면 가져감 */
+    /** 재탄생에 쓸 수 있는가 (어머니) */
     public boolean revivableBy(Entity m) {
-        return !isBones() && !isBursting() && this.isAlive() && takeableBy(m) && !sourceType().is(com.example.encroach.core.ModTags.INFECTED);
+        return false;   // 시체가 감염체로 되살아나는 기능 제거
     }
     /** 탐식자가 먹기 시작 / 매 틱 유지. 10틱 동안 유지가 없으면 저절로 풀림 */
     public void claim(Entity glutton) { this.entityData.set(EATER, glutton.getId()); lastClaim = this.tickCount; if (resId != glutton.getId()) { resId = glutton.getId(); resPri = priority(glutton); } resUntil = this.level().getGameTime() + 20; }
