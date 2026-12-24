@@ -214,6 +214,6 @@ public final class GunPose {
         sk.fk();
         float[] up = g[1], fw = g[2], cr = cross(up, fw);
         float[] Rt = {cr[0], fw[0], -up[0], cr[1], fw[1], -up[1], cr[2], fw[2], -up[2]};
-        sk.local[HumanRig.TOOL_R] = mm(tr(sk.rotm(HumanRig.HAND_R)), Rt);
+        sk.local[HumanRig.TOOL_R] = mm(tr(sk.rotm(HumanRig.PARENT[HumanRig.TOOL_R])), Rt);   // 관절 v2: Tool 의 부모 = Wrist_R
     }
 }

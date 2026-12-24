@@ -75,6 +75,9 @@ public final class JointMelee {
     static int joint(String n) {
         return switch (n) {
             case "root" -> HumanRig.ROOT;
+            case "pelvis" -> HumanRig.PELVIS;
+            case "wrist_r" -> HumanRig.WRIST_R;
+            case "wrist_l" -> HumanRig.WRIST_L;
             case "thigh_r" -> HumanRig.THIGH_R;
             case "leg_r" -> HumanRig.LEG_R;
             case "knee_r" -> HumanRig.KNEE_R;
@@ -135,7 +138,7 @@ public final class JointMelee {
 
     /** 다리 · 골반 관절 (걷는 중엔 바닐라 다리를 남김) */
     static boolean isLeg(int j) {
-        return j == HumanRig.ROOT || j == HumanRig.THIGH_R || j == HumanRig.LEG_R || j == HumanRig.KNEE_R
+        return j == HumanRig.ROOT || j == HumanRig.PELVIS || j == HumanRig.THIGH_R || j == HumanRig.LEG_R || j == HumanRig.KNEE_R
                 || j == HumanRig.THIGH_L || j == HumanRig.LEG_L || j == HumanRig.KNEE_L;
     }
 
@@ -238,8 +241,9 @@ public final class JointMelee {
         skel.fk();
         if (model != null) GunAnim.setTool(model, new float[][]{skel.quat(HumanRig.TOOL_R), skel.quat(HumanRig.TOOL_L)});
         float[] r0 = c.k[i0], r1 = c.k[i1];
-        float[] W = skel.rotm(HumanRig.HAND_R), P = skel.pos(HumanRig.HAND_R);
-        float lx = r0[0] + (r1[0] - r0[0]) * w, ly = r0[1] + (r1[1] - r0[1]) * w, lz = r0[2] + (r1[2] - r0[2]) * w;
+        // 관절 v2: 무기는 손목(Wrist_R)을 따름. 동작 자료의 값은 아래팔(Hand_R) 기준이라 쉼 거리(팔꿈치 → 손목)를 빼서 맞춤 — 손목을 안 꺾으면 예전과 같은 자리
+        float[] W = skel.rotm(HumanRig.WRIST_R), P = skel.pos(HumanRig.WRIST_R), d = HumanRig.restDelta(HumanRig.HAND_R, HumanRig.WRIST_R, skel.slim);
+        float lx = r0[0] + (r1[0] - r0[0]) * w - d[0], ly = r0[1] + (r1[1] - r0[1]) * w - d[1], lz = r0[2] + (r1[2] - r0[2]) * w - d[2];
         fr.pos.set(P[0] + W[0] * lx + W[1] * ly + W[2] * lz,
                 P[1] + W[3] * lx + W[4] * ly + W[5] * lz,
                 P[2] + W[6] * lx + W[7] * ly + W[8] * lz);

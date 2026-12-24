@@ -26,6 +26,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import net.neoforged.neoforge.client.event.RenderHandEvent;
 
 /**
@@ -33,6 +34,7 @@ import net.neoforged.neoforge.client.event.RenderHandEvent;
  * (RenderHelper.renderFirstPersonArm → mixin), 잠식 관절 팔(PlayerJoints 위팔 · 아래팔)로 어깨(화면 밖 고정) → 팔꿈치(바깥 아래) →
  * 손바닥(곧은 팔이 쥐던 자리 = 그 무기 1인칭 동작의 손 뼈)을 이음 — 동작마다 손 뼈를 그대로 따라감.
  * 어깨 · 마디 길이 · 팔꿈치 방향은 바이저 손 1인칭 관절 팔과 같은 값.
+ * 카타나만 (2026-12-21): 팔꿈치 굽는 쪽을 동작 파일의 손 뼈 z축에서 읽음 (Meshy 동작의 팔꿈치를 따라감).
  * 손이 팔 길이보다 멀면 아래팔 · 손은 제 길이 그대로 두고 위팔(화면 밖 쪽)만 늘림. 동작이 손을 숨긴 틀(손 뼈 크기 0)은 팔을 안 그림.
  */
 @EventBusSubscriber(modid = "encroach", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.GAME)
@@ -44,12 +46,23 @@ public final class KatanaArms {
      * 이제 손 그리기 사건 맨 처음의 바탕 행렬을 받아 두고, 카메라 공간 ↔ 그리기 공간을 그 행렬로 오감.
      */
     private static final Matrix4f BASE = new Matrix4f();
-    private static boolean baseSet;
+    /**
+     * 2026-12-21 (GitHub 관리 요청 ②-A 점검): 바탕 행렬을 받은 화면 번호. 이번 화면에 받은 것만 씀.
+     * TaCZ 의 손 그리기 처리기가 우리 처리기보다 먼저 불리면 BASE 는 앞 화면의 것 (카메라를 돌리는 중엔 팔이 한 화면 늦게 따라와 어긋남)
+     * → 그때는 모델뷰 행렬의 역행렬을 씀. 1.21 손 그리기에서 모델뷰 = 카메라 회전, PoseStack 바탕 = 그 역행렬이라
+     *   둘 다 같은 카메라 공간을 줌 (모델뷰 쪽은 어깨가 화면 흔들림을 안 따라갈 뿐).
+     */
+    private static long frame, baseFrame = -1L;
+
+    @SubscribeEvent
+    public static void countFrame(RenderFrameEvent.Pre event) {
+        frame++;
+    }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)
     public static void captureBase(RenderHandEvent event) {
         BASE.set(event.getPoseStack().last().pose());
-        baseSet = true;
+        baseFrame = frame;
     }
 
     private static final float UPPER = 0.45F, LOWER = 0.55F, PALM = 0.47F;   // 위팔 · 아래팔 길이, 팔꿈치 → 손바닥 (블록)
@@ -76,7 +89,7 @@ public final class KatanaArms {
         if (armLow == null) return false;                                     // 관절 없는 몸이면 TaCZ 곧은 팔 그대로
 
         // TaCZ 가 곧은 팔을 그릴 틀 → 카메라 공간으로 (바탕 행렬의 역) → 손바닥 자리 · 팔 비틀림 축
-        Matrix4f base = baseSet ? new Matrix4f(BASE) : new Matrix4f(RenderSystem.getModelViewMatrix()).invert();
+        Matrix4f base = baseFrame == frame ? new Matrix4f(BASE) : new Matrix4f(RenderSystem.getModelViewMatrix()).invert();
         Matrix4f m = new Matrix4f(base).invert().mul(ps.last().pose());
         Vector3f hinge = m.transformDirection(new Vector3f(1.0F, 0.0F, 0.0F), new Vector3f());
         if (hinge.lengthSquared() < 1.0E-6F) return true;                    // 이 틀은 동작이 손을 숨김 (손 뼈 크기 0) → 팔도 안 그림
@@ -92,7 +105,12 @@ public final class KatanaArms {
             elbow = new Vector3f(h).sub(new Vector3f(dir).mul(PALM));
             up = dist - PALM;
         } else {
-            elbow = solveElbow(s, h, new Vector3f(POLE.x * f, POLE.y, POLE.z).add(s), UPPER, PALM);
+            Vector3f pole = new Vector3f(POLE.x * f, POLE.y, POLE.z);
+            if (KatanaAnim.ID.equals(wid)) {                                  // 카타나 (2026-12-21 Meshy 동작): 팔꿈치 굽는 쪽 = 동작의 손 뼈 z축
+                Vector3f pz = m.transformDirection(new Vector3f(0.0F, 0.0F, 1.0F), new Vector3f());
+                if (pz.lengthSquared() > 1.0E-6F) { pz.normalize(); pole.set(pz.x, pz.y, pz.z); }
+            }
+            elbow = solveElbow(s, h, pole.add(s), UPPER, PALM);
         }
         Vector3f lowerDir = new Vector3f(h).sub(elbow).normalize();
         Vector3f end = new Vector3f(lowerDir).mul(lo).add(elbow);
@@ -106,10 +124,12 @@ public final class KatanaArms {
         w.mulPose(base);
 
         segment(w, s, elbow, hinge, up, 4.0F);                                // 위팔: 어깨 → 팔꿈치 (모델 4픽셀)
+        w.translate(f, 0.0F, 0.0F);                                           // 팔 상자 가운데를 선 위로 (바닐라 팔 상자 x 는 오른 -3~1 · 왼 -1~3, 가운데 ∓1px)
         drawPart(w, arm, armLow, solid, light, overlay);
         if (showSleeve) drawPart(w, sleeve, sleeveLow, clear, light, overlay);
         w.popPose();
         segment(w, elbow, end, hinge, lo, 6.0F);                              // 아래팔: 팔꿈치 → 손끝 (모델 6픽셀)
+        w.translate(f, 0.0F, 0.0F);                                           // 주먹 가운데를 손바닥 점 위로 — 손잡이가 주먹 한가운데를 지나게 (2026-12-21)
         drawPart(w, armLow, null, solid, light, overlay);
         if (showSleeve && sleeveLow != null) drawPart(w, sleeveLow, null, clear, light, overlay);
         w.popPose();

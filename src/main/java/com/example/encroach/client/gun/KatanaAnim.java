@@ -313,8 +313,15 @@ public final class KatanaAnim {
 
     /** 관절 세계 틀 × (미리 푼 상대 틀) → 모델 공간 위치 · 회전 */
     private static void place(HumanRig.Skeleton skel, int joint, float[] r0, float[] r1, float a, Vector3f pos, Quaternionf rot) {
+        // 관절 v2: 아래팔(Hand_*) 기준 값은 손목(Wrist_*)에 붙임 — 쉼 거리를 빼서 손목을 안 꺾으면 예전과 같은 자리
+        float[] d = {0, 0, 0};
+        if (joint == HumanRig.HAND_R || joint == HumanRig.HAND_L) {
+            int wr = HumanRig.wristOf(joint);
+            d = HumanRig.restDelta(joint, wr, skel.slim);
+            joint = wr;
+        }
         float[] W = skel.rotm(joint), P = skel.pos(joint);
-        float lx = r0[0] + (r1[0] - r0[0]) * a, ly = r0[1] + (r1[1] - r0[1]) * a, lz = r0[2] + (r1[2] - r0[2]) * a;
+        float lx = r0[0] + (r1[0] - r0[0]) * a - d[0], ly = r0[1] + (r1[1] - r0[1]) * a - d[1], lz = r0[2] + (r1[2] - r0[2]) * a - d[2];
         pos.set(P[0] + W[0] * lx + W[1] * ly + W[2] * lz,
                 P[1] + W[3] * lx + W[4] * ly + W[5] * lz,
                 P[2] + W[6] * lx + W[7] * ly + W[8] * lz);
