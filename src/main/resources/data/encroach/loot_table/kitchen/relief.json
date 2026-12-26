@@ -1,0 +1,91 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "kitchen_diary"
+  }
+ ],
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:emergency_ration",
+     "weight": 10,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:bottled_water",
+     "weight": 10,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:canned_beans",
+     "weight": 7
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:canned_meat",
+     "weight": 6
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:canned_fruit",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:energy_bar",
+     "weight": 5
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:cup_noodle",
+     "weight": 5
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:mre",
+     "weight": 5
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:hardtack",
+     "weight": 7,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

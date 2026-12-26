@@ -1,0 +1,111 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "kitchen_diary"
+  }
+ ],
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:potato_chips",
+     "weight": 8
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:chocolate_bar",
+     "weight": 7
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:hard_candy",
+     "weight": 6,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:energy_bar",
+     "weight": 6
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:granola_bar",
+     "weight": 6
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:protein_bar",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:energy_drink",
+     "weight": 6
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:hot_rod",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:soda_can",
+     "weight": 6
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:cola",
+     "weight": 5
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:canned_green_tea",
+     "weight": 5
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:cup_noodle",
+     "weight": 6
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:whiskey",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:trail_mix",
+     "weight": 5
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:beef_jerky",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:dried_squid",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:vodka",
+     "weight": 1
+    }
+   ]
+  }
+ ]
+}

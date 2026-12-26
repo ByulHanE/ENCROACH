@@ -1,0 +1,196 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "kitchen_diary"
+  }
+ ],
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:hamburger",
+     "weight": 6
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:chicken_burger",
+     "weight": 6
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:fried_chicken",
+     "weight": 5
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:yangnyeom_chicken",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:chicken_platter",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:fish_and_chips",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:pork_cutlet",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:cutlet_plate",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:tteokbokki",
+     "weight": 6
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:gimbap",
+     "weight": 7
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:rice_ball",
+     "weight": 7
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:fried_dumplings",
+     "weight": 5
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:hotteok",
+     "weight": 5
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:grilled_skewer",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:skewer_platter",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:shoyu_ramen",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:tomato_pasta",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:mushroom_cream_soup",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:steak_plate",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:salmon_steak",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:tuna_sushi",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:salmon_sushi",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:sushi_platter",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:sashimi_platter",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:unagi_don",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:grilled_eel",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:shrimp_tempura",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:fried_fish",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:honey_rice_cake",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:sponge_cake",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:cream_cake",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:berry_bingsu",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:cooked_cup_noodle",
+     "weight": 6
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:milk_tea",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:green_tea",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:black_tea",
+     "weight": 4
+    }
+   ]
+  }
+ ]
+}

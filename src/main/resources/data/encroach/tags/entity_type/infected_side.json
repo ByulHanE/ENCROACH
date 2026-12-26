@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "#encroach:infected",
+    "encroach:commander",
+    "encroach:mutant_pillar_1",
+    "encroach:mutant_pillar_2",
+    "encroach:mutant_pillar_3",
+    "encroach:mutant_pillar_4",
+    "encroach:mutant_tumor_colony"
+  ]
+}

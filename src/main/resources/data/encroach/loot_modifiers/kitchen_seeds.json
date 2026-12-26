@@ -1,0 +1,33 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "kitchen_diary"
+  },
+  {
+   "type": "neoforge:item_exists",
+   "item": "kitchen_diary:rice_seeds"
+  }
+ ],
+ "type": "neoforge:add_table",
+ "conditions": [
+  {
+   "condition": "minecraft:any_of",
+   "terms": [
+    {
+     "condition": "neoforge:loot_table_id",
+     "loot_table_id": "encroach:chests/city_house"
+    },
+    {
+     "condition": "neoforge:loot_table_id",
+     "loot_table_id": "encroach:chests/city_warehouse"
+    }
+   ]
+  },
+  {
+   "condition": "minecraft:random_chance",
+   "chance": 0.06
+  }
+ ],
+ "table": "encroach:kitchen/seeds"
+}

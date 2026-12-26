@@ -1,0 +1,29 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "kitchen_diary"
+  }
+ ],
+ "type": "neoforge:add_table",
+ "conditions": [
+  {
+   "condition": "minecraft:any_of",
+   "terms": [
+    {
+     "condition": "neoforge:loot_table_id",
+     "loot_table_id": "encroach:chests/city_house"
+    },
+    {
+     "condition": "neoforge:loot_table_id",
+     "loot_table_id": "encroach:chests/city_apartment"
+    }
+   ]
+  },
+  {
+   "condition": "minecraft:random_chance",
+   "chance": 0.08
+  }
+ ],
+ "table": "encroach:kitchen/dish_home"
+}

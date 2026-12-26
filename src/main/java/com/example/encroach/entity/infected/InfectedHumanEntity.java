@@ -169,14 +169,14 @@ public class InfectedHumanEntity extends Zombie implements InfectedHumanAnimated
 
     /** 공격 대상: 감염체가 아닌 살아 있는 생물 (갑옷 거치대 등 생물이 아닌 것과 크리에이티브·관전 플레이어는 제외) */
     public static boolean isPrey(LivingEntity e) {
-        if (e.getType().is(com.example.encroach.core.ModTags.INFECTED)) return false;
+        if (com.example.encroach.ai.InfectedSide.is(e)) return false;
         if (e instanceof net.minecraft.world.entity.decoration.ArmorStand) return false;
         if (e instanceof net.minecraft.world.entity.player.Player p && (p.isCreative() || p.isSpectator())) return false;
         return e.isAlive() && e.attackable();
     }
 
     public static boolean isInfected(net.minecraft.world.entity.Entity e) {
-        return e.getType().is(com.example.encroach.core.ModTags.INFECTED);
+        return com.example.encroach.ai.InfectedSide.is(e);
     }
 
     /** 감염체끼리는 같은 편: 서로 노리지 않고, 실수로 맞아도 반격하지 않음 */
@@ -188,7 +188,7 @@ public class InfectedHumanEntity extends Zombie implements InfectedHumanAnimated
     /** 다른 몹에게 맞으면 그 몹을 반격 대상으로 삼되, 같은 감염체끼리는 싸우지 않음 */
     @Override
     public boolean canAttack(LivingEntity target) {
-        return !target.getType().is(com.example.encroach.core.ModTags.INFECTED) && super.canAttack(target);
+        return !com.example.encroach.ai.InfectedSide.is(target) && super.canAttack(target);
     }
 
     @Override

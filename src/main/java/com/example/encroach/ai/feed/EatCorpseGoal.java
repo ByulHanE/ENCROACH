@@ -66,7 +66,7 @@ public class EatCorpseGoal extends Goal {
         if (cooldown > 0) { cooldown--; return false; }
         if (mob.getTarget() != null || mob.isPassenger() || mob.isVehicle() || !mob.isAlive()) return false;
         if (--search > 0) return false;
-        search = SEARCH_EVERY;
+        search = reducedTickDelay(SEARCH_EVERY);   // canUse 는 2틱에 한 번만 불림 → 실제 1초
         corpse = findCorpse();
         return corpse != null;
     }
@@ -136,7 +136,7 @@ public class EatCorpseGoal extends Goal {
             }
             case OUT_PHASE -> {
                 hold();
-                if (t >= OUT) { phase = NONE; CorpseFeeding.send(mob, NONE, 0); cooldown = SEARCH_EVERY; }
+                if (t >= OUT) { phase = NONE; CorpseFeeding.send(mob, NONE, 0); cooldown = reducedTickDelay(SEARCH_EVERY); }
             }
             default -> { }
         }
@@ -167,7 +167,7 @@ public class EatCorpseGoal extends Goal {
 
     private void giveUp() {
         phase = NONE;
-        cooldown = FAIL_COOLDOWN;
+        cooldown = reducedTickDelay(FAIL_COOLDOWN);   // 실제 5초
     }
 
     private void bite(ServerLevel sl) {

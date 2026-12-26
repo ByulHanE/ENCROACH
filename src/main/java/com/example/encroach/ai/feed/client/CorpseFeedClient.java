@@ -2,6 +2,7 @@ package com.example.encroach.ai.feed.client;
 
 import com.example.encroach.ai.feed.CorpseFeeding;
 import com.example.encroach.ai.feed.FeedPayload;
+import com.google.common.collect.MapMaker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.animation.KeyframeAnimations;
@@ -9,10 +10,10 @@ import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import org.joml.Vector3f;
 
 import java.util.Map;
-import java.util.WeakHashMap;
 
 /**
  * 시체 먹기 동작을 모델 위에 얹어 그림(클라이언트 전용).
@@ -33,7 +34,8 @@ public final class CorpseFeedClient {
         float start, prevSec, switchAt;
     }
 
-    static final Map<Entity, St> STATES = new WeakHashMap<>();
+    /** 엔티티 객체 자체로 구분(Entity.equals 는 번호만 비교 → 월드에 다시 들어왔을 때 같은 번호의 다른 몹에 옛 동작이 붙는 것 방지) */
+    static final Map<Entity, St> STATES = new MapMaker().weakKeys().makeMap();
 
     private CorpseFeedClient() {}
 
@@ -60,6 +62,7 @@ public final class CorpseFeedClient {
     public static void animate(HierarchicalModel<?> model, Entity entity, float ageInTicks) {
         St s = STATES.get(entity);
         if (s == null) return;
+        if (entity instanceof LivingEntity le && le.isDeadOrDying()) { STATES.remove(entity); return; }   // 먹다가 죽으면 AI 가 멈춰 끝 신호가 오지 않음 → 사망 동작에 겹치지 않게
         ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
         FeedAnimations.Set set = "encroach".equals(id.getNamespace()) ? FeedAnimations.forId(id.getPath()) : null;
         if (set == null) return;

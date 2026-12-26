@@ -1,0 +1,100 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "kitchen_diary"
+  }
+ ],
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 1,
+    "max": 2
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:napa_cabbage",
+     "weight": 7
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:scallion",
+     "weight": 8,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:chili",
+     "weight": 7,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:tomato",
+     "weight": 8,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:kimchi",
+     "weight": 6
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:soda_can",
+     "weight": 6
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:cola",
+     "weight": 5
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:canned_green_tea",
+     "weight": 5
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:canned_beer",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:bottled_water",
+     "weight": 7
+    }
+   ]
+  }
+ ]
+}

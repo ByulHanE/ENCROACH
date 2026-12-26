@@ -1,0 +1,206 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "kitchen_diary"
+  }
+ ],
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:cooked_rice",
+     "weight": 8
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:fried_egg",
+     "weight": 6
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:kimchi_stew",
+     "weight": 6
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:doenjang_jjigae",
+     "weight": 6
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:miyeokguk",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:yukgaejang",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:samgyetang",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:tteokguk",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:kalguksu",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:bulgogi",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:jeyuk",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:japchae",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:pajeon",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:kimchijeon",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:rolled_omelette",
+     "weight": 5
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:meatballs",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:egg_fried_rice",
+     "weight": 5
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:bibimbap",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:bossam",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:mapo_tofu",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:dakgalbi",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:spicy_squid",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:fishcake_soup",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:pumpkin_porridge",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:grilled_mackerel",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:grilled_hairtail",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:maeuntang",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:clam_soup",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:crab_stew",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:garden_salad",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:pancakes",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:jam_bread",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:egg_ramen",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:cooked_ramen",
+     "weight": 5
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:pudding",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:breakfast_plate",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:octopus_platter",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "kitchen_diary:zombie_jerky",
+     "weight": 1
+    }
+   ]
+  }
+ ]
+}

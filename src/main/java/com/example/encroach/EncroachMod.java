@@ -102,6 +102,7 @@ public class EncroachMod {
         com.example.encroach.core.DistrictEvents.init();
         NoiseEvents.init();
         com.example.encroach.ai.EncroachAi.init();                                   // 2-4 AI 공통 틀
+        com.example.encroach.ai.InfectedSide.init();                                 // 감염체·변이체·지휘체 같은 편 (서로 공격 안 함)
         com.example.encroach.core.MobCull.init();                                    // 감염체 수 조절: 스폰 막기 + 주기 정리 (프레임 대응, 12/18)
         com.example.encroach.core.HostTakeover.init();
         com.example.encroach.core.DimensionLock.init();

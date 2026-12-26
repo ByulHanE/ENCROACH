@@ -1,0 +1,17 @@
+{
+ "replace": false,
+ "entries": [
+  "encroach:kitchen_pantry",
+  "encroach:kitchen_seasoning",
+  "encroach:kitchen_fridge",
+  "encroach:kitchen_snack",
+  "encroach:kitchen_stock",
+  "encroach:kitchen_relief",
+  "encroach:kitchen_seeds_old",
+  "encroach:kitchen_seeds",
+  "encroach:kitchen_dish_home",
+  "encroach:kitchen_dish_fridge",
+  "encroach:kitchen_dish_shop",
+  "encroach:kitchen_dish_relief"
+ ]
+}
