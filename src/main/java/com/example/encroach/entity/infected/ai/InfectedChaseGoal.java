@@ -27,6 +27,8 @@ public class InfectedChaseGoal extends Goal {
     private final double runDist, stalkDist;
     private int repath, attackCooldown, stuckTicks;
     private Vec3 lastPos = Vec3.ZERO;
+    private LivingEntity strikeTarget;
+    private int strikeIn;
 
     public InfectedChaseGoal(PathfinderMob mob, double runSpeed, double walkSpeed, double stalkSpeed, double runDist, double stalkDist) {
         this.mob = mob;
@@ -55,6 +57,7 @@ public class InfectedChaseGoal extends Goal {
 
     @Override
     public void stop() {
+        this.strikeTarget = null;
         mob.setAggressive(false);
         mob.getNavigation().stop();
     }
@@ -70,6 +73,7 @@ public class InfectedChaseGoal extends Goal {
 
     @Override
     public void tick() {
+        this.tickStrike();
         LivingEntity t = mob.getTarget();
         if (t == null) return;
         if (com.example.encroach.ai.EncroachAi.frozen(mob)) return;                     // 2-4 L 경직 · 몸 쌓기
@@ -133,9 +137,39 @@ public class InfectedChaseGoal extends Goal {
         if (token && sees && attackCooldown <= 0 && mob.isWithinMeleeAttackRange(t)) {
             attackCooldown = (int) Math.round(attackInterval() * com.example.encroach.ai.EncroachAi.cooldownMul(mob));   // 2-4 K · L
             mob.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
-            mob.doHurtTarget(t);
+            if (this.hitDelay() <= 0) {
+                this.mob.doHurtTarget(t);
+            } else {
+                this.strikeTarget = t;
+                this.strikeIn = this.hitDelay();
+            }
         }
     }
 
     protected int attackInterval() { return 20; }
+
+    /** 팔을 휘두르기 시작한 뒤 피해가 들어가기까지의 틱. 0이면 바로 들어감. */
+    protected int hitDelay() {
+        return 0;
+    }
+
+    /** hitDelay 가 지난 순간, 팔이 대상에 닿는지. */
+    protected boolean strikeLands(LivingEntity t) {
+        return this.mob.isWithinMeleeAttackRange(t);
+    }
+
+    private void tickStrike() {
+        LivingEntity t = this.strikeTarget;
+        if (t == null) {
+            return;
+        }
+        if (com.example.encroach.ai.EncroachAi.frozen(this.mob)) {
+            this.strikeTarget = null;
+        } else if (--this.strikeIn <= 0) {
+            this.strikeTarget = null;
+            if (t.isAlive() && this.mob.canAttack(t) && this.strikeLands(t) && this.mob.getSensing().hasLineOfSight(t)) {
+                this.mob.doHurtTarget(t);
+            }
+        }
+    }
 }

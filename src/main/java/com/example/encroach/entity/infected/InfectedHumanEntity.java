@@ -135,9 +135,34 @@ public class InfectedHumanEntity extends Zombie implements InfectedHumanAnimated
     @Override
     protected boolean supportsBreakDoorGoal() { return !com.example.encroach.AiConfig.ENABLED.get() && super.supportsBreakDoorGoal(); }
 
+    /** ATTACK 모션에서 왼팔이 가장 멀리 뻗는 때(0.30초)와 그때 손끝까지의 거리(1.77칸). */
+    private static final int ARM_HIT_TICK = 6;
+    private static final double ARM_REACH = 1.75;
+
     /** 몹마다 추격 속도·거리를 다르게 쓰려면 덮어씀 */
     protected net.minecraft.world.entity.ai.goal.Goal createChaseGoal() {
-        return new com.example.encroach.entity.infected.ai.InfectedChaseGoal(this);
+        if (!com.example.encroach.ai.EncroachAi.id(this).equals("infected_human")) {
+            return new com.example.encroach.entity.infected.ai.InfectedChaseGoal(this);
+        }
+        return new com.example.encroach.entity.infected.ai.InfectedChaseGoal(this) {
+            @Override
+            protected int hitDelay() {
+                return ARM_HIT_TICK;
+            }
+
+            @Override
+            protected boolean strikeLands(LivingEntity t) {
+                return InfectedHumanEntity.this.armReaches(t);
+            }
+        };
+    }
+
+    /** 몸 중심에서 대상 몸 가장자리까지가 팔 길이 안인지. */
+    private boolean armReaches(LivingEntity t) {
+        net.minecraft.world.phys.AABB b = t.getBoundingBox();
+        double dx = Math.max(Math.max(b.minX - this.getX(), this.getX() - b.maxX), 0.0);
+        double dz = Math.max(Math.max(b.minZ - this.getZ(), this.getZ() - b.maxZ), 0.0);
+        return dx * dx + dz * dz <= ARM_REACH * ARM_REACH && b.minY < this.getY() + (double)this.getBbHeight() + 0.5 && b.maxY > this.getY() - 0.5;
     }
 
     private int alertCooldown;
